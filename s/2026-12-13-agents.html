@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agents &amp; dev tools — 13 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Sunday, 13 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-13.html#agents">Full issue · Sunday, 13 December 2026</a></p><div class="solo"><section id="agents" class="sec"><h1 class="lbl">Agents &amp; dev tools</h1><p class="take">Agent memory is turning into retrieval over tool-call noise, and the first honest benchmark shows plain keyword search quietly dropping a fifth or more of the answers.</p><article class="it"><h3 class="hl">Hugging Face&#x27;s recall-eval tests memory on coding-agent transcripts</h3><p class="sum">The open benchmark has 676 questions across six sets, four drawn from real coding-agent sessions in English, Chinese and Portuguese. On those transcripts BM25&#x27;s top 30 misses the answer for 19% to 33% of questions, which no reranker can recover.</p><p class="wim"><b>Why it matters:</b> If your agent memory is keyword search plus a reranker, test it on tool-heavy transcripts; note HF&#x27;s own funes tool was tuned on this set.</p><a class="src" href="https://huggingface.co/blog/recall-eval">Hugging Face ↗</a></article><article class="it"><span class="tag tag-try">Try</span><h3 class="hl">AmpUp Memory learns agent advice from rewarded runs</h3><p class="sum">An Apache-2.0 Rust memory layer, with Python and TypeScript SDKs, that turns rewarded agent sessions into advice served through get_advice before similar tasks. It stores data as Iceberg tables in your own bucket and installs as a Claude Code plugin or MCP server.</p><p class="wim"><b>Why it matters:</b> Worth a test for teams running repeated agent workflows who want memory kept in storage they control.</p><a class="src" href="https://github.com/A79-ai/ampup-memory">GitHub ↗</a></article></section></div>
+<footer class="foot"><span>Daily · written each morning at 7:42 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
