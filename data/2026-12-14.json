@@ -1,0 +1,249 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T02:27:47Z",
+  "sections": [
+    {
+      "slug": "top3",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "India-Bangladesh Ganga water treaty lapses without renewal",
+              "summary": "The 30-year Ganges treaty expired on 12 December with no renewal or successor agreement, ending its ten-day sharing schedules, guaranteed allocations and emergency consultations. The Joint Rivers Commission can keep talking but cannot replace the sharing formula on its own.",
+              "why": "The next annual sharing period would normally begin on 1 January, so Farakka's dry-season flows have no agreed formula unless the two sides reach an interim or new deal.",
+              "source": "The Business Standard (Bangladesh)",
+              "url": "https://www.tbsnews.net/explainer/ganges-treaty-expires-what-happens-now-1631191"
+            },
+            {
+              "headline": "GitLab issue pages carry hidden instructions for AI agents",
+              "summary": "Since the 19.2 cycle in July, GitLab work-item pages have included a hidden ai-context block telling agents to read README, CONTRIBUTING.md and AGENTS.md and listing glab as required tooling, linked to a gitlab.com README that can change. A merged fix softens 'require' to 'recommend' but is not yet released.",
+              "why": "Search work-item page source for data-testid=\"ai-context\" and treat fetched page text as data; there is no supported way to turn the block off yet.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+            },
+            {
+              "tag": "upgrade",
+              "headline": "orjson has critical flaws and no upstream fix",
+              "summary": "Trail of Bits and OpenAI disclosed critical CVEs in orjson through 3.13.0, including a hash-collision key substitution that can bypass authorisation and heap overflows when serialising arrays. The maintainer has not responded; Trail of Bits' meteorjson fork patches them and is maintained until 31 May 2027.",
+              "why": "orjson has 238 million monthly downloads and about 17,000 indirect dependents; move untrusted-JSON paths to json, pydantic_core or meteorjson.",
+              "source": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "india",
+      "groups": [
+        {
+          "label": "Politics & policy",
+          "items": [
+            {
+              "headline": "India-Bangladesh Ganga water treaty lapses without renewal",
+              "summary": "The 30-year Ganges treaty expired on 12 December with no renewal or successor agreement, ending its ten-day sharing schedules, guaranteed allocations and emergency consultations. The Joint Rivers Commission can keep talking but cannot replace the sharing formula on its own.",
+              "why": "The next annual sharing period would normally begin on 1 January, so Farakka's dry-season flows have no agreed formula unless the two sides reach an interim or new deal.",
+              "source": "The Business Standard (Bangladesh)",
+              "url": "https://www.tbsnews.net/explainer/ganges-treaty-expires-what-happens-now-1631191"
+            },
+            {
+              "headline": "Reliance to pay Rs 16,371 crore to settle KG-D6 gas dispute",
+              "summary": "Reliance Industries told the Supreme Court on 11 December it will pay the Union government Rs 16,371 crore (about $1.77 billion) in two equal instalments, this month and in April 2027, covering its 66.67% share. BP, with 33.33%, is negotiating separately; RIL admits no liability.",
+              "why": "It closes a dispute that began with ONGC's 2014 gas-migration claim, after government demands of $1.5 billion in 2016 and $2.8 billion in 2025.",
+              "source": "Deccan Herald",
+              "url": "https://www.deccanherald.com/business/companies/reliance-to-pay-rs-16371-crore-to-government-to-settle-decade-old-kg-d6-gas-migration-dispute-4250765"
+            }
+          ]
+        },
+        {
+          "label": "Tech & business",
+          "items": [
+            {
+              "headline": "Kiddopia maker breached through exposed cloud credentials",
+              "summary": "Nazara said in an 11 December filing that an unauthorised party used exposed credentials to reach cloud systems of subsidiary Paper Boat Apps, maker of Kiddopia. Contact, account, transaction and limited card data, and in a few cases bank and ID details, may be exposed; EY is investigating.",
+              "why": "Kiddopia has over 50 lakh Play Store downloads, and Nazara has notified CERT-In and the UK and Irish regulators.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/now-cybersecurity-breach-hits-nazara-owned-learning-app-kiddopia-user-data-exposed/"
+            },
+            {
+              "headline": "WhatsApp cuts off Instinct AI assistant in India today",
+              "summary": "Meta stops the third-party Instinct assistant on WhatsApp from 14 December in India, the US and other markets, citing its Business API ban on general-purpose AI assistants; it stays in Europe, Brazil and Turkey. Instinct is moving users to its own Android app.",
+              "why": "Anyone planning a general-purpose AI assistant for Indian users needs a channel other than WhatsApp's Business API.",
+              "source": "The Hans India",
+              "url": "https://www.thehansindia.com/tech/meta-to-block-instinct-ai-on-whatsapp-from-december-14-heres-why-1150497"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "markets",
+      "take": "Friday's close still stands: cheaper crude lifted the benchmarks into a weekly gain while foreign investors stayed net sellers.",
+      "table": [
+        {
+          "name": "Nifty 50",
+          "close": "25,921.80",
+          "change": "+0.79%"
+        },
+        {
+          "name": "Sensex",
+          "close": "84,605.19",
+          "change": "+0.91%"
+        }
+      ]
+    },
+    {
+      "slug": "adtech",
+      "take": "Agents are now both the media buyer and the audience, and nobody, Amazon included, has built the logs that make either accountable.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Amazon's AI ad decisions leave no record of who decided",
+              "summary": "PPC Land's review of Amazon's public documentation found its change-history API covers only Sponsored Products and Sponsored Brands, keeps 90 days and does not say who made a change. In default DVA+ buying, Amazon's systems pick audience, format, bids and deals.",
+              "why": "Teams letting agents buy on Amazon need their own audit trail for billing and performance disputes, because the platform's records can't prove who acted.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/amazons-ai-makes-more-ad-decisions-its-change-log-cant-say-who-made-them/"
+            },
+            {
+              "headline": "Eight US states sweep sites ignoring Global Privacy Control",
+              "summary": "Attorneys general in California, Connecticut, Delaware, Maryland, Minnesota, New Jersey, New Hampshire and Oregon, with California's privacy agency, are contacting businesses whose sites appear not to honour GPC and other opt-out signals. The sweep was announced on 9 and 10 December.",
+              "why": "California's browser opt-out requirement under AB 566 starts on 1 January 2027, so consent and tag tooling must act on the signal now.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/websites-that-ignore-a-browser-privacy-setting-face-an-eight-state-sweep/"
+            },
+            {
+              "headline": "Profound tracks which products coding agents recommend",
+              "summary": "Profound launched tools showing how coding agents such as Claude Code and OpenAI Codex choose products. It says agents made 471 million requests to Mintlify-powered sites in October against 134 million human page loads, 78% of combined traffic, up from 21% in February.",
+              "why": "Developer marketing is shifting toward docs and code samples that agents read, not ads that humans see.",
+              "source": "Profound",
+              "url": "https://www.tryprofound.com/newsroom/profound-launches-ai-coding-agent-experience-to-help-companies-win-more-product-recommendations"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "agents",
+      "take": "Agents now read whatever vendors put in front of them, so the useful tooling this year is about permission and provenance, not more autonomy.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "GitLab issue pages carry hidden instructions for AI agents",
+              "summary": "Since the 19.2 cycle in July, GitLab work-item pages have included a hidden ai-context block telling agents to read README, CONTRIBUTING.md and AGENTS.md and listing glab as required tooling, linked to a gitlab.com README that can change. A merged fix softens 'require' to 'recommend' but is not yet released.",
+              "why": "Search work-item page source for data-testid=\"ai-context\" and treat fetched page text as data; there is no supported way to turn the block off yet.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html"
+            },
+            {
+              "tag": "try",
+              "headline": "clickhousectl 1.0 gives agents short-lived, approved keys",
+              "summary": "ClickHouse's CLI lets an agent request the roles it needs for a ClickHouse Cloud write; the user approves in the browser through an OAuth 2.0 PKCE flow, the agent gets a scoped, expiring API key, and the project then falls back to read-only.",
+              "why": "A pattern worth copying for any internal CLI that agents drive: just-in-time, human-approved credentials instead of long-lived admin keys.",
+              "source": "ClickHouse",
+              "url": "https://clickhouse.com/blog/clickhousectl-1-0-agent-permission-negotiation"
+            },
+            {
+              "headline": "Datadog previews Dogbase, an analytical database for agents",
+              "summary": "Dogbase is SQL-first, speaks the ClickHouse wire protocol, supports OTel, spreads heavy queries with Distributed DataFusion and ships an MCP server. It is in private preview for select customers, with no published benchmarks.",
+              "why": "Databases are now being designed around bursty, parallel agent queries rather than dashboards, which changes how observability data gets priced and kept.",
+              "source": "Datadog",
+              "url": "https://datadoghq.com/blog/introducing-dogbase"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "reads",
+      "take": "Both reads land on the same lesson from opposite ends: production safety comes from gating every change, not from trusting whoever or whatever makes it.",
+      "groups": [
+        {
+          "items": [
+            {
+              "tag": "read",
+              "headline": "From Prompt to Solution: The Platform Behind 30,000 AI-Built Apps at Uber",
+              "summary": "Uber's Vibe hosts 30,000+ internal apps, 7,500+ used weekly, built by agents over MCP. Apps hold no credentials and call services through an MCP gateway as the viewing user; agents publish through 11 staging slots only after headless-browser tests pass.",
+              "why": "A concrete design for letting non-engineers, more than half of Vibe's builders, ship internal tools: identity passthrough and gated deploys.",
+              "source": "Uber Engineering",
+              "url": "https://uber.com/us/en/blog/ai-vibe-coding"
+            },
+            {
+              "headline": "Grounded By A Router: One Friday Afternoon Change Stopped American Aviation",
+              "summary": "A reconstruction of the 13 November FAA ground stop: a new Juniper device installed in El Dorado, Arkansas had unneeded multicast enabled and, the author reasons, likely fell back over copper into legacy Cisco routers, looping with an Amarillo radar site, hitting 17 of 22 en-route centres.",
+              "why": "A textbook unneeded-feature change at install 69 of a planned 3,648 devices; the inspector general's final report is still pending.",
+              "source": "Hackaday",
+              "url": "https://hackaday.com/2026/12/10/grounded-by-a-router-one-friday-afternoon-change-stopped-american-aviation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "releases",
+      "take": "This week's dependency risk came from a vendor's CI, an absent maintainer and a dev server left on the network, and none of them is fixed by a routine version bump.",
+      "groups": [
+        {
+          "items": [
+            {
+              "tag": "upgrade",
+              "headline": "orjson has critical flaws and no upstream fix",
+              "summary": "Trail of Bits and OpenAI disclosed critical CVEs in orjson through 3.13.0, including a hash-collision key substitution that can bypass authorisation and heap overflows when serialising arrays. The maintainer has not responded; Trail of Bits' meteorjson fork patches them and is maintained until 31 May 2027.",
+              "why": "orjson has 238 million monthly downloads and about 17,000 indirect dependents; move untrusted-JSON paths to json, pydantic_core or meteorjson.",
+              "source": "BleepingComputer",
+              "url": "https://www.bleepingcomputer.com/news/security/unpatched-critical-orjson-python-library-flaws-allow-code-execution/"
+            },
+            {
+              "tag": "upgrade",
+              "headline": "HashiCorp confirms HCP Terraform breach hit customers",
+              "summary": "New since last week's CI credential theft: HashiCorp says unauthorised access to HCP Terraform affected a 'small subset' of customers, who were notified directly. HCP Terraform and HCP Waypoint remain offline with no return date; self-managed products are not affected.",
+              "why": "List credentials in workspace variables and state, pin providers with lock files, pause automated HashiCorp upgrades, and rotate if HashiCorp confirms exposure.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html"
+            },
+            {
+              "tag": "upgrade",
+              "headline": "Vite dev-server flaw exploited, added to CISA KEV",
+              "summary": "CVE-2026-140097 (CVSS 9.1), an escaping flaw in Vite allowing file reads and RCE, is being exploited to deploy the Havoc C2 framework, per Unit 42; CISA added it to KEV on 11 December. Fixed in vite 8.3.7, 8.2.5, 8.1.7, 7.3.8 and 6.4.6.",
+              "why": "Only dev servers exposed with --host or server.host are affected; upgrade and keep dev servers off shared networks.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "headlines",
+      "take": "The most informative AI news of the week was a lab slowing its own schedule, not one shipping a model.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Anthropic raises AI risk ratings, delays next frontier model",
+              "summary": "Citing its unreleased Model 7, Anthropic raised misalignment risk to 'low' from 'very low' and automated AI R&D risk to 'uncertain' from 'low'. It delayed training its next frontier model by at least six weeks and moved more than 100 staff to alignment and security work.",
+              "why": "Anthropic is now gating its next frontier model on safety work, which could affect when new Claude models reach developers.",
+              "source": "Al Jazeera",
+              "url": "https://www.aljazeera.com/amp/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "build",
+      "idea": {
+        "name": "Breach Notice",
+        "pitch": "A Telegram bot and public incident pages that turn Indian companies' cyber-incident filings into plain-language alerts for the people who use those apps, with what to do next.",
+        "why_now": "On 11 December Nazara disclosed in a regulatory filing that an unauthorised party used exposed credentials to reach cloud systems of Kiddopia maker Paper Boat Apps; contact, account, transaction and limited card data, and in a few cases bank and ID details, may be exposed. Parents learn of it only if they read filings or startup news.",
+        "why_now_url": "https://inc42.com/buzz/now-cybersecurity-breach-hits-nazara-owned-learning-app-kiddopia-user-data-exposed/",
+        "who": "Users of listed Indian consumer apps: parents on kids' apps, gamers, fintech and shopping-app users. Reach them through r/india and city subreddits, parenting groups sharing incident-page links, and personal-finance creators who already warn followers about scams.",
+        "gap": "HaveIBeenPwned covers leaked credential dumps and needs your email to appear in one; IndianBreaches.com keeps an archive (32 breaches documented) and a what-to-do guide but does not send per-app alerts or say it tracks company filings. Unsure: unlisted companies file no exchange disclosures, so coverage starts with listed firms and news-reported incidents only.",
+        "what": "Poll BSE and NSE corporate announcements plus CERT-In advisories for incident language; an LLM extracts company, app brands, data types and dates into a fixed schema; you approve each one. Users follow apps by name in a Telegram bot or by email; each alert links a public page with the source filing and a checklist (password reset, card block if card data, expect targeted fraud calls).",
+        "stack": "Python (httpx, BeautifulSoup) pollers on a cron, Postgres, an LLM API with JSON-schema output for extraction, Telegram Bot API and an email API for alerts, Next.js for incident pages.",
+        "first_hour": "Pull the last 90 days of BSE announcements, grep for 'cyber', 'unauthorised access' and 'incident', and hand-label the hits to see how many real disclosures a month you would have, and which consumer apps they name."
+      }
+    }
+  ]
+}
