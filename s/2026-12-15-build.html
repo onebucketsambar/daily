@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Build this — 15 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Tuesday, 15 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-15.html#build">Full issue · Tuesday, 15 December 2026</a></p><div class="solo"><section id="build" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Build this</p><h3>Small Debit Watch</h3><p class="pitch">A Telegram bot that turns your bank&#x27;s email alerts into instant pings for payments of ₹500 or less, once banks stop sending SMS for them in January.</p><dl><dt>Why now</dt><dd>From 1 January 2027, RBI rules make SMS alerts optional for transactions of ₹500 or less. SBI, HDFC, ICICI, Kotak and Axis are among banks dropping them (HDFC for UPI from 1 January, ICICI from 7 January), while free email alerts continue for all amounts. <a href="https://www.business-standard.com/finance/news/banks-stop-sms-alerts-transactions-500-or-less-january-2027-rbi-notice-126120900222_1.html">Source ↗</a></dd><dt>Who it's for</dt><dd>People who rely on SMS to spot unfamiliar small UPI debits, and families keeping an eye on an elderly parent&#x27;s account with their consent; reach them through r/personalfinanceindia and personal-finance creators covering the January change.</dd><dt>Why not existing tools</dt><dd>Bank apps push alerts only if installed and enabled, and inbox-reading trackers such as Glass Money and Vyaya are built for expense tracking, not instant alerts. Unsure: how fast each bank&#x27;s alert emails arrive, which decides whether &#x27;instant&#x27; holds.</dd><dt>MVP</dt><dd>Gmail forwarding to a per-user inbound address; parsers for the major banks&#x27; alert formats; a Telegram message per debit with amount, payee and channel; flags for repeated tiny debits, new payees and new autopay mandates; a link to the bank&#x27;s complaint page; a daily digest.</dd><dt>Stack</dt><dd>TypeScript on Cloudflare Email Workers, one parser per bank with an LLM fallback for unknown formats, Postgres, Telegram Bot API.</dd><dt>First hour</dt><dd>Collect real alert emails from three banks, write parsers that extract amount, payee, channel and time, and measure the delay between each payment and its email.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written each morning at 7:42 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>

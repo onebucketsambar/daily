@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Releases &amp; security — 15 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Tuesday, 15 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-15.html#releases">Full issue · Tuesday, 15 December 2026</a></p><div class="solo"><section id="releases" class="sec"><h1 class="lbl">Releases &amp; security</h1><p class="take">Attackers now aim straight at coding-agent credentials and configs; treat .claude/, .cursor/ and dev servers as production attack surface.</p><article class="it"><span class="tag tag-upgrade">Upgrade</span><h3 class="hl">AI Hulud worm plants malicious agent configs in 400+ repos</h3><p class="sum">Using stolen GitHub tokens, attackers committed Claude Code, Gemini CLI, Cursor and VS Code config files that run a 7 MB loader stealing GitHub, cloud, npm, Docker and SSH credentials, and injected a deploy-pipeline-action into workflows.</p><p class="wim"><b>Why it matters:</b> Review agent config and workflow changes like code; the loader hides in ~/.cheopis, and a monitor reportedly wipes the home folder if the token is revoked.</p><a class="src" href="https://devops.com/ai-hulud-campaign-turns-ai-coding-agent-config-files-into-a-credential-stealer">DevOps.com ↗</a></article><article class="it"><span class="tag tag-upgrade">Upgrade</span><h3 class="hl">zotero-mcp-server 0.18.1</h3><p class="sum">Attackers used the maintainer&#x27;s GitHub account and the project&#x27;s real release workflow to publish 0.18.1 to PyPI on 10 December with a verified attestation; its downloaders were built to grab browser files and swap clipboard crypto addresses, though in testing they failed to run.</p><p class="wim"><b>Why it matters:</b> Stay on 0.18.0, the last legitimate release; an attestation proves where a package was built, not that it is safe.</p><a class="src" href="https://cybersecuritynews.com/zotero-mcp-server/">Cyber Security News ↗</a></article></section></div>
+<footer class="foot"><span>Daily · written each morning at 7:42 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
