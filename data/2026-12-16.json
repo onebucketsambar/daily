@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-16",
+  "generated_at": "2026-12-16T02:45:00Z",
+  "sections": [
+    {
+      "slug": "top3",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "India and US substantially conclude interim trade deal",
+              "summary": "Piyush Goyal and USTR Jamieson Greer signed a joint statement at the G20 in Doral, Florida, on 14 December. Eligible Indian goods face a proposed 17% US tariff, and about $16 billion of exports across more than 1,850 product categories would be exempt from additional duties.",
+              "why": "Exporters, including pharma and textile suppliers, get a clearer tariff path, but nothing takes effect until both sides finish internal processes and sign.",
+              "source": "Business Standard",
+              "url": "https://www.business-standard.com/economy/news/india-us-interim-trade-deal-17-percent-tariff-indian-exports-benefits-modi-trump-dairy-pharma-126121500110_1.html"
+            },
+            {
+              "headline": "Half of ChatGPT's new advertisers are gone a month later",
+              "summary": "Similarweb counts 186,987 advertiser names on ChatGPT ads by 5 December, up from 602 at the March launch, but one-month retention was 51% in September and October. India took 15% of impressions in November; US CTR fell to 0.51%.",
+              "why": "Easy self-serve onboarding is not the same as performance; churn this high says most advertisers have not found ROI in chat ads yet.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/chatgpts-advertisers-keep-arriving-half-of-them-dont-stay/"
+            },
+            {
+              "headline": "UK orders Meta to let rival AI agents onto WhatsApp",
+              "summary": "The CMA's interim directions took effect on 14 December: third-party AI assistants and agents must be able to message WhatsApp users with +44 numbers on terms no worse than other businesses had on 8 December. Meta has five working days to change its Business Platform terms.",
+              "why": "It is the first enforceable crack in WhatsApp's AI Providers clause; anyone building WhatsApp agents should watch whether India's regulators follow.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/cma-forces-meta-to-treat-rival-ai-agents-like-any-other-whatsapp-business/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "india",
+      "groups": [
+        {
+          "label": "Politics & policy",
+          "items": [
+            {
+              "headline": "India and US substantially conclude interim trade deal",
+              "summary": "Piyush Goyal and USTR Jamieson Greer signed a joint statement at the G20 in Doral, Florida, on 14 December. Eligible Indian goods face a proposed 17% US tariff, and about $16 billion of exports across more than 1,850 product categories would be exempt from additional duties.",
+              "why": "Exporters, including pharma and textile suppliers, get a clearer tariff path, but nothing takes effect until both sides finish internal processes and sign.",
+              "source": "Business Standard",
+              "url": "https://www.business-standard.com/economy/news/india-us-interim-trade-deal-17-percent-tariff-indian-exports-benefits-modi-trump-dairy-pharma-126121500110_1.html"
+            }
+          ]
+        },
+        {
+          "label": "Tech & business",
+          "items": [
+            {
+              "headline": "ixigo to take control of Yatra Online for up to Rs 1,408 crore",
+              "summary": "ixigo will buy 55.59% of BSE/NSE-listed Yatra Online Ltd at Rs 110 a share for about Rs 959.55 crore, then make an open offer for up to 26%. First closing is expected by 15 April 2027; the US-listed parent is not part of the deal.",
+              "why": "It consolidates two of India's online travel platforms under one owner, a rare listed-on-listed travel-tech deal.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/yatra-shares-zoom-9-7-after-ixigo-signs-majority-acquisition-deal/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adtech",
+      "take": "Ad platforms are learning that self-serve onboarding fills the top of the funnel, but measurement and evidence decide who stays.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Half of ChatGPT's new advertisers are gone a month later",
+              "summary": "Similarweb counts 186,987 advertiser names on ChatGPT ads by 5 December, up from 602 at the March launch, but one-month retention was 51% in September and October. India took 15% of impressions in November; US CTR fell to 0.51%.",
+              "why": "Easy self-serve onboarding is not the same as performance; churn this high says most advertisers have not found ROI in chat ads yet.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/chatgpts-advertisers-keep-arriving-half-of-them-dont-stay/"
+            },
+            {
+              "headline": "ASCI draft would demand human trials for 'healthy' food ads",
+              "summary": "ASCI's draft food and beverage ad guidelines, dated 8 December, would require GCP human intervention studies for whole-product health claims, curb 'natural' labels on processed food, and bind influencers. Comments close 10 January 2027.",
+              "why": "Indian food brands and the creators they pay would need evidence on file before running health claims, including in performance creative.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/food-health-claims-in-india-may-need-human-trials-under-asci-draft/"
+            },
+            {
+              "headline": "Nielsen ONE Ads now measures Microsoft's ad properties",
+              "summary": "Nielsen said on 14 December that Nielsen ONE Ads now measures campaigns on Bing, MSN, Edge, Outlook and Microsoft Casual Games, deduplicating reach and frequency across CTV, mobile and desktop. Markets and pricing were not disclosed.",
+              "why": "Third-party deduplicated reach gives Microsoft inventory a currency buyers already use for TV, which matters as search budgets get re-examined.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/nielsen-starts-counting-how-many-people-see-ads-on-bing-msn-and-outlook/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "agents",
+      "take": "Distribution, not model quality, is the agent bottleneck now: regulators are prying open messaging channels while open-weight models keep closing the capability gap.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "UK orders Meta to let rival AI agents onto WhatsApp",
+              "summary": "The CMA's interim directions took effect on 14 December: third-party AI assistants and agents must be able to message WhatsApp users with +44 numbers on terms no worse than other businesses had on 8 December. Meta has five working days to change its Business Platform terms.",
+              "why": "It is the first enforceable crack in WhatsApp's AI Providers clause; anyone building WhatsApp agents should watch whether India's regulators follow.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/cma-forces-meta-to-treat-rival-ai-agents-like-any-other-whatsapp-business/"
+            },
+            {
+              "headline": "DeepSeek V4.1-Flash-1214 adds computer use and parallel tool calls",
+              "summary": "The MIT-licensed open-weight update adds desktop computer use and parallel tool calls, with a 1M-token context. DeepSeek reports Terminal-Bench rising from 39.2 to 61.1; API pricing is unchanged and the model ID stays deepseek-flash.",
+              "why": "A cheap, open-weight agent model with computer use is worth benchmarking against your current tool-calling model, though it needs about 614 GB of VRAM to self-host.",
+              "source": "MarkTechPost",
+              "url": "https://www.marktechpost.com/2026/12/14/deepseek-v4-1-flash-1214-computer-use/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "headlines",
+      "take": "AI labs are now buying plain CPU capacity by the billion, which tells you how much of agent workload is not GPU-bound.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Cloudflare signs $8.6 billion, seven-year compute deal with AI company",
+              "summary": "Cloudflare disclosed a contract worth more than $8.6 billion with an unnamed US AI company: $7.9 billion for CPU compute plus over $750 million of cloud services. It expects to deliver about 45% of the capacity by end of fiscal Q2 2027.",
+              "why": "Agent sandboxes and tool execution run on CPUs; this is the clearest sign yet that edge providers are becoming AI infrastructure vendors.",
+              "source": "Cloudflare (SEC filing)",
+              "url": "https://www.sec.gov/Archives/edgar/data/0001477333/000147733326000063/net8k12142026exhibit991.htm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "build",
+      "idea": {
+        "name": "PriorPrice",
+        "pitch": "A plug-in for small Indian online stores that logs every price change, shows the legally required 30-day prior price next to discounts, and produces the annual dark-pattern self-audit before the new e-commerce rules bite on 1 January.",
+        "why_now": "The Consumer Protection (E-Commerce) (Amendment) Rules, 2026, notified on 9 September, take effect on 1 January 2027. Discount claims must show the prior price, defined as the lowest price in the 30 days before the offer; imported goods need their country of origin; and entities must self-audit against the 2023 dark-pattern guidelines every year and display a certificate.",
+        "why_now_url": "https://www.legal500.com/intelligence/india/consumer-protection/consumer-protection-e-commerce-amendment-rules-2026-what-online-platforms-and-sellers-must-change-by-1-january-2027",
+        "who": "Owners of small Indian D2C stores on Shopify and WooCommerce who run frequent sales and have no compliance staff; reach them through Shopify India partner agencies, D2C founder communities and the app stores themselves.",
+        "gap": "Shopify's app store already lists several 'EU Omnibus' apps that track 30-day lowest prices, but they are built around EU labels and do not cover India's country-of-origin, seller-detail or dark-pattern self-audit requirements. Unsure: the rules apply to 'e-commerce entities', and whether a standalone D2C site counts needs checking against the rules' definitions before promising compliance.",
+        "what": "Shopify app plus WooCommerce plugin that snapshots every variant price daily, computes the 30-day lowest price, and renders an 'Earlier price' line beside any strike-through; a store scan that flags missing country-of-origin, seller address/GSTIN and best-before fields; and a dark-pattern checklist (fake urgency, pre-ticked add-ons, drip pricing) that exports a dated self-audit PDF.",
+        "stack": "TypeScript with Shopify's Remix app template and Admin GraphQL API, Postgres for price history, a small PHP plugin for WooCommerce posting to the same API, and an LLM pass over product pages to pre-fill the dark-pattern checklist.",
+        "first_hour": "Write the price-history job against a Shopify dev store: pull all variant prices via the Admin API, store daily snapshots, and compute the 30-day lowest price for one product that just went on sale."
+      }
+    }
+  ]
+}
