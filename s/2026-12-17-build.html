@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Build this — 17 Dec</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Thursday, 17 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-17.html#build">Full issue · Thursday, 17 December 2026</a></p><div class="solo"><section id="build" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Build this</p><h3>Handover Guard</h3><p class="pitch">A WhatsApp bot for people selling a used car or bike through a dealer under the new Form 29C rules: a pre-sale readiness check, then reminders and proof through the 10-day take-back window and six-month ownership deadline.</p><dl><dt>Why now</dt><dd>MoRTH&#x27;s Central Motor Vehicles (Eighteenth Amendment) Rules, 2026 take effect on 1 January 2027: pending challans or unpaid user fees block ownership transfer, vehicles without valid registration, insurance or PUC cannot go to dealers, owners get 10 days after Form 29C to take a vehicle back, and an unsold vehicle passes to the dealer after six months. <a href="https://www.business-standard.com/industry/auto/no-transfer-of-vehicles-with-pending-dues-legal-issues-to-dealers-from-jan-126121601141_1.html">Source ↗</a></dd><dt>Who it's for</dt><dd>Private sellers handing vehicles to local used-car and two-wheeler dealers, especially in tier-2 cities; reach them through dealer associations, Reddit/Facebook city groups and a shareable &#x27;Is my car ready to sell?&#x27; WhatsApp link.</dd><dt>Why not existing tools</dt><dd>CarInfo, mParivahan and similar apps already look up RC, challan and insurance details, and Cars24 or Spinny buy cars outright, but none track the seller&#x27;s side of the new Form 29C lifecycle (take-back deadline, dealer authorisation, dealer-to-dealer handovers). Unclear: how much of VAHAN data is reachable without official API access, so the MVP may rely on user-entered details and screenshots.</dd><dt>MVP</dt><dd>WhatsApp flow: enter RC number and insurance/PUC expiry, get a readiness checklist with links to pay challans; log the Form 29C submission date and dealer name; receive reminders on day 7 and day 9 of the take-back window and before the six-month mark; store time-stamped photos, odometer and handover note as a PDF.</dd><dt>Stack</dt><dd>TypeScript, WhatsApp Cloud API, Postgres, a cron worker for reminders, an LLM API to read RC/insurance screenshots into fields.</dd><dt>First hour</dt><dd>Write the reminder state machine (submitted, take-back window, listed, transferred, auto-transferred) from the rule text and wire one WhatsApp template message that fires on day 7.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written each morning at 7:42 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>

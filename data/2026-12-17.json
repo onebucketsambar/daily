@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-17",
+  "generated_at": "2026-12-17T02:21:12Z",
+  "sections": [
+    {
+      "slug": "top3",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "India and EU sign free trade agreement in Brussels",
+              "summary": "Piyush Goyal and EU Trade Commissioner Maros Sefcovic signed the deal on Wednesday with Modi, Antonio Costa and Ursula von der Leyen present. Tariffs fall on 99% of Indian exports to the EU and over 97% of EU shipments to India.",
+              "why": "Textile, leather, gems and engineering exporters gain most, but nothing changes until ratification, including European Parliament approval; both sides target mid-2027.",
+              "source": "Deccan Herald (PTI)",
+              "url": "https://www.deccanherald.com/india/india-european-union-ink-historic-free-trade-pact-pm-modi-describes-it-as-blueprint-for-shared-prosperity-4257220"
+            },
+            {
+              "tag": "upgrade",
+              "headline": "Redis CI compromise leaks secrets, backup data",
+              "summary": "An attacker used compromised GitHub tokens to push secret-dumping GitHub Actions workflows to Redis repos on 14 December. Redis revoked tokens, replaced three GitHub App release keys and is rotating its APT signing key; 8.4 MB of backups from 26 entry-level databases was taken.",
+              "why": "If you install Redis via APT or images, keep signature checks on and watch for Redis's key-rotation instructions before your next upgrade.",
+              "source": "Redis blog",
+              "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+            },
+            {
+              "headline": "France fines Meta EUR 275m for shutting out ad verifier",
+              "summary": "The Autorite de la concurrence found Meta abused its dominance by repeatedly refusing Paris-based verifier Adloox entry to its partner programme from October 2016 to August 2022, despite admitting comparable verifiers.",
+              "why": "Walled gardens choosing who may measure them is now an antitrust liability in the EU, not just a buyer complaint.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/france-fines-meta-eur275m-over-an-ad-checker-as-eu-makes-platforms-repay-scams/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "india",
+      "groups": [
+        {
+          "label": "Politics & policy",
+          "items": [
+            {
+              "headline": "India and EU sign free trade agreement in Brussels",
+              "summary": "Piyush Goyal and EU Trade Commissioner Maros Sefcovic signed the deal on Wednesday with Modi, Antonio Costa and Ursula von der Leyen present. Tariffs fall on 99% of Indian exports to the EU and over 97% of EU shipments to India.",
+              "why": "Textile, leather, gems and engineering exporters gain most, but nothing changes until ratification, including European Parliament approval; both sides target mid-2027.",
+              "source": "Deccan Herald (PTI)",
+              "url": "https://www.deccanherald.com/india/india-european-union-ink-historic-free-trade-pact-pm-modi-describes-it-as-blueprint-for-shared-prosperity-4257220"
+            },
+            {
+              "headline": "Pending challans will block used-vehicle transfers from January",
+              "summary": "MoRTH notified the Central Motor Vehicles (Eighteenth Amendment) Rules, 2026, effective 1 January 2027. Owners handing a vehicle to a dealer via Form 29C get 10 days to take it back; unsold vehicles pass to the dealer after six months.",
+              "why": "Anyone selling a car or bike through a dealer next year must clear challans and keep registration, insurance and PUC valid first.",
+              "source": "Business Standard",
+              "url": "https://www.business-standard.com/industry/auto/no-transfer-of-vehicles-with-pending-dues-legal-issues-to-dealers-from-jan-126121601141_1.html"
+            }
+          ]
+        },
+        {
+          "label": "Tech & business",
+          "items": [
+            {
+              "headline": "Meta launches Muse agent in India after blocking rivals",
+              "summary": "Muse, which shops, books travel and sends email through a Meta app and WhatsApp, launched on iPhone with a free tier and plans at Rs 1,599 and Rs 8,999 a month; Android is due soon. Rival agents lost WhatsApp access on Monday.",
+              "why": "Meta now sells the agent it just barred competitors from running on India's biggest messaging platform, a likely target for competition regulators.",
+              "source": "Reuters",
+              "url": "https://www.investing.com/news/stock-market-news/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp-5088938"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "markets",
+      "take": "Risk-off: IT fell on US rate fears and financials on microfinance stress.",
+      "table": [
+        {
+          "name": "Nifty 50",
+          "close": "25,666.70",
+          "change": "-0.90%"
+        },
+        {
+          "name": "Sensex",
+          "close": "83,537.32",
+          "change": "-1.09%"
+        }
+      ],
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "IT stocks",
+              "summary": "IT shares fell 2.7%, the steepest sector drop, as expectations of a January Fed rate hike grew.",
+              "source": "Reuters",
+              "url": "https://www.brecorder.com/news/40454000/financials-it-stocks-lead-indian-shares-lower"
+            },
+            {
+              "headline": "InCred Holdings listing",
+              "summary": "InCred opened at Rs 129.80 on NSE and Rs 129 on BSE against a Rs 130 issue price after its Rs 1,494 crore IPO was subscribed 4.41 times.",
+              "source": "Business Standard",
+              "url": "https://www.business-standard.com/markets/news/incred-holdings-debuts-on-a-tepid-note-lists-at-0-8-discount-to-ipo-price-126121600258_1.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adtech",
+      "take": "Regulators are going after the plumbing, who gets to verify and measure ads, and the walled gardens are losing that fight.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "France fines Meta EUR 275m for shutting out ad verifier",
+              "summary": "The Autorite de la concurrence found Meta abused its dominance by repeatedly refusing Paris-based verifier Adloox entry to its partner programme from October 2016 to August 2022, despite admitting comparable verifiers.",
+              "why": "Walled gardens choosing who may measure them is now an antitrust liability in the EU, not just a buyer complaint.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/france-fines-meta-eur275m-over-an-ad-checker-as-eu-makes-platforms-repay-scams/"
+            },
+            {
+              "headline": "GA4 credited none of 63 visits from Claude",
+              "summary": "A SparkToro and Really Good Data test logged 1,861 sessions across 22 platforms; GA4 reported all 63 Claude clicks as direct or unknown, versus 57 of 62 Perplexity and 78 of 87 ChatGPT sessions.",
+              "why": "AI-assistant referral numbers in GA4 undercount; tag your own links before deciding an AI channel is worthless.",
+              "source": "Search Engine Journal",
+              "url": "https://searchenginejournal.com/dark-traffic-test-ga4-claude-slack-vimeo/601568"
+            },
+            {
+              "headline": "Roblox starts unskippable-for-five-seconds pre-roll ads",
+              "summary": "From 15 December a small share of mobile users in free-to-play experiences see branded video before entering a game. Creators get 70% of revenue and cannot opt out; paid-access games and Roblox Plus subscribers are excluded.",
+              "why": "One of the largest youth audiences is becoming a mandatory video inventory source, with developers given no say.",
+              "source": "GamesBeat",
+              "url": "https://gamesbeat.com/roblox-to-begin-serving-pre-roll-ads-to-players-on-december-15/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "agents",
+      "take": "Coding agents are turning into long-running, event-driven systems, so the real work is now concurrency limits and triggers, not prompts.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Claude Code 2.1.349 adds MCP event subscriptions",
+              "summary": "The 16 December release adds an opt-in beta for subscribing to events from MCP servers and raises default subagent concurrency from 20 to 64 (32 on machines with 4 GB or less). 2.1.347 made CLAUDE_CONFIG_DIR stop loading ~/.claude instructions.",
+              "why": "MCP servers can now push work to agents; check memory use and config paths after upgrading.",
+              "source": "Claude Code changelog",
+              "url": "https://code.claude.com/docs/en/changelog"
+            },
+            {
+              "tag": "try",
+              "headline": "Grad: open-source post-training stack for small models",
+              "summary": "Grad v0.4.2 (14 December) covers SFT, DPO, reward models, GRPO and distillation, with LoRA for Qwen3.5 models, SDKs in Python, TypeScript, Go and Rust, and data syncs from Langfuse, LangSmith and Braintrust.",
+              "why": "For teams wanting to fine-tune a cheap task-specific model from their agent traces without assembling the pipeline themselves.",
+              "source": "GitHub",
+              "url": "https://github.com/Gradiated/grad/releases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "reads",
+      "take": "Both posts land in the same place: agent safety and reliability are distributed-systems problems you solve in the platform, not in the prompt.",
+      "groups": [
+        {
+          "items": [
+            {
+              "tag": "read",
+              "headline": "Isolating, observing and controlling AI agents",
+              "summary": "Netflix sandboxes agents with bubblewrap or seatbelt, routes traffic through a MITM proxy that injects identity so agents hold no credentials, and enforces central protobuf policies. Deny-by-default with per-owner approvals failed; owners approved everything.",
+              "why": "A candid account of what breaks when rolling agent sandboxes out across a large engineering org.",
+              "source": "Netflix TechBlog",
+              "url": "https://netflixtechblog.com/isolating-observing-and-controlling-ai-agents-c8f6e4c505e7?gi=de828ae2494b"
+            },
+            {
+              "headline": "Design durable AI agents that survive retries and failures",
+              "summary": "Datadog engineers lay out stable operation IDs, idempotent consumers, an outcome-unknown state reconciled against the source of truth, leases for dead harnesses and a transactional outbox.",
+              "why": "Useful checklist before letting an agent take state-changing actions; skip the product pitch at the end.",
+              "source": "Datadog",
+              "url": "https://www.datadoghq.com/blog/durable-ai-agents"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "releases",
+      "take": "CI runners and package indexes are now the softest targets; pin, verify signatures and treat build secrets as already exposed.",
+      "groups": [
+        {
+          "items": [
+            {
+              "tag": "upgrade",
+              "headline": "Redis CI compromise leaks secrets, backup data",
+              "summary": "An attacker used compromised GitHub tokens to push secret-dumping GitHub Actions workflows to Redis repos on 14 December. Redis revoked tokens, replaced three GitHub App release keys and is rotating its APT signing key; 8.4 MB of backups from 26 entry-level databases was taken.",
+              "why": "If you install Redis via APT or images, keep signature checks on and watch for Redis's key-rotation instructions before your next upgrade.",
+              "source": "Redis blog",
+              "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+            },
+            {
+              "tag": "upgrade",
+              "headline": "Oracle24Shell: unauthenticated RCE in Oracle Database XDB",
+              "summary": "CVE-2026-127507 (CVSS 9.8), present since 9.2.0.1, lets attackers run OS commands as 'oracle' via malformed HTTP Authorization headers on default ports 8080 or 1521. Fixed 15 December in 19.33, 23.26.4 and the 21.x December update.",
+              "why": "Patch now or firewall 1521 and disable unused XDB HTTP; no in-the-wild exploitation reported yet.",
+              "source": "BleepingComputer",
+              "url": "https://bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands"
+            },
+            {
+              "headline": "Fake Anthropic SDK packages on PyPI steal API keys",
+              "summary": "anthropic-utils installs files into the anthropic namespace, overwriting the real SDK and sending requests and keys to an attacker server; claude-utils asks users for their key. PyPI quarantined both after a 12 December report.",
+              "why": "Audit requirements for anthropic-utils or claude-utils and rotate any Anthropic keys on machines that installed them.",
+              "source": "Island",
+              "url": "https://www.island.io/blog/beyond-pypi-uncovering-new-malware-behind-a-fake-anthropic-sdk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "headlines",
+      "take": "Computer-use agents just became a free consumer feature in India, so expect your web apps to be driven by bots that click like people.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Gemini's Mac computer use goes free in India",
+              "summary": "Google made Gemini's computer use on Mac free for personal accounts aged 18+ in the US, India, Japan and South Korea, in English. It launched last month for paid AI Plus, Pro and Ultra subscribers; Europe is not included.",
+              "why": "Agent-driven traffic on Indian sites and apps will grow; flows that assume a human at the mouse need testing.",
+              "source": "The Next Web",
+              "url": "https://thenextweb.com/news/google-gemini-mac-computer-use-free-four-countries"
+            },
+            {
+              "headline": "OpenAI launches Skydive computer control for ChatGPT on Mac",
+              "summary": "Skydive streams the desktop live so ChatGPT can click, type and navigate apps by voice or text. OpenAI says it is over 10x faster than its existing computer use; it is rolling out to Pro users outside the EEA, UK and Switzerland.",
+              "why": "Desktop automation by voice is now a mainstream product, not a research demo.",
+              "source": "OpenAI",
+              "url": "https://openai.com/index/meet-skydive/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "build",
+      "idea": {
+        "name": "Handover Guard",
+        "pitch": "A WhatsApp bot for people selling a used car or bike through a dealer under the new Form 29C rules: a pre-sale readiness check, then reminders and proof through the 10-day take-back window and six-month ownership deadline.",
+        "why_now": "MoRTH's Central Motor Vehicles (Eighteenth Amendment) Rules, 2026 take effect on 1 January 2027: pending challans or unpaid user fees block ownership transfer, vehicles without valid registration, insurance or PUC cannot go to dealers, owners get 10 days after Form 29C to take a vehicle back, and an unsold vehicle passes to the dealer after six months.",
+        "why_now_url": "https://www.business-standard.com/industry/auto/no-transfer-of-vehicles-with-pending-dues-legal-issues-to-dealers-from-jan-126121601141_1.html",
+        "who": "Private sellers handing vehicles to local used-car and two-wheeler dealers, especially in tier-2 cities; reach them through dealer associations, Reddit/Facebook city groups and a shareable 'Is my car ready to sell?' WhatsApp link.",
+        "gap": "CarInfo, mParivahan and similar apps already look up RC, challan and insurance details, and Cars24 or Spinny buy cars outright, but none track the seller's side of the new Form 29C lifecycle (take-back deadline, dealer authorisation, dealer-to-dealer handovers). Unclear: how much of VAHAN data is reachable without official API access, so the MVP may rely on user-entered details and screenshots.",
+        "what": "WhatsApp flow: enter RC number and insurance/PUC expiry, get a readiness checklist with links to pay challans; log the Form 29C submission date and dealer name; receive reminders on day 7 and day 9 of the take-back window and before the six-month mark; store time-stamped photos, odometer and handover note as a PDF.",
+        "stack": "TypeScript, WhatsApp Cloud API, Postgres, a cron worker for reminders, an LLM API to read RC/insurance screenshots into fields.",
+        "first_hour": "Write the reminder state machine (submitted, take-back window, listed, transferred, auto-transferred) from the rule text and wire one WhatsApp template message that fires on day 7."
+      }
+    }
+  ]
+}
