@@ -1,0 +1,273 @@
+{
+ "date": "2026-12-18",
+ "generated_at": "2026-12-18T02:27:00Z",
+ "sections": [
+  {
+   "slug": "top3",
+   "groups": [
+    {
+     "items": [
+      {
+       "headline": "Finance panel chief says India should not legalise crypto yet",
+       "summary": "Bhartruhari Mahtab, who chairs Parliament's finance committee, called legal status for crypto \"a very wrong step at present\". The panel's draft report on virtual digital assets may be tabled in the winter session from 21 December.",
+       "why": "Crypto exchanges and holders, already paying 30% tax and 1% TDS, get Parliament's clearest signal when it is tabled.",
+       "source": "Inc42",
+       "url": "https://inc42.com/buzz/india-should-hold-off-on-legalising-crypto-parl-panel-chief/"
+      },
+      {
+       "headline": "AppLovin offers $1.5 billion to buy Criteo",
+       "summary": "AppLovin's put-option offer values Criteo at about $1.5 billion, a 50%-100% premium to recent valuations. Criteo plans to reincorporate in Delaware as early as January 2027; AppLovin owes $90 million if regulators block an approved deal.",
+       "why": "It would put Criteo's commerce and retargeting business inside a mobile ad giant; EU antitrust review is the main hurdle.",
+       "source": "AdExchanger",
+       "url": "https://adexchanger.com/mobile/applovin-and-criteo-have-a-deal-but-can-they-make-it-happen"
+      },
+      {
+       "tag": "upgrade",
+       "headline": "Node.js 26.15.1: critical JSON.parse memory bug",
+       "summary": "CVE-2026-143945 (CVSS 9.8): deeply nested malformed JSON makes JSON.parse throw but leaves V8 memory corrupted, enabling unauthenticated crashes and, in one test, code execution. All 26.x before 26.15.1 are affected; 22 and 24 are not.",
+       "why": "Catching the error and body parsers don't help; upgrade Node 26 services and restart them.",
+       "source": "The Hacker News",
+       "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "india",
+   "groups": [
+    {
+     "label": "Politics & policy",
+     "items": [
+      {
+       "headline": "Finance panel chief says India should not legalise crypto yet",
+       "summary": "Bhartruhari Mahtab, who chairs Parliament's finance committee, called legal status for crypto \"a very wrong step at present\". The panel's draft report on virtual digital assets may be tabled in the winter session from 21 December.",
+       "why": "Crypto exchanges and holders, already paying 30% tax and 1% TDS, get Parliament's clearest signal when it is tabled.",
+       "source": "Inc42",
+       "url": "https://inc42.com/buzz/india-should-hold-off-on-legalising-crypto-parl-panel-chief/"
+      },
+      {
+       "headline": "India and Qatar conclude investment agreement talks",
+       "summary": "Nirmala Sitharaman and Qatar's Ahmed bin Mohammed Al-Sayed announced the end of Bilateral Investment Agreement negotiations at a joint task force meeting in New Delhi on 15 December. No signing date was given.",
+       "why": "Once signed, it sets terms for investors in both countries; both governments tie it to doubling bilateral trade by 2030.",
+       "source": "ThePrint (PTI)",
+       "url": "https://theprint.in/economy/india-qatar-conclude-negotiations-on-bilateral-investment-agreement/3127352/"
+      }
+     ]
+    },
+    {
+     "label": "Tech & business",
+     "items": [
+      {
+       "headline": "Dream11 to launch AI platform for sports fans in January",
+       "summary": "Co-founder Harsh Jain said Dream11's AI platform for sports fans and creators launches mid-January, after the 2025 online gaming law halted its paid fantasy contests. Features are unannounced.",
+       "why": "A test of whether India's biggest real-money gaming brand can survive as a consumer AI product.",
+       "source": "Inc42",
+       "url": "https://inc42.com/buzz/dream11-to-begin-new-innings-with-ai-platform-for-sports-fans/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "markets",
+   "take": "Range-bound and cautious, with higher crude and worries about US rate hikes capping risk appetite.",
+   "table": [
+    {
+     "name": "Nifty 50",
+     "close": "25,660.25",
+     "change": "-0.03%"
+    },
+    {
+     "name": "Sensex",
+     "close": "83,586.55",
+     "change": "+0.06%"
+    }
+   ]
+  },
+  {
+   "slug": "adtech",
+   "take": "With buyers cash-rich and independents cheap, 2027's open-web ad tech will be shaped by who gets bought, not who ships.",
+   "groups": [
+    {
+     "items": [
+      {
+       "headline": "AppLovin offers $1.5 billion to buy Criteo",
+       "summary": "AppLovin's put-option offer values Criteo at about $1.5 billion, a 50%-100% premium to recent valuations. Criteo plans to reincorporate in Delaware as early as January 2027; AppLovin owes $90 million if regulators block an approved deal.",
+       "why": "It would put Criteo's commerce and retargeting business inside a mobile ad giant; EU antitrust review is the main hurdle.",
+       "source": "AdExchanger",
+       "url": "https://adexchanger.com/mobile/applovin-and-criteo-have-a-deal-but-can-they-make-it-happen"
+      },
+      {
+       "headline": "EU Parliament study says cookie savings were counted twice",
+       "summary": "A European Parliament (EPRS) assessment says the Commission's €4.5bn-a-year user-time saving and a separate €500m \"cookie consent\" saving appear to count the same time twice, using 2014-2016 cost inputs.",
+       "why": "It gives MEPs grounds to challenge the economic case for the Commission's consent-rule changes.",
+       "source": "PPC Land",
+       "url": "https://ppc.land/brussels-counted-cookie-banner-time-twice-parliament-study-says"
+      },
+      {
+       "headline": "Amazon brings location-based Prime Video ads to India",
+       "summary": "Since 8 December, advertisers in India, Australia and Japan can run interactive Prime Video ads that swap nearby store details, promotions and URLs by state, prefecture or postcode.",
+       "why": "Indian retailers and D2C brands get streaming ads that point to a local store, previously an Americas-only format.",
+       "source": "PPC Land",
+       "url": "https://ppc.land/same-ad-different-postcode-amazon-brings-local-prime-video-ads-to-3-markets"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "agents",
+   "take": "Standalone coding-agent startups are being folded into platforms; bet on open harnesses you can fork, not on any vendor's credits.",
+   "groups": [
+    {
+     "items": [
+      {
+       "headline": "Replit buys Cline; hosted credits end 15 January",
+       "summary": "Replit's largest acquisition brings the whole Cline team over. The extension stays Apache 2.0 on GitHub, but sign-ups are closed, subscriptions won't renew, and credits work until 15 January 2027.",
+       "why": "Teams on Cline's hosted credits must switch provider within four weeks; the open-source agent stays.",
+       "source": "Unite.AI",
+       "url": "https://www.unite.ai/replit-acquires-cline-to-expand-enterprise-ai-deployment-options/"
+      },
+      {
+       "tag": "try",
+       "headline": "opencode 2.6 drops Electron and lets subagents nest",
+       "summary": "The open-source coding agent's desktop app and embedded web UI moved from Electron to a native runtime called Rune, which the changelog says is up to 100x faster. Subagents can now spawn their own subagents.",
+       "why": "Worth testing as a model-agnostic agent with a native app; the web UI now needs Chrome/Edge 137+ or Safari 27+.",
+       "source": "opencode changelog",
+       "url": "https://opencode.ai/changelog"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "reads",
+   "take": "The best infra writing this week is about idempotency and replayable ledgers, exactly what most AI-era systems skip.",
+   "groups": [
+    {
+     "items": [
+      {
+       "tag": "read",
+       "headline": "Building Databricks' cross-cloud billing and rating engine",
+       "summary": "Streaming pipelines on Delta Lake rate billions of metering events a day across three clouds, with two idempotency layers, append-only corrections and a three-month parallel run before cutover.",
+       "why": "A concrete blueprint for exactly-once money movement on streams, reusable for ad billing.",
+       "source": "Databricks",
+       "url": "https://www.databricks.com/blog/building-databricks-cross-cloud-billing-and-rating-engine"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "releases",
+   "take": "Exploitability now depends on the attacker's model, not the bug, so 'hard to exploit' is no reason to defer a patch.",
+   "groups": [
+    {
+     "items": [
+      {
+       "tag": "upgrade",
+       "headline": "Node.js 26.15.1: critical JSON.parse memory bug",
+       "summary": "CVE-2026-143945 (CVSS 9.8): deeply nested malformed JSON makes JSON.parse throw but leaves V8 memory corrupted, enabling unauthenticated crashes and, in one test, code execution. All 26.x before 26.15.1 are affected; 22 and 24 are not.",
+       "why": "Catching the error and body parsers don't help; upgrade Node 26 services and restart them.",
+       "source": "The Hacker News",
+       "url": "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html"
+      },
+      {
+       "tag": "upgrade",
+       "headline": "Drupal 11.5.1: exploited JSON:API access flaw",
+       "summary": "CVE-2026-154269, missing access checks in core's JSON:API module, is exploited in the wild, Drupal says. Fixes: 12.0.1, 11.5.1, 11.4.15 and a one-off 10.6.24.",
+       "why": "Any Drupal site with JSON:API installed should patch today.",
+       "source": "The Hacker News",
+       "url": "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html"
+      },
+      {
+       "tag": "upgrade",
+       "headline": "NGINX 1.31.9: HTTP/2 overflow proven reliably exploitable",
+       "summary": "OpenAI says GPT-6 Cyber adapted an exploit for CVE-2026-123007 at runtime and got code execution in every trial, where a hardcoded exploit consistently failed. Fixed in NGINX 1.31.9 and 1.30.7.",
+       "why": "A bug assumed hard to exploit isn't; upgrade any unpatched NGINX serving HTTP/2.",
+       "source": "OpenAI",
+       "url": "https://openai.com/index/dynamic-weird-machine-programming"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "headlines",
+   "take": "Single-vendor SaaS concentration is now an operational risk, not a design-review talking point.",
+   "groups": [
+    {
+     "items": [
+      {
+       "headline": "Microsoft 365 hit by third outage in a week",
+       "summary": "Users worldwide, including in six Indian metros, hit sign-in loops and HTTP 503 errors on 17 December; Microsoft fixed it within a couple of hours. It follows the 13 December Azure Storage outage.",
+       "why": "Three disruptions in a week is a pattern; teams running incidents on Teams need a fallback channel.",
+       "source": "Inc42",
+       "url": "https://inc42.com/buzz/microsoft-365-sees-another-global-outage-third-within-a-week/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "week",
+   "groups": [
+    {
+     "label": "The week's five",
+     "items": [
+      {
+       "headline": "India and EU sign free trade agreement in Brussels",
+       "summary": "Piyush Goyal and EU Trade Commissioner Maros Sefcovic signed the deal on Wednesday with Modi, Antonio Costa and Ursula von der Leyen present. Tariffs fall on 99% of Indian exports to the EU and over 97% of EU shipments to India.",
+       "why": "Textile, leather, gems and engineering exporters gain most, but nothing changes until ratification, including European Parliament approval.",
+       "source": "Deccan Herald (PTI)",
+       "url": "https://www.deccanherald.com/india/india-european-union-ink-historic-free-trade-pact-pm-modi-describes-it-as-blueprint-for-shared-prosperity-4257220"
+      },
+      {
+       "headline": "India and US substantially conclude interim trade deal",
+       "summary": "Piyush Goyal and USTR Jamieson Greer signed a joint statement at the G20 in Florida. Eligible Indian goods face a 17% US tariff, and about $16 billion of exports across more than 1,850 product categories would be exempt from additional duties.",
+       "why": "Exporters, including pharma and textile suppliers, get a clearer tariff path, but nothing takes effect until both sides finish internal processes and sign.",
+       "source": "Business Standard",
+       "url": "https://www.business-standard.com/economy/news/india-us-interim-trade-deal-17-percent-tariff-indian-exports-benefits-modi-trump-dairy-pharma-126121500110_1.html"
+      },
+      {
+       "headline": "Azure outage forces IndiGo to cancel 287 flights",
+       "summary": "An Azure Storage failure from about 22:50 IST on 13 December disrupted IndiGo's reservation and check-in systems; 287 of 2,253 scheduled flights (12.7%) were cancelled and about 51,264 passengers affected.",
+       "why": "One provider's storage fault disrupted India's largest airline for a day, cancelling one in eight flights; check your own single-cloud and single-region dependencies.",
+       "source": "AeroTime",
+       "url": "https://www.aerotime.aero/articles/indigo-flight-cancellations-microsoft-azure-outage"
+      },
+      {
+       "tag": "upgrade",
+       "headline": "Vite exploits now plant backdoor that steals agent tokens",
+       "summary": "Attacks on CVE-2026-140097 (CVSS 9.1) against network-exposed Vite dev servers install a hidden /_sw_rpc endpoint that steals Claude Code, Codex, Gemini CLI, AWS, Kubernetes and .env secrets; Lupovis found it on 48 addresses in 20 countries.",
+       "why": "New since the KEV listing: patch Vite, stop exposing dev servers with --host, and rotate agent tokens on any exposed machine.",
+       "source": "The Hacker News",
+       "url": "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html"
+      },
+      {
+       "headline": "UK orders Meta to let rival AI agents onto WhatsApp",
+       "summary": "The CMA's interim directions took effect on 14 December: third-party AI assistants and agents must be able to message WhatsApp users with +44 numbers on terms no worse than other businesses had on 8 December. Meta has five working days to change its Business Platform terms.",
+       "why": "It is the first enforceable crack in WhatsApp's AI Providers clause; anyone building WhatsApp agents should watch whether India's regulators follow.",
+       "source": "PPC Land",
+       "url": "https://ppc.land/cma-forces-meta-to-treat-rival-ai-agents-like-any-other-whatsapp-business/"
+      }
+     ]
+    }
+   ],
+   "idea": {
+    "name": "Horizon Desk",
+    "pitch": "A weekly matcher telling Indian researchers which Horizon Europe Pillar II calls fit their work, with likely EU partners.",
+    "why_now": "India is set to join Horizon Europe in January 2027, subject to signing; Indian researchers and organisations can then get direct funding and lead Pillar II projects in health, AI, space, climate, energy and bioeconomy.",
+    "why_now_url": "https://www.timeshighereducation.com/node/745941",
+    "who": "Faculty and research offices at IITs, IISc, CSIR labs and universities, plus deep-tech startups; reach them via research-office lists and EURAXESS India events.",
+    "gap": "The EU Funding & Tenders Portal partner search and EURAXESS list calls and partners generically; nothing is built for Indian applicants. Which calls Indians can lead depends on the agreement entering into force, so track that status.",
+    "what": "Ingest open Pillar II calls; rank them against a pasted research summary with LLM notes on scope, budget and deadline; suggest past coordinators from CORDIS data; weekly email.",
+    "stack": "Python, Postgres with pgvector, an LLM API, Next.js, Amazon SES.",
+    "saturday": "Build the call ingester, normalise and embed calls, and a CLI returning the top 10 calls for an abstract.",
+    "sunday": "Add CORDIS partner suggestions, a sign-up page, and send the first digest to five researchers.",
+    "done_when": "Five researchers each find at least one call they will pursue, and every suggested partner links to a real EU project."
+   }
+  }
+ ]
+}
