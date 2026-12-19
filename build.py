@@ -17,6 +17,7 @@ Data file schema (one file per IST date), current format:
      "table": [{"name": "Nifty 50", "close": "24,512.30", "change": "+0.42%"}],
      "groups": [{"items": [QUICK x up to 2]}]},                          # optional movers
     {"slug": "signal", "groups": [{"items": [SIGNAL x 1]}]},             # every day
+    {"slug": "dayidea", "idea": DAYIDEA},                                # Sunday to Friday
     {"slug": "idea", "idea": IDEA},                                      # Saturdays only
     {"slug": "week", "groups": [{"items": [STORY x up to 5]}]}           # Saturdays only
   ]
@@ -29,6 +30,7 @@ QUICK  = {"topic": "India", "tag": "(optional)", "headline": "...",
 SIGNAL = {"topic": "Demand", "headline": "What people are asking for",
           "summary": "The evidence, in 1-2 sentences.", "why": "What it could become.",
           "source": "...", "url": "https://..."}
+DAYIDEA = {"name", "pitch", "demand", "evidence": [1+ links, first-hand], "who", "pays", "gap", "what"}
 IDEA   = {"name", "pitch", "demand" (the evidence people want it),
           "evidence": [{"text", "url"}, ...] (3+ links, at least one first-hand: a thread, post or reviews),
           "who" (who uses it), "pays" (who pays and roughly how much), "gap" (named competitors and
@@ -60,6 +62,7 @@ SECTIONS = {
     "quick": "Quick hits",
     "markets": "Markets",
     "signal": "Demand signal",
+    "dayidea": "Idea of the day",
     "idea": "Idea of the week",
     "week": "Best of the week",
     # older format
@@ -73,7 +76,7 @@ SECTIONS = {
     "build": "Build this",
 }
 ORDER = ["top5", "top3", "quick", "india", "markets", "adtech", "agents", "reads", "releases",
-         "headlines", "signal", "build", "idea", "week"]
+         "headlines", "signal", "build", "dayidea", "idea", "week"]
 LEGACY_MAIN = ["india", "adtech", "agents", "reads", "releases", "headlines"]
 NO_WHY = ("markets", "week", "quick")  # sections whose items don't need a why
 TAGS = {"upgrade": "Upgrade", "try": "Try", "read": "Read"}
@@ -157,6 +160,15 @@ def validate(name, d):
             for k in ("name", "pitch", "why_now", "what", "stack"):
                 if not str(idea.get(k, "")).strip():
                     fail(f"{name}/{slug}: idea missing {k!r}")
+        if slug == "dayidea":
+            if not idea:
+                fail(f"{name}/dayidea: needs an 'idea'")
+            for k in ("name", "pitch", "demand", "who", "pays", "gap", "what"):
+                if not str(idea.get(k, "")).strip():
+                    fail(f"{name}/dayidea: idea missing {k!r}")
+            ev = idea.get("evidence", [])
+            if not ev or not all(str(x.get("url", "")).startswith("http") and x.get("text") for x in ev):
+                fail(f"{name}/dayidea: needs at least 1 first-hand 'evidence' link with text and url")
         if slug == "idea":
             if not idea:
                 fail(f"{name}/idea: needs an 'idea'")
@@ -168,7 +180,7 @@ def validate(name, d):
             if len(ev) < need or not all(str(x.get("url", "")).startswith("http") and x.get("text") for x in ev):
                 fail(f"{name}/idea: needs at least {need} 'evidence' links, each with text and url "
                      "(at least one first-hand: people asking for it or complaining about the problem)")
-        if slug not in ("build", "idea") and not s.get("groups") and not s.get("table"):
+        if slug not in ("build", "idea", "dayidea") and not s.get("groups") and not s.get("table"):
             fail(f"{name}/{slug}: needs at least one group of items")
 
 
@@ -297,6 +309,11 @@ def web_idea_week(s, h="h2"):
             f'{web_idea(s["idea"], "Idea of the week")}</div></section>')
 
 
+def web_dayidea(s, h="h2"):
+    return (f'<section id="dayidea" class="band"><div class="band-row">'
+            f'{web_idea(s["idea"], "Idea of the day")}</div></section>')
+
+
 def web_week(s, h="h2"):
     lis = "".join(
         f'<li><span class="n">{n}</span><span><b>{e(it["headline"])}.</b> '
@@ -374,6 +391,7 @@ def web_build(s, h="h2"):
 
 
 RENDER = {"top5": web_top5, "quick": web_quick, "signal": web_signal, "idea": web_idea_week,
+          "dayidea": web_dayidea,
           "week": web_week, "top3": web_top3, "markets": web_markets, "build": web_build}
 
 
@@ -421,7 +439,7 @@ def issue_body(day):
         side = "".join(RENDER[k](secs[k]) for k in ("markets", "signal") if k in secs)
         out.append(f'<div class="cols"><main class="main">{main}</main>'
                    + (f'<aside class="side">{side}</aside>' if side else "") + "</div>")
-        for k in ("idea", "week"):
+        for k in ("dayidea", "idea", "week"):
             if k in secs:
                 out.append(RENDER[k](secs[k]))
         return "".join(out)
