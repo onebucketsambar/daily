@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-19",
+  "generated_at": "2026-12-19T02:26:46Z",
+  "sections": [
+    {
+      "slug": "top3",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Supreme Court: no full toll on incomplete highways",
+              "summary": "A bench of Justices Ujjal Bhuyan and Atul S. Chandurkar held on 18 December that toll cannot be charged at full rate on an incomplete or poorly maintained national highway, upholding a cut to 20% of earlier rates at the Lakhanpur and Bann plazas on NH-44.",
+              "why": "Gives road users a Supreme Court precedent to seek suspended or reduced toll on stretches under construction or in poor repair.",
+              "source": "LiveLaw",
+              "url": "https://www.livelaw.in/supreme-court/toll-cannot-be-levied-if-highway-is-incomplete-or-poorly-maintained-supreme-court-563214"
+            },
+            {
+              "headline": "EU fines TikTok EUR 1.91bn over addictive design",
+              "summary": "The European Commission fined TikTok EUR 1.91bn under the Digital Services Act, the largest DSA fine yet, for failing to assess and mitigate harms from its design. It must submit a plan by end-May 2027 covering infinite scroll, screen-time breaks and night-time use by minors. TikTok will appeal.",
+              "why": "Engagement-maximising feed design is now a regulated risk in the EU, not just a product choice.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/eu-fines-tiktok-eur1-91bn-over-an-app-that-functions-like-a-slot-machine/"
+            },
+            {
+              "headline": "Google ships Gemini Helium for high-volume agent work",
+              "summary": "Gemini Helium costs $1.50/$7.50 per million input/output tokens with a 1M-token context, and Google says Helium cuts unrequested actions by more than half versus Gemini Hydrogen. It reintroduces a minimal thinking level in the API and is rolling out across the Gemini API, AI Studio and Antigravity.",
+              "why": "A cheaper default for subagents and scoped edits; rerun your own evals before switching.",
+              "source": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "india",
+      "groups": [
+        {
+          "label": "Politics & policy",
+          "items": [
+            {
+              "headline": "Supreme Court: no full toll on incomplete highways",
+              "summary": "A bench of Justices Ujjal Bhuyan and Atul S. Chandurkar held on 18 December that toll cannot be charged at full rate on an incomplete or poorly maintained national highway, upholding a cut to 20% of earlier rates at the Lakhanpur and Bann plazas on NH-44.",
+              "why": "Gives road users a Supreme Court precedent to seek suspended or reduced toll on stretches under construction or in poor repair.",
+              "source": "LiveLaw",
+              "url": "https://www.livelaw.in/supreme-court/toll-cannot-be-levied-if-highway-is-incomplete-or-poorly-maintained-supreme-court-563214"
+            }
+          ]
+        },
+        {
+          "label": "Tech & business",
+          "items": [
+            {
+              "headline": "Centre to call Meta over WhatsApp curbs on rival AI",
+              "summary": "IT Minister Ashwini Vaishnaw said the government will call Meta to discuss why it adopted a policy barring third-party general-purpose AI assistants from the WhatsApp Business API, days after Meta launched its own Muse agent in India.",
+              "why": "Indian startups building AI assistants on WhatsApp now have the government asking questions alongside the UK and EU regulators.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/meta-muse-meta-faces-govt-scrutiny-over-whatsapp-ai-restrictions/"
+            },
+            {
+              "headline": "Blume Ventures to close Fund V at Rs 2,400 crore",
+              "summary": "Blume's fifth fund (about $260 million) will back early-stage deeptech, AI, consumer and SMB, and fintech startups with $2-6 million first cheques, reserving about half for follow-ons. 25 investors, including SIDBI and the RDI Fund, make up over 98% of the corpus.",
+              "why": "More early-stage capital earmarked for Indian deeptech and AI going into 2027.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/blume-ventures-to-close-fifth-fund-at-%E2%82%B92400-cr-to-back-deeptech-ai-startups/"
+            },
+            {
+              "headline": "Moody's cuts Ola Consumer parent to C after default",
+              "summary": "Moody's downgraded ANI Technologies to C from Caa1 after it failed to repay a $66 million term loan before a grace period ended on 16 December. ANI had about $35 million in unrestricted cash as of October and is negotiating an extension with lenders.",
+              "why": "A rare outright default by a large Indian consumer-internet company; watch for an extension deal.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/moodys-cuts-ola-consumers-rating-to-lowest-grade-after-66-mn-loan-default/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "markets",
+      "take": "A flat headline day that hid real sector rotation into PSU banks, pharma and IT.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "PSU banks lead on FDI-limit report",
+              "summary": "Nifty PSU Bank was the top sectoral gainer on 18 December on reports of a possible higher FDI ceiling for state-owned lenders, with pharma, healthcare and IT also outperforming while Sensex ended up 0.08%.",
+              "source": "Business Standard",
+              "url": "https://www.business-standard.com/markets/news/stock-market-live-december-18-nse-bse-sensex-today-nifty50-gift-nifty-oyo-share-price-atomberg-technologies-share-126121800062_1.html"
+            },
+            {
+              "headline": "Atomberg lists at 31% premium",
+              "summary": "Atomberg Technologies listed at Rs 166 on NSE against an issue price of Rs 127, after its Rs 1,329.6 crore IPO was subscribed 132.55 times.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/atomberg-lists-at-31-premium-over-ipo-price-on-nse/"
+            },
+            {
+              "headline": "OYO parent PRISM debuts at 3.85% premium",
+              "summary": "PRISM listed at Rs 13.50 against an issue price of Rs 13 after its Rs 3,350 crore fresh-issue IPO was subscribed 1.74 times.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/oyo-parent-prism-makes-stock-market-debut-at-3-85-premium-to-ipo-price/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "adtech",
+      "take": "Regulators are now pricing product design and child data in billions, while the platforms quietly finish moving buyers onto AI-first interfaces.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "EU fines TikTok EUR 1.91bn over addictive design",
+              "summary": "The European Commission fined TikTok EUR 1.91bn under the Digital Services Act, the largest DSA fine yet, for failing to assess and mitigate harms from its design. It must submit a plan by end-May 2027 covering infinite scroll, screen-time breaks and night-time use by minors. TikTok will appeal.",
+              "why": "Engagement-maximising feed design is now a regulated risk in the EU, not just a product choice.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/eu-fines-tiktok-eur1-91bn-over-an-app-that-functions-like-a-slot-machine/"
+            },
+            {
+              "headline": "The Trade Desk retires Solimar; Kokai only from 2 February",
+              "summary": "A client memo says Kokai becomes the only Trade Desk interface from 2 February, with remaining Solimar campaigns moved by end of Q1 2027. In Kokai, some optimization modes now default off and supply-path optimization is opt-in.",
+              "why": "Buyers still running campaigns in Solimar should move them to Kokai before February.",
+              "source": "AdExchanger",
+              "url": "https://www.adexchanger.com/programmatic/its-official-the-trade-desk-sunsets-solimar/"
+            },
+            {
+              "headline": "Google pays $1 billion FTC settlement over Gemini and kids",
+              "summary": "The FTC says Google enabled Gemini by default for under-13 users without parental consent, a COPPA violation; the $1 billion settlement is the largest ever under the rule. Google must offer a Search version without AI mode for under-13s and delete their Gemini data.",
+              "why": "Sets the price of shipping AI features to children's accounts by default.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html"
+            },
+            {
+              "headline": "Ad Manager API now manages pricing rules",
+              "summary": "Google's REST Ad Manager API (v1) can now create, update and batch-activate pricing rules, up to 200 per network, after developers first asked in 2022. New SOAP API clients are blocked from 1 February 2027.",
+              "why": "Publishers can finally automate floor management in code; plan the SOAP migration too.",
+              "source": "PPC Land",
+              "url": "https://ppc.land/after-four-years-of-requests-google-lets-code-set-ad-manager-price-floors/"
+            },
+            {
+              "headline": "Dentsu automates YouTube buys via DV360 API",
+              "summary": "Dentsu UK and Google's G Tech built Video Maximiser, which uploads YouTube campaigns to DV360 via API from preset client filters, cutting set-up from two hours to 30 minutes. Dentsu calls it groundwork for agentic buying.",
+              "why": "Agentic buying is arriving first as plain API automation of campaign set-up.",
+              "source": "Digiday",
+              "url": "https://digiday.com/media-buying/dentsu-is-automating-youtube-campaign-set-up-to-lay-the-groundwork-for-agentic-buying/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "agents",
+      "take": "Cheap fast models are commoditising the agent loop, so the real risk has moved to what your agents fetch and install.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "Google ships Gemini Helium for high-volume agent work",
+              "summary": "Gemini Helium costs $1.50/$7.50 per million input/output tokens with a 1M-token context, and Google says Helium cuts unrequested actions by more than half versus Gemini Hydrogen. It reintroduces a minimal thinking level in the API and is rolling out across the Gemini API, AI Studio and Antigravity.",
+              "why": "A cheaper default for subagents and scoped edits; rerun your own evals before switching.",
+              "source": "Google",
+              "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+            },
+            {
+              "headline": "Agents installed squatted package names from stale skills",
+              "summary": "Bloom Security registered unclaimed package names referenced by public agent skills and saw over 200,000 downloads in 48 hours, including from Fortune 500 firms. It found 10,185 skills with rotted references across five marketplaces and GitHub.",
+              "why": "Pin exact package versions and repos in any skill your agents run.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html"
+            },
+            {
+              "headline": "Mistral 5 Nano and Flash ship as open-weight previews",
+              "summary": "Nano (95B total, 7B active) runs on a single Hopper GPU; Flash (422B, 24B active) costs $0.21/$0.60 per million tokens. Mistral reports Flash at 77% on its internal 200-PR monorepo coding eval versus 60% for Large 4.",
+              "why": "A self-hostable MoE option for agentic coding, under a licence that restricts large commercial hosts.",
+              "source": "Mistral AI",
+              "url": "https://mistral.ai/news/mistral-5/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "reads",
+      "take": "The most useful benchmark is the one built from your own merged PRs; public leaderboards can't separate the top models.",
+      "groups": [
+        {
+          "items": [
+            {
+              "tag": "read",
+              "headline": "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
+              "summary": "Uber built 1,075 tasks from merged Go, Java and Python PRs with hidden tests and six machine gates, then scored 19 models. On go-code, 11 models tie statistically, and cost per task varies more than 5x.",
+              "why": "A concrete template for an internal coding-agent eval that drives model choice on cost.",
+              "source": "Uber Engineering",
+              "url": "https://www.uber.com/us/en/blog/uber-swe-benchmark/"
+            },
+            {
+              "headline": "How we swap the Paxos quorum behind every Lakebase Postgres commit",
+              "summary": "Databricks explains replacing a WAL safekeeper in Lakebase's three-node, cross-AZ quorum using joint consensus and versioned membership, one change at a time, without waking scaled-to-zero computes.",
+              "why": "A clear walk-through of safe membership change, with a worked double-spend failure case.",
+              "source": "Databricks",
+              "url": "https://www.databricks.com/blog/how-we-swap-paxos-quorum-behind-every-lakebase-postgres-commit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "releases",
+      "take": "This week's lesson is that the developer laptop is the perimeter: a fake coding test was enough to ship code into 1Password's production.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "1Password details breach that began with a fake coding test",
+              "summary": "1Password says a developer ran a fake recruiter's coding test, leading to a stolen GitHub token, an unreviewed commit tagged and deployed, and theft of US user and file-reference rows. It says encrypted vaults were not taken.",
+              "why": "Run take-home tests in disposable VMs and keep corporate tokens off personal machines.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html"
+            },
+            {
+              "tag": "upgrade",
+              "headline": "PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37: critical fixes",
+              "summary": "The 17 December releases fix a gb18030 SQL-injection flaw in mysqli and PDO escaping, two use-after-free bugs in Apache mod_php, and an escapeshellcmd() injection under legacy multibyte locales. No attacks are reported.",
+              "why": "Upgrade any mod_php or legacy-charset deployment; end-of-life branches get no fix.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html"
+            },
+            {
+              "tag": "upgrade",
+              "headline": "Linux 'Dirty Wrap' kTLS root exploit is public",
+              "summary": "CVE-2026-145930 in the kernel's kTLS code affects kernels from 4.20 and gave root on Ubuntu, Debian, RHEL and Fedora defaults. Fixes are in 6.1.195, 6.6.165, 6.12.122, 6.18.68 and 7.3.9; a public PoC exists.",
+              "why": "Patch multi-tenant and CI hosts as distro kernels land.",
+              "source": "The Hacker News",
+              "url": "https://thehackernews.com/2026/12/new-linux-dirty-wrap-exploit-lets.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "headlines",
+      "take": "Voice is becoming a default agent interface, and Indian English is now a first-class option in the API.",
+      "groups": [
+        {
+          "items": [
+            {
+              "headline": "OpenAI releases GPT-Live-1.2 with full-duplex video",
+              "summary": "OpenAI's new voice model can listen, speak and see at once, is the default voice for paid ChatGPT plans, and is available in the API with full-duplex video. It adds Indian English voices in ChatGPT and the API.",
+              "why": "Real-time voice-and-video agents with Indian English voices are now an API call away.",
+              "source": "OpenAI",
+              "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "build",
+      "idea": {
+        "name": "TollProof",
+        "pitch": "A WhatsApp bot for small truck and taxi fleet owners that logs toll paid per plaza alongside geotagged road-condition evidence, and drafts a representation citing the Supreme Court's 18 December toll ruling.",
+        "why_now": "On 18 December the Supreme Court held that toll cannot be charged at full rate on incomplete or poorly maintained national highways, and upheld a cut to 20% of earlier rates at the Lakhanpur and Bann plazas on NH-44 until the road meets standard.",
+        "why_now_url": "https://www.livelaw.in/supreme-court/toll-cannot-be-levied-if-highway-is-incomplete-or-poorly-maintained-supreme-court-563214",
+        "who": "Owners of 5-50 trucks or taxis who pay toll daily across national-highway stretches under widening; reach them through state truckers' and taxi associations and transport-hub WhatsApp groups.",
+        "gap": "NHAI's Rajmargyatra app takes complaints and handles FASTag services, and fleet apps like LocoNav and WheelsEye manage FASTag recharge and statements, but none links toll paid at a plaza to dated evidence of road condition or drafts a filing. The ruling decided two plazas; whether toll is cut elsewhere depends on NHAI or further litigation, so this builds the evidence, not a guaranteed refund.",
+        "what": "Import FASTag statement CSVs and map each deduction to a plaza; drivers send geotagged photos or voice notes of potholes, diversions and unfinished lanes; a per-plaza dossier shows monthly toll paid beside dated evidence; one tap produces a PDF representation citing the judgment.",
+        "stack": "TypeScript with Next.js, WhatsApp Cloud API, Postgres with PostGIS for plaza geofences, object storage for media, an LLM API to transcribe Hindi voice notes and draft letters, and a PDF renderer.",
+        "first_hour": "Get one fleet's FASTag statement CSV, write the parser that groups deductions by plaza and month, and wire it to a WhatsApp number that replies with the per-plaza totals."
+      }
+    }
+  ]
+}
