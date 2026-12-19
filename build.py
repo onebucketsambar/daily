@@ -6,47 +6,36 @@ It validates every data file, then regenerates feed.xml, index.html,
 archive.html, issues/<date>.html and s/<date>-<slug>.html. Data older than
 KEEP_DAYS (relative to the newest data file) is deleted with its pages.
 
-Data file schema (one file per IST date):
+Data file schema (one file per IST date), current format:
 {
-  "date": "2026-12-11",                       # IST date, matches the file name
-  "generated_at": "2026-12-11T02:20:00Z",     # UTC time the issue was written
-  "sections": [                               # any subset, in any order
-    {
-      "slug": "adtech",                       # one of SECTIONS below
-      "take": "One opinionated sentence.",    # optional; never for top3, india, build, week
-      "table": [                              # markets only, optional: index closes
-        {"name": "Nifty 50", "close": "24,512.30", "change": "+0.42%"}
-      ],
-      "groups": [                             # one or more (build: none)
-        {
-          "label": "Sub-heading",             # optional
-          "items": [
-            {
-              "tag": "upgrade",               # optional: upgrade | try | read
-              "headline": "Short plain headline",
-              "summary": "What happened, in one or two factual sentences.",
-              "why": "Why it matters or what to do, in one sentence.",   # required except markets/week
-              "source": "Digiday",
-              "url": "https://..."
-            }
-          ]
-        }
-      ],
-      "idea": {                               # build (required) and week (required)
-        "name": "Idea name",
-        "pitch": "One-line pitch.",
-        "why_now": "The story that makes it possible.",
-        "why_now_url": "https://...",         # optional
-        "who": "The specific people who would use it.",
-        "gap": "What exists today and why this is still needed.",
-        "what": "MVP scope in 2-3 lines.",
-        "stack": "Suggested stack.",
-        "first_hour": "First thing to do.",   # build
-        "saturday": "...", "sunday": "...", "done_when": "..."   # week
-      }
-    }
+  "date": "2026-12-19",                       # IST date, matches the file name
+  "generated_at": "2026-12-19T02:20:00Z",     # UTC time the issue was written
+  "sections": [
+    {"slug": "top5", "groups": [{"items": [STORY x up to 5]}]},          # every day
+    {"slug": "quick", "groups": [{"items": [QUICK x up to 12]}]},        # every day
+    {"slug": "markets", "take": "One-sentence mood.",                    # weekdays after a session
+     "table": [{"name": "Nifty 50", "close": "24,512.30", "change": "+0.42%"}],
+     "groups": [{"items": [QUICK x up to 2]}]},                          # optional movers
+    {"slug": "signal", "groups": [{"items": [SIGNAL x 1]}]},             # every day
+    {"slug": "idea", "idea": IDEA},                                      # Saturdays only
+    {"slug": "week", "groups": [{"items": [STORY x up to 5]}]}           # Saturdays only
   ]
 }
+STORY  = {"topic": "Agents", "tag": "upgrade|try|read (optional)", "headline": "...",
+          "summary": "2-3 factual sentences.", "why": "One sentence.",
+          "source": "Publication", "url": "https://..."}
+QUICK  = {"topic": "India", "tag": "(optional)", "headline": "...",
+          "summary": "One sentence.", "source": "...", "url": "https://..."}
+SIGNAL = {"topic": "Demand", "headline": "What people are asking for",
+          "summary": "The evidence, in 1-2 sentences.", "why": "What it could become.",
+          "source": "...", "url": "https://..."}
+IDEA   = {"name", "pitch", "demand" (the evidence people want it), "evidence": [{"text", "url"}, ...],
+          "who" (who uses it), "pays" (who pays and roughly how much), "gap" (named competitors and
+          what they miss), "durable" (why it still matters in two years), "fit" (why it suits the
+          reader's skills), "what" (MVP scope), "stack", "first_weekend"}
+
+Older issues (before 2026-12-19) used the sections top3, india, adtech, agents, reads,
+releases, headlines, build and week (with an idea); they still render.
 """
 import datetime as dt
 import html
@@ -62,28 +51,36 @@ BASE = CFG["base_url"].rstrip("/")
 TITLE = CFG.get("title", "Daily")
 KEEP_DAYS = 14
 STRICT_FROM = "2026-12-12"  # issues from this date must give every story a summary and a why
+NEW_FROM = "2026-12-20"     # issues from this date must use the Top 5 format (19 Dec may use either)
 
-# Display order. top3 is the dark band, markets sits in the side column,
-# build/week are the closing band; everything else is the main column.
 SECTIONS = {
+    # current format
+    "top5": "Top 5",
+    "quick": "Quick hits",
+    "markets": "Markets",
+    "signal": "Demand signal",
+    "idea": "Idea of the week",
+    "week": "Best of the week",
+    # older format
     "top3": "Today in 3",
     "india": "India",
-    "markets": "Markets",
     "adtech": "Ad tech",
     "agents": "Agents & dev tools",
     "reads": "Worth reading",
     "releases": "Releases & security",
     "headlines": "Headlines",
     "build": "Build this",
-    "week": "Week in review",
 }
-ORDER = list(SECTIONS)
-MAIN = ["india", "adtech", "agents", "reads", "releases", "headlines"]
+ORDER = ["top5", "top3", "quick", "india", "markets", "adtech", "agents", "reads", "releases",
+         "headlines", "signal", "build", "idea", "week"]
+LEGACY_MAIN = ["india", "adtech", "agents", "reads", "releases", "headlines"]
+NO_WHY = ("markets", "week", "quick")  # sections whose items don't need a why
 TAGS = {"upgrade": "Upgrade", "try": "Try", "read": "Read"}
-IDEA_FIELDS = [("why_now", "Why now"), ("who", "Who it's for"), ("gap", "Why not existing tools"),
-               ("what", "MVP"), ("stack", "Stack"),
-               ("first_hour", "First hour"), ("saturday", "Saturday"),
-               ("sunday", "Sunday"), ("done_when", "Done when")]
+IDEA_FIELDS = [("demand", "Demand"), ("why_now", "Why now"), ("who", "Who it's for"),
+               ("pays", "Who pays"), ("gap", "Competition"), ("durable", "Why it lasts"),
+               ("fit", "Why you"), ("what", "MVP"), ("stack", "Stack"),
+               ("first_weekend", "First weekend"), ("first_hour", "First hour"),
+               ("saturday", "Saturday"), ("sunday", "Sunday"), ("done_when", "Done when")]
 
 e = lambda s: html.escape(str(s), quote=True)
 
@@ -118,11 +115,14 @@ def validate(name, d):
         dt.datetime.fromisoformat(d["generated_at"].replace("Z", "+00:00"))
     except Exception:
         fail(f"{name}: 'generated_at' must be an ISO UTC time like 2026-12-11T02:20:00Z")
+    new = d["date"] >= NEW_FROM or any(s.get("slug") == "top5" for s in d.get("sections", []))
     seen = set()
     for s in d.get("sections", []):
         slug = s.get("slug")
         if slug not in SECTIONS:
             fail(f"{name}: unknown section slug {slug!r}; use one of {ORDER}")
+        if new and slug in ("top3", "india", "adtech", "agents", "reads", "releases", "headlines", "build"):
+            fail(f"{name}: {slug!r} is the old format; use top5, quick, markets, signal, idea, week")
         if slug in seen:
             fail(f"{name}: section {slug!r} appears twice")
         seen.add(slug)
@@ -134,26 +134,43 @@ def validate(name, d):
                     if not str(it.get(k, "")).strip():
                         fail(f"{name}/{slug}: item missing {k!r}: {it}")
                 if not (str(it.get("summary", "")).strip() or str(it.get("why", "")).strip()):
-                    fail(f"{name}/{slug}: item needs 'summary' (and usually 'why'): {it['headline']}")
-                if (d["date"] >= STRICT_FROM and slug not in ("markets", "week")
+                    fail(f"{name}/{slug}: item needs 'summary': {it['headline']}")
+                if (d["date"] >= STRICT_FROM and slug not in NO_WHY
                         and not (str(it.get("summary", "")).strip() and str(it.get("why", "")).strip())):
                     fail(f"{name}/{slug}: item needs both 'summary' and 'why': {it['headline']}")
+                if new and slug in ("top5", "quick") and not str(it.get("topic", "")).strip():
+                    fail(f"{name}/{slug}: item needs a 'topic': {it['headline']}")
                 if not it["url"].startswith(("http://", "https://")):
                     fail(f"{name}/{slug}: bad url {it['url']!r}")
                 if it.get("tag") and it["tag"] not in TAGS:
                     fail(f"{name}/{slug}: unknown tag {it['tag']!r}")
+        if new and slug == "top5" and len(items_of(s)) > 5:
+            fail(f"{name}/top5: at most 5 stories")
         for row in s.get("table", []):
             if not all(str(row.get(k, "")).strip() for k in ("name", "close", "change")):
                 fail(f"{name}/{slug}: table rows need name, close and change: {row}")
-        if slug in ("build", "week"):
-            idea = s.get("idea")
+        idea = s.get("idea")
+        if slug == "build" or (slug == "week" and not new):
             if not idea:
                 fail(f"{name}/{slug}: needs an 'idea'")
             for k in ("name", "pitch", "why_now", "what", "stack"):
                 if not str(idea.get(k, "")).strip():
                     fail(f"{name}/{slug}: idea missing {k!r}")
-        if slug != "build" and not s.get("groups") and not s.get("table"):
+        if slug == "idea":
+            if not idea:
+                fail(f"{name}/idea: needs an 'idea'")
+            for k in ("name", "pitch", "demand", "who", "pays", "gap", "durable", "fit", "what", "stack"):
+                if not str(idea.get(k, "")).strip():
+                    fail(f"{name}/idea: idea missing {k!r}")
+            ev = idea.get("evidence", [])
+            if len(ev) < 2 or not all(str(x.get("url", "")).startswith("http") and x.get("text") for x in ev):
+                fail(f"{name}/idea: needs at least 2 'evidence' links, each with text and url")
+        if slug not in ("build", "idea") and not s.get("groups") and not s.get("table"):
             fail(f"{name}/{slug}: needs at least one group of items")
+
+
+def items_of(s):
+    return [i for g in s.get("groups", []) for i in g["items"]]
 
 
 def story_key(it):
@@ -165,17 +182,17 @@ def story_key(it):
 
 
 def sections_of(day):
-    """Sections in display order, with each story shown once: a story in Today in 3
-    is dropped from its own section, and a story is never repeated in a later
-    section. Week in review is a recap and keeps its picks, minus today's top 3."""
+    """Sections in display order, with each story shown once: a story in the top
+    stories is dropped from later sections, and a story is never repeated. The
+    weekly recap keeps its picks, minus today's top stories."""
     by = {s["slug"]: s for s in day.get("sections", [])}
     shown, out = set(), []
     for k in ORDER:
         if k not in by:
             continue
         s = by[k]
-        if k == "top3":
-            shown.update(story_key(i) for g in s.get("groups", []) for i in g["items"])
+        if k in ("top3", "top5"):
+            shown.update(story_key(i) for i in items_of(s))
             out.append(s)
             continue
         groups = []
@@ -201,10 +218,6 @@ def nice_date(iso, short=False):
     return f"{d.day} {d:%b}" if short else f"{d:%A}, {d.day} {d:%B %Y}"
 
 
-def items_of(s):
-    return [i for g in s.get("groups", []) for i in g["items"]]
-
-
 def body_text(it):
     """(summary, why) with old-style items (why only) shown as the summary."""
     if it.get("summary"):
@@ -212,15 +225,97 @@ def body_text(it):
     return it.get("why", ""), ""
 
 
-# ---------- web pages ----------
+def tag_html(it):
+    return f'<span class="tag tag-{it["tag"]}">{TAGS[it["tag"]]}</span>' if it.get("tag") else ""
+
+
+def src_html(it, cls="src"):
+    return f'<a class="{cls}" href="{e(it["url"])}">{e(it["source"])} ↗</a>'
+
+
+# ---------- web pages: current format ----------
+
+def web_top5(s, h="h2"):
+    lis = []
+    for n, it in enumerate(items_of(s), 1):
+        summary, why = body_text(it)
+        wim = f'<p class="wim"><b>Why it matters:</b> {e(why)}</p>' if why else ""
+        lis.append(f'<li class="t5"><span class="t5-n">{n}</span><div class="t5-body">'
+                   f'<p class="topic">{e(it.get("topic", ""))}{tag_html(it)}</p>'
+                   f'<h3>{e(it["headline"])}</h3><p class="sum">{e(summary)}</p>{wim}'
+                   f'{src_html(it)}</div></li>')
+    return (f'<section id="top5" class="top5"><{h} class="lbl">Top 5</{h}>'
+            f'<ol class="t5-list">{"".join(lis)}</ol></section>')
+
+
+def web_quick(s, h="h2"):
+    lis = "".join(
+        f'<li><p class="topic">{e(it.get("topic", ""))}{tag_html(it)}</p>'
+        f'<p class="q"><b>{e(it["headline"])}.</b> {e(body_text(it)[0])} {src_html(it)}</p></li>'
+        for it in items_of(s))
+    return (f'<section id="quick" class="quick"><{h} class="lbl">Quick hits</{h}>'
+            f'<ul class="q-list">{lis}</ul></section>')
+
+
+def web_signal(s, h="h2"):
+    out = [f'<section id="signal" class="card signal"><{h} class="lbl">Demand signal</{h}>']
+    for it in items_of(s):
+        summary, why = body_text(it)
+        out.append(f'<p class="sig-h">{e(it["headline"])}</p><p class="sig-b">{e(summary)}</p>'
+                   + (f'<p class="sig-b"><b>Could become:</b> {e(why)}</p>' if why else "")
+                   + src_html(it))
+    out.append("</section>")
+    return "".join(out)
+
+
+def idea_rows(idea):
+    rows = []
+    for k, lab in IDEA_FIELDS:
+        if idea.get(k):
+            val = e(idea[k])
+            if k == "why_now" and idea.get("why_now_url"):
+                val += f' <a href="{e(idea["why_now_url"])}">Source ↗</a>'
+            rows.append(f"<dt>{lab}</dt><dd>{val}</dd>")
+        if k == "demand" and idea.get("evidence"):
+            ev = "".join(f'<li><a href="{e(x["url"])}">{e(x["text"])} ↗</a></li>' for x in idea["evidence"])
+            rows.append(f'<dt>Evidence</dt><dd><ul class="ev">{ev}</ul></dd>')
+    if idea.get("weekend_plan"):
+        rows.append(f"<dt>Plan</dt><dd>{e(idea['weekend_plan'])}</dd>")
+    return "".join(rows)
+
+
+def web_idea(idea, label):
+    return (f'<article class="idea"><p class="lbl accent">{label}</p><h3>{e(idea["name"])}</h3>'
+            f'<p class="pitch">{e(idea["pitch"])}</p><dl>{idea_rows(idea)}</dl></article>')
+
+
+def web_idea_week(s, h="h2"):
+    return (f'<section id="idea" class="band"><div class="band-row">'
+            f'{web_idea(s["idea"], "Idea of the week")}</div></section>')
+
+
+def web_week(s, h="h2"):
+    lis = "".join(
+        f'<li><span class="n">{n}</span><span><b>{e(it["headline"])}.</b> '
+        f'{e(body_text(it)[1] or body_text(it)[0])} <a href="{e(it["url"])}">{e(it["source"])} ↗</a></span></li>'
+        for n, it in enumerate(items_of(s)[:5], 1))
+    if s.get("idea"):  # older format: recap plus weekend project
+        return (f'<section id="week" class="band"><p class="lbl">Week in review</p>'
+                f'<{h} class="band-title">Five stories that mattered this week</{h}>'
+                f'<div class="band-row"><ol class="week">{lis}</ol>'
+                f'{web_idea(s["idea"], "Weekend project")}</div></section>')
+    return (f'<section id="week" class="band"><p class="lbl">Best of the week</p>'
+            f'<{h} class="band-title">Five stories that mattered this week</{h}>'
+            f'<div class="band-row"><ol class="week">{lis}</ol></div></section>')
+
+
+# ---------- web pages: older format ----------
 
 def web_item(it):
     summary, why = body_text(it)
-    tag = f'<span class="tag tag-{it["tag"]}">{TAGS[it["tag"]]}</span>' if it.get("tag") else ""
     wim = f'<p class="wim"><b>Why it matters:</b> {e(why)}</p>' if why else ""
-    return (f'<article class="it">{tag}<h3 class="hl">{e(it["headline"])}</h3>'
-            f'<p class="sum">{e(summary)}</p>{wim}'
-            f'<a class="src" href="{e(it["url"])}">{e(it["source"])} ↗</a></article>')
+    return (f'<article class="it">{tag_html(it)}<h3 class="hl">{e(it["headline"])}</h3>'
+            f'<p class="sum">{e(summary)}</p>{wim}{src_html(it)}</article>')
 
 
 def web_std(s, h="h2"):
@@ -263,51 +358,27 @@ def web_markets(s, h="h2"):
     for it in items_of(s):
         summary, why = body_text(it)
         extra = f" {e(why)}" if why else ""
-        movers.append(f'<p class="mover"><b>{e(it["headline"])}</b> {e(summary)}{extra} '
-                      f'<a class="src" href="{e(it["url"])}">{e(it["source"])} ↗</a></p>')
+        movers.append(f'<p class="mover"><b>{e(it["headline"])}</b> {e(summary)}{extra} {src_html(it)}</p>')
     if movers:
         out.append(f'<div class="movers">{"".join(movers)}</div>')
     out.append("</section>")
     return "".join(out)
 
 
-def web_idea(idea, label):
-    rows = []
-    for k, lab in IDEA_FIELDS:
-        if idea.get(k):
-            val = e(idea[k])
-            if k == "why_now" and idea.get("why_now_url"):
-                val += f' <a href="{e(idea["why_now_url"])}">Source ↗</a>'
-            rows.append(f"<dt>{lab}</dt><dd>{val}</dd>")
-    if idea.get("weekend_plan"):
-        rows.append(f"<dt>Plan</dt><dd>{e(idea['weekend_plan'])}</dd>")
-    return (f'<article class="idea"><p class="lbl accent">{label}</p><h3>{e(idea["name"])}</h3>'
-            f'<p class="pitch">{e(idea["pitch"])}</p><dl>{"".join(rows)}</dl></article>')
+def web_build(s, h="h2"):
+    return (f'<section id="build" class="band"><div class="band-row">'
+            f'{web_idea(s["idea"], "Build this")}</div></section>')
 
 
-def web_band(s, h="h2"):
-    if s["slug"] == "build":
-        return (f'<section id="build" class="band"><div class="band-row">'
-                f'{web_idea(s["idea"], "Build this")}</div></section>')
-    lis = "".join(
-        f'<li><span class="n">{n}</span><span><b>{e(it["headline"])}.</b> '
-        f'{e(body_text(it)[1] or body_text(it)[0])} <a href="{e(it["url"])}">{e(it["source"])} ↗</a></span></li>'
-        for n, it in enumerate(items_of(s)[:5], 1))
-    return (f'<section id="week" class="band"><p class="lbl">Week in review</p>'
-            f'<{h} class="band-title">Five stories that mattered this week</{h}>'
-            f'<div class="band-row"><ol class="week">{lis}</ol>'
-            f'{web_idea(s["idea"], "Weekend project")}</div></section>')
+RENDER = {"top5": web_top5, "quick": web_quick, "signal": web_signal, "idea": web_idea_week,
+          "week": web_week, "top3": web_top3, "markets": web_markets, "build": web_build}
 
 
 def render(s, h="h2"):
-    if s["slug"] == "top3":
-        return web_top3(s, h)
-    if s["slug"] == "markets":
-        return web_markets(s, h)
-    if s["slug"] in ("build", "week"):
-        return web_band(s, h)
-    return web_std(s, h)
+    return RENDER.get(s["slug"], web_std)(s, h)
 
+
+# ---------- page shell ----------
 
 def page(title, body, rel, date_line=""):
     return f"""<!doctype html>
@@ -339,18 +410,27 @@ def page(title, body, rel, date_line=""):
 
 def issue_body(day):
     secs = {s["slug"]: s for s in sections_of(day)}
-    nav = [k for k in ORDER if k in secs and k != "top3"]
+    nav = [k for k in ORDER if k in secs and k not in ("top3",)]
     out = ['<nav class="toc" aria-label="Sections">' +
            "".join(f'<a href="#{k}">{e(SECTIONS[k])}</a>' for k in nav) + "</nav>"]
+    if "top5" in secs:  # current format
+        main = web_top5(secs["top5"]) + (web_quick(secs["quick"]) if "quick" in secs else "")
+        side = "".join(RENDER[k](secs[k]) for k in ("markets", "signal") if k in secs)
+        out.append(f'<div class="cols"><main class="main">{main}</main>'
+                   + (f'<aside class="side">{side}</aside>' if side else "") + "</div>")
+        for k in ("idea", "week"):
+            if k in secs:
+                out.append(RENDER[k](secs[k]))
+        return "".join(out)
     if "top3" in secs:
         out.append(web_top3(secs["top3"]))
-    main = "".join(web_std(secs[k]) for k in MAIN if k in secs)
+    main = "".join(web_std(secs[k]) for k in LEGACY_MAIN if k in secs)
     side = web_markets(secs["markets"]) if "markets" in secs else ""
     out.append(f'<div class="cols"><main class="main">{main}</main>'
                + (f'<aside class="side">{side}</aside>' if side else "") + "</div>")
     for k in ("build", "week"):
         if k in secs:
-            out.append(web_band(secs[k]))
+            out.append(RENDER[k](secs[k]))
     return "".join(out)
 
 
@@ -362,11 +442,17 @@ def archive_body(days):
 
 # ---------- feed ----------
 
-def feed_item(it):
+def feed_item(it, short=False):
     summary, why = body_text(it)
-    tag = f'<small><b>{TAGS[it["tag"]].upper()}</b></small><br>' if it.get("tag") else ""
+    topic = it.get("topic", "")
+    tag = TAGS[it["tag"]].upper() if it.get("tag") else ""
+    kicker = " · ".join(x for x in (topic.upper(), tag) if x)
+    kicker = f"<small><b>{e(kicker)}</b></small><br>" if kicker else ""
+    if short:
+        return (f'<p>{kicker}<b>{e(it["headline"])}.</b> {e(summary)} '
+                f'<a href="{e(it["url"])}">{e(it["source"])}&nbsp;↗</a></p>')
     wim = f'<p><b>Why it matters:</b> {e(why)}</p>' if why else ""
-    return (f'<p>{tag}<b>{e(it["headline"])}</b><br>{e(summary)}</p>{wim}'
+    return (f'<p>{kicker}<b>{e(it["headline"])}</b><br>{e(summary)}</p>{wim}'
             f'<p><a href="{e(it["url"])}">{e(it["source"])} ↗</a></p>')
 
 
@@ -380,10 +466,11 @@ def feed_content(s, day):
                        for r in s["table"])
         out.append('<table><thead><tr><th align="left">Index</th><th align="left">Close</th>'
                    f'<th align="left">Change</th></tr></thead><tbody>{rows}</tbody></table>')
+    short = slug in ("quick", "markets")
     for g in s.get("groups", []):
         if g.get("label"):
             out.append(f"<h3>{e(g['label'])}</h3>")
-        out.append("<hr>".join(feed_item(i) for i in g["items"]))
+        out.append(("" if short else "<hr>").join(feed_item(i, short) for i in g["items"]))
     if s.get("idea"):
         idea = s["idea"]
         if slug == "week":
@@ -394,6 +481,9 @@ def feed_content(s, day):
                 link = (f' <a href="{e(idea["why_now_url"])}">Source ↗</a>'
                         if k == "why_now" and idea.get("why_now_url") else "")
                 out.append(f"<p><b>{label}:</b> {e(idea[k])}{link}</p>")
+            if k == "demand" and idea.get("evidence"):
+                ev = "".join(f'<li><a href="{e(x["url"])}">{e(x["text"])}</a></li>' for x in idea["evidence"])
+                out.append(f"<p><b>Evidence:</b></p><ul>{ev}</ul>")
         if idea.get("weekend_plan"):
             out.append(f"<p><b>Plan:</b> {e(idea['weekend_plan'])}</p>")
     out.append(f'<p><small><a href="{BASE}/issues/{day["date"]}.html">Full issue · '
@@ -402,8 +492,10 @@ def feed_content(s, day):
 
 
 def summary_of(s):
-    if s["slug"] == "top3":
+    if s["slug"] in ("top3", "top5"):
         return " · ".join(i["headline"] for i in items_of(s))
+    if s["slug"] == "quick":
+        return " · ".join(i["headline"] for i in items_of(s)[:4])
     if s.get("idea"):
         return f'{s["idea"]["name"]}: {s["idea"]["pitch"]}'
     if s.get("take"):
@@ -469,7 +561,7 @@ def main():
     for p in list((ROOT / "issues").glob("*.html")) + list((ROOT / "s").glob("*.html")):
         p.unlink()
     for p in list(ROOT.glob("20??-??-??*.html")) + list((ROOT / "assets").glob("s-*.png")):
-        p.unlink()  # leftovers from the old layout
+        p.unlink()  # leftovers from the first layout
 
     for d in keep:
         short = nice_date(d["date"], short=True)
