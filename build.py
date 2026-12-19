@@ -29,7 +29,8 @@ QUICK  = {"topic": "India", "tag": "(optional)", "headline": "...",
 SIGNAL = {"topic": "Demand", "headline": "What people are asking for",
           "summary": "The evidence, in 1-2 sentences.", "why": "What it could become.",
           "source": "...", "url": "https://..."}
-IDEA   = {"name", "pitch", "demand" (the evidence people want it), "evidence": [{"text", "url"}, ...],
+IDEA   = {"name", "pitch", "demand" (the evidence people want it),
+          "evidence": [{"text", "url"}, ...] (3+ links, at least one first-hand: a thread, post or reviews),
           "who" (who uses it), "pays" (who pays and roughly how much), "gap" (named competitors and
           what they miss), "durable" (why it still matters in two years), "fit" (why it suits the
           reader's skills), "what" (MVP scope), "stack", "first_weekend"}
@@ -163,8 +164,10 @@ def validate(name, d):
                 if not str(idea.get(k, "")).strip():
                     fail(f"{name}/idea: idea missing {k!r}")
             ev = idea.get("evidence", [])
-            if len(ev) < 2 or not all(str(x.get("url", "")).startswith("http") and x.get("text") for x in ev):
-                fail(f"{name}/idea: needs at least 2 'evidence' links, each with text and url")
+            need = 3 if d["date"] >= "2026-12-20" else 2
+            if len(ev) < need or not all(str(x.get("url", "")).startswith("http") and x.get("text") for x in ev):
+                fail(f"{name}/idea: needs at least {need} 'evidence' links, each with text and url "
+                     "(at least one first-hand: people asking for it or complaining about the problem)")
         if slug not in ("build", "idea") and not s.get("groups") and not s.get("table"):
             fail(f"{name}/{slug}: needs at least one group of items")
 
