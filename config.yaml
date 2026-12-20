@@ -1,0 +1,71 @@
+site:
+  title: Daily
+  base_url: https://news.zippyatom.cc
+  timezone: Asia/Kolkata
+  keep_days: 14
+
+reader: >
+  Experienced software engineer in India, working in ad tech (a DSP) and
+  building AI agents; Scala, TypeScript, Python. India-first coverage.
+  Wants a 5-minute read.
+
+sections:                 # order = page order; remove a block to turn it off
+  must_know: {max: 5}
+  try:       {max: 3}
+  reads:     {max: 2}
+  idea:      {max: 1}
+  sports:
+    max: 3
+    focus: India men's and women's teams, IPL, WPL. Results, upcoming fixtures, one story.
+    feeds:
+      - https://www.espncricinfo.com/rss/content/story/feeds/0.xml
+      - https://feeds.bbci.co.uk/sport/cricket/rss.xml
+
+max_per_source: 2         # no single site dominates an issue (counted by web host)
+
+topics:                   # feed must_know / try / reads
+  ai_agents:
+    label: AI & agents
+    feeds:
+      - https://simonwillison.net/atom/everything/
+      - https://huggingface.co/blog/feed.xml
+      - https://openai.com/news/rss.xml
+      - https://hnrss.org/frontpage?points=200
+  adtech:
+    label: Ad tech
+    feeds:
+      - https://www.adexchanger.com/feed/
+      - https://digiday.com/feed/
+      - https://ppc.land/rss/
+  india_tech:
+    label: India
+    feeds:
+      - https://inc42.com/feed/
+      - https://entrackr.com/feed/
+      - https://www.medianama.com/feed/
+      - https://www.livemint.com/rss/technology
+  engineering:
+    label: Engineering
+    feeds:
+      - https://blog.cloudflare.com/rss/
+      - https://netflixtechblog.com/feed
+      - https://www.databricks.com/feed
+      - https://zerodha.tech/index.xml
+      - https://lobste.rs/rss
+      - https://github.blog/changelog/feed/
+  security:
+    label: Security
+    feeds:
+      - https://www.bleepingcomputer.com/feed/
+      - https://krebsonsecurity.com/feed/
+      - https://feeds.feedburner.com/TheHackersNews
+
+rules:
+  never: [US stock market and US economy, partisan outlets, SEO content farms]
+
+writer:
+  polish: gemini            # gemini = one Gemini pass rewrites the prose; off = Claude's wording as is
+  model: gemini-2.5-flash
+
+delivery:
+  slack_user: U0000000000   # replace with your Slack member ID (Task 12)
