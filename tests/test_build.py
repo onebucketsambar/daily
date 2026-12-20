@@ -29,9 +29,13 @@ def test_builds_new_and_legacy_issues(tmp_path):
     r = subprocess.run([sys.executable, "build.py"], cwd=site, capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     index = (site / "index.html").read_text()
-    for text in ("Must know", "Model X ships", "Try this", "Sports", "India v Australia", "Idea", "07:10 IST"):
+    for text in ("Must know", "Model X ships", "Try this", "Sports", "1st Test · Melbourne", "Idea", "07:10 IST"):
         assert text in index, text
     assert "7:42" not in index
+    for text in ("The 30-second version", 'href="#mk-1"', 'id="mk-1"', "314/1", "47.2 ov", "India won by 9 wickets",
+                 "05:00 IST", 'class="sb-row win"'):
+        assert text in index, text
+    assert "googleapis" not in index  # system font only
     assert (site / "issues" / "2026-12-19.html").exists()
     ET.fromstring((site / "feed.xml").read_bytes())
     assert "Must know" in (site / "feed.xml").read_text()

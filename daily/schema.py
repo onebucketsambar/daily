@@ -31,6 +31,25 @@ def urls(d):
     return out
 
 
+def card_errors(c, kind):
+    """The optional scorecard on a sports item: {match, teams: [{name, score?, overs?}] x2,
+    winner? (0|1), status (results), note?, time? (fixtures)}."""
+    if not isinstance(c, dict):
+        return ["must be an object"]
+    errs = []
+    if not str(c.get("match", "")).strip():
+        errs.append("needs 'match', like '3rd ODI · Ahmedabad'")
+    teams = c.get("teams")
+    if not isinstance(teams, list) or len(teams) != 2 or not all(
+            isinstance(t, dict) and str(t.get("name", "")).strip() for t in teams):
+        errs.append("needs exactly two teams, each with a 'name'")
+    if "winner" in c and c["winner"] not in (0, 1):
+        errs.append("'winner' must be 0 or 1 (the index into teams), or left out for a tie or no result")
+    if kind == "result" and not str(c.get("status", "")).strip():
+        errs.append("a result needs 'status', like 'India won by 9 wickets'")
+    return errs
+
+
 def validate_issue(d, cfg, strict=True):
     """strict=False checks structure only (used by build.py for every stored issue, so editing
     config.yaml can't break old issues); strict=True adds the config rules (check.py, today only)."""
@@ -72,6 +91,8 @@ def validate_issue(d, cfg, strict=True):
                         dt.date.fromisoformat(str(it.get("when", "")))
                     except ValueError:
                         errs.append(f"sports: fixture {name!r} needs 'when' as YYYY-MM-DD")
+                if "card" in it:
+                    errs += [f"sports: {name!r} card: {x}" for x in card_errors(it["card"], it.get("kind"))]
             if k == "idea":
                 ev = it.get("evidence") or []
                 if not ev:

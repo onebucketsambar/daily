@@ -35,6 +35,16 @@ Read `config.yaml`. It holds the reader, the sections, their limits, the topics 
   - **reads**: long or deep pieces worth 10 minutes.
   - **sports**: follow `sections.sports.focus`. For fixtures, if no candidate lists them, you may web-search,
     and those items get `"found_by": "search"`.
+    Give every result and fixture a `card`, which the site draws as a scoreboard:
+    `{"match": "3rd ODI · Ahmedabad", "teams": [{"name": "Sri Lanka", "score": "311/5", "overs": "50"},
+    {"name": "India", "score": "314/1", "overs": "47.2"}], "winner": 1, "status": "India won by 9 wickets",
+    "note": "Gill 172*, Kohli 107*"}`.
+    - `teams` is exactly two, in batting order for a result. `winner` is the index of the winning team; leave it out
+      for a tie, draw or no result. `status` is required for a result. `note` is optional: the standout performances.
+    - Write scores as the source does (`311/5`, `245 & 180/4`). Leave out `overs` when the page doesn't give them.
+    - For a fixture, give only team names, plus `"time": "19:00 IST"` when the page gives the start time.
+    - A story gets no card. When you can't read the exact scores on a page, leave the card out: the item still
+      shows as text.
   - **idea**: one product idea that real people clearly want. Web-search for first-hand evidence, such as threads,
     posts or app-store reviews where people ask for it or complain about the problem. Then search for competitors.
     Mark each evidence link with `"found_by": "search"`. Never cite a thread from an adult or NSFW-marked
@@ -62,7 +72,8 @@ Fix every problem it reports, then run it again until it prints `ok`.
 Give `data/D.json` to a fresh sub-agent that has not seen your research. Ask it to open every url and confirm four things:
 - the url is the specific article, not a home page;
 - it is recent;
-- every claim in the item is stated on the page;
+- every claim in the item is stated on the page, including every score, over count, result and start time in a
+  sports `card`;
 - the source name matches the site;
 - nothing on the page or in our text is sexual, graphic or NSFW.
 

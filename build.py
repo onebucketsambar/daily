@@ -298,7 +298,7 @@ def web_top5(s, h="h2", label="Top 5"):
     for n, it in enumerate(items_of(s), 1):
         summary, why = body_text(it)
         wim = f'<p class="wim"><b>Why it matters:</b> {e(why)}</p>' if why else ""
-        lis.append(f'<li class="t5"><span class="t5-n">{n}</span><div class="t5-body">'
+        lis.append(f'<li class="t5" id="mk-{n}"><span class="t5-n">{n}</span><div class="t5-body">'
                    f'<p class="topic">{e(topic_label(it))}{tag_html(it)}</p>'
                    f'<h3>{e(it["headline"])}</h3><p class="sum">{e(summary)}</p>{wim}'
                    f'{src_html(it)}</div></li>')
@@ -379,14 +379,36 @@ def web_must_know(s, h="h2"):
 SPORT_KIND = {"result": "Result", "fixture": "Coming up", "story": "Story"}
 
 
+def web_card(it):
+    c = it["card"]
+    meta = f'<p class="sb-meta"><span>{e(c["match"])}</span><span>{SPORT_KIND[it["kind"]]}</span></p>'
+    if it["kind"] == "fixture":
+        when = dt.date.fromisoformat(it["when"]).strftime("%a %-d %b")
+        teams = ' <span class="sb-v">v</span> '.join(e(t["name"]) for t in c["teams"])
+        return (f'<li class="sb">{meta}<p class="sb-teams">{teams}</p>'
+                f'<p class="sb-when"><b>{when}</b> {e(c.get("time", ""))}</p>'
+                f'<p class="sb-note">{src_html(it)}</p></li>')
+    rows = "".join(
+        f'<div class="sb-row{" win" if i == c.get("winner") else ""}"><span class="sb-team">{e(t["name"])}</span>'
+        f'<span class="sb-score">{e(t.get("score", ""))}'
+        f'{f"<small>{e(t['overs'])} ov</small>" if t.get("overs") else ""}</span></div>'
+        for i, t in enumerate(c["teams"]))
+    status = f'<p class="sb-status">{e(c["status"])}</p>' if c.get("status") else ""
+    note = f'{e(c["note"])} · ' if c.get("note") else ""
+    return f'<li class="sb">{meta}{rows}{status}<p class="sb-note">{note}{src_html(it)}</p></li>'
+
+
 def web_sports(s, h="h2"):
     lis = []
     for it in items_of(s):
+        if it.get("card"):
+            lis.append(web_card(it))
+            continue
         when = f' · {nice_date(it["when"], short=True)}' if it.get("when") else ""
         lis.append(f'<li><p class="topic">{SPORT_KIND[it["kind"]]}{when}</p>'
                    f'<p class="q"><b>{e(it["headline"])}.</b> {e(it["summary"])} {src_html(it)}</p></li>')
     return (f'<section id="sports" class="quick"><{h} class="lbl">Sports</{h}>'
-            f'<ul class="q-list">{"".join(lis)}</ul></section>')
+            f'<ul class="sb-list">{"".join(lis)}</ul></section>')
 
 
 # ---------- web pages: older format ----------
@@ -469,9 +491,6 @@ def page(title, body, rel, date_line="", written=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{e(title)}</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{rel}assets/style.css">
 <link rel="icon" type="image/png" href="{rel}assets/icon.png">
 <link rel="apple-touch-icon" href="{rel}assets/icon.png">
@@ -495,6 +514,10 @@ def issue_body(day):
     out = ['<nav class="toc" aria-label="Sections">' +
            "".join(f'<a href="#{k}">{e(SECTIONS[k])}</a>' for k in nav) + "</nav>"]
     if day.get("five"):
+        if "must_know" in secs:
+            out.append('<section class="brief" aria-label="The 30-second version"><p class="lbl">The 30-second version</p><ol>'
+                       + "".join(f'<li><a href="#mk-{n}">{e(it["headline"])}</a></li>'
+                                 for n, it in enumerate(items_of(secs["must_know"]), 1)) + "</ol></section>")
         main = "".join(RENDER.get(k, web_std)(secs[k]) for k in ("must_know", "try", "reads") if k in secs)
         side = web_sports(secs["sports"]) if "sports" in secs else ""
         out.append(f'<div class="cols"><main class="main">{main}</main>'

@@ -120,7 +120,24 @@
     "summary": "Sri Lanka posted 311 for 5 in Saturday's third ODI in Ahmedabad on the back of Kusal Mendis's 108. India chased it down at 314 for 1 in 47.2 overs.",
     "source": "BBC Sport",
     "url": "https://www.bbc.co.uk/sport/cricket/scorecard/e-237264?at_medium=RSS&at_campaign=rss",
-    "found_by": "candidates"
+    "found_by": "candidates",
+    "card": {
+     "match": "3rd ODI · Ahmedabad",
+     "teams": [
+      {
+       "name": "Sri Lanka",
+       "score": "311/5"
+      },
+      {
+       "name": "India",
+       "score": "314/1",
+       "overs": "47.2"
+      }
+     ],
+     "winner": 1,
+     "status": "India won by 9 wickets",
+     "note": "Gill 172*, Kohli 107*"
+    }
    },
    {
     "kind": "fixture",
@@ -129,7 +146,19 @@
     "source": "Wikipedia",
     "url": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327",
     "found_by": "search",
-    "when": "2026-12-22"
+    "when": "2026-12-22",
+    "card": {
+     "match": "1st T20I · Rajkot",
+     "teams": [
+      {
+       "name": "India"
+      },
+      {
+       "name": "Sri Lanka"
+      }
+     ],
+     "time": "19:00 IST"
+    }
    },
    {
     "kind": "fixture",
@@ -138,7 +167,19 @@
     "source": "Wisden",
     "url": "https://wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
     "found_by": "search",
-    "when": "2026-12-22"
+    "when": "2026-12-22",
+    "card": {
+     "match": "Women's 3rd ODI · Bloemfontein",
+     "teams": [
+      {
+       "name": "South Africa"
+      },
+      {
+       "name": "India"
+      }
+     ],
+     "time": "17:30 IST"
+    }
    }
   ]
  }

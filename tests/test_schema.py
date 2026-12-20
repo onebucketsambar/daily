@@ -70,3 +70,21 @@ def test_urls_lists_every_link_with_how_it_was_found():
     got = schema.urls(ISSUE)
     assert ("idea", "https://www.reddit.com/r/india/comments/abc/", "search") in got
     assert ("must_know", "https://simonwillison.net/2026/Dec/20/x/", "candidates") in got
+
+
+def card(d):
+    return d["sections"]["sports"][-1]["card"]
+
+
+def test_scorecard_needs_two_named_teams():
+    assert any("two teams" in e for e in errs(lambda d: card(d)["teams"].pop()))
+    assert any("two teams" in e for e in errs(lambda d: card(d)["teams"][0].update(name="")))
+
+
+def test_result_scorecard_needs_status_and_a_real_winner():
+    assert any("status" in e for e in errs(lambda d: card(d).pop("status")))
+    assert any("winner" in e for e in errs(lambda d: card(d).update(winner=2)))
+
+
+def test_scorecard_is_optional():
+    assert errs(lambda d: [it.pop("card") for it in d["sections"]["sports"]]) == []
