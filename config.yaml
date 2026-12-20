@@ -61,7 +61,7 @@ topics:                   # feed must_know / try / reads
       - https://feeds.feedburner.com/TheHackersNews
 
 rules:
-  never: [US stock market and US economy, partisan outlets, SEO content farms]
+  never: [US stock market and US economy, partisan outlets, SEO content farms, sexual, graphic or NSFW content]
 
 writer:
   polish: gemini            # gemini = one Gemini pass rewrites the prose; off = Claude's wording as is
