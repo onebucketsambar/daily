@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-20",
+  "generated_at": "2026-12-20T02:29:00Z",
+  "sections": [
+    {
+      "slug": "top5",
+      "groups": [
+        {
+          "items": [
+            {
+              "topic": "Engineering",
+              "tag": "try",
+              "headline": "Anthropic releases Rattle, a Rust-like language that refuses to build unproven code",
+              "summary": "Function contracts written in Anthropic's AnTT proof assistant become proof obligations, and failed proofs block the build unless verification is switched off. Two Agent Skills help models write implementations and proofs. A verified zlib decompressed whole files about 1.5x faster than libdeflate in a preliminary test. It is an unaudited research preview that Anthropic will not maintain.",
+              "why": "A concrete glimpse of 'agents write code, proofs check it'; note the frontend is unverified and agents can weaken a contract instead of fixing a bug.",
+              "source": "The New Stack",
+              "url": "https://thenewstack.io/anthropic-rattle-verified-language/"
+            },
+            {
+              "topic": "Ad tech",
+              "headline": "Meta will feed what you tell its Muse agent into Facebook and Instagram",
+              "summary": "A new Interests connector shares a summary of users' interests and shopping preferences from Muse chats with Facebook and Instagram, including chats from before it was switched on. It is on by default for new Muse users with other Meta profiles; existing users opt in. Meta says it won't use the data to personalise ads before 31 March, and excludes sensitive traits.",
+              "why": "Conversational intent becomes a first-party targeting signal inside the biggest walled garden; open-web DSPs have nothing comparable.",
+              "source": "Axios",
+              "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy"
+            },
+            {
+              "topic": "India",
+              "headline": "NCPCR draft would switch off targeted ads and algorithmic feeds for under-18s",
+              "summary": "The child rights body's draft guidelines require ads shown to children to be contextual, with no targeting by interests, behaviour or precise location. Algorithmic feeds, autoplay and infinite scroll would be off by default, AI chatbots barred for 13-15-year-olds, and loot boxes barred under 16. The guidelines are not legally binding; comments close 20 January 2027.",
+              "why": "If adopted, ad stacks serving Indian apps would need reliable age signals and a contextual-only path for minors.",
+              "source": "MediaNama",
+              "url": "https://www.medianama.com/2026/12/223-ncpcr-social-media-guidelines-children/"
+            },
+            {
+              "topic": "AI",
+              "headline": "Anthropic's next Opus will refuse help with LLM pretraining research",
+              "summary": "Co-founder Sam McCandlish said the next Opus will block pretraining research, with users told when work is blocked and able to continue on an older model. The aim is to keep new models from going substantially beyond Claude Opus 5.5 at AI research. Anthropic's internal use is exempt; critics including Tim Sweeney and David Sacks accused it of kneecapping competitors.",
+              "why": "Model providers are starting to restrict what you may build with them; check whether your ML or training work depends on a single vendor.",
+              "source": "TechCrunch",
+              "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+            },
+            {
+              "topic": "AI",
+              "tag": "read",
+              "headline": "A quarter of AI benchmark tasks are broken, Hamel Husain's audit roundup finds",
+              "summary": "One audit flagged major defects in 25.7% of 34,285 tasks across 168 benchmarks. On Terminal-Bench 4, 41 of 65 tasks graded rules the prompt never stated; fixing them lifted one model from 62.8% to 89.2%. Changing only the harness swung a SWE-bench Verified Mini score from 34% to 68%.",
+              "why": "Read traces before trusting a leaderboard, and build a small private eval on your own tasks before picking a model.",
+              "source": "Hamel Husain and Antaripa Saha",
+              "url": "https://hamel.dev/blog/posts/benchmarks/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "quick",
+      "groups": [
+        {
+          "items": [
+            {
+              "topic": "Ad tech",
+              "headline": "Dentsu's iProspect expects PMPs to take over 70% of programmatic spend for some clients",
+              "summary": "iProspect wants SSP-side 'containers' to screen impressions before bid requests go out, leaving DSPs a pre-vetted pool; today 35% of a small client sample runs through PMPs.",
+              "source": "Digiday",
+              "url": "https://digiday.com/media-buying/why-dentsus-iprospect-sees-pmps-taking-70-of-programmatic-spend-for-some-clients/"
+            },
+            {
+              "topic": "Agents",
+              "headline": "Agents now produce 76% of OpenAI's enterprise output tokens",
+              "summary": "Up from 38% six months earlier and 3% a year before; top-decile firms generate 8.1x the output tokens per user of typical firms.",
+              "source": "OpenAI",
+              "url": "https://openai.com/index/enterprise-ai-in-2027/"
+            },
+            {
+              "topic": "Security",
+              "tag": "upgrade",
+              "headline": "Redis replaced its package signing keys after attackers used stolen GitHub tokens on its repos",
+              "summary": "If you install Redis from packages.redis.io, remove the old APT/RPM key and add the new one before your next update; Redis says no packages were modified.",
+              "source": "Redis",
+              "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
+            },
+            {
+              "topic": "AI",
+              "tag": "try",
+              "headline": "Meta's Muse Glimmer 1.5 is an Apache 2.0 agent model for 24-32 GB consumer hardware",
+              "summary": "The 30B model has 1M+ token context, adds native image and video input, and Meta says its 4-bit builds suit 24/32 GB consumer hardware.",
+              "source": "Meta (Hugging Face)",
+              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+            },
+            {
+              "topic": "Engineering",
+              "headline": "LiteRT adds TensorRT RTX, Apple Neural Engine and Intel NPU backends for Gemma 4",
+              "summary": "Google reports 1.4x faster decode than llama.cpp on an RTX 5080 and 13.2x less energy on Apple's Neural Engine than its default GPU backend.",
+              "source": "Google Developers Blog",
+              "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
+            },
+            {
+              "topic": "India",
+              "headline": "Flipkart weighs shutting Shopsy as daily orders fall to about 50,000",
+              "summary": "Orders were 3-4 lakh a day a few months ago, per an Economic Times report; Cleartrip and the Eat-in by Minutes food service are also under review.",
+              "source": "Inc42",
+              "url": "https://inc42.com/buzz/flipkart-weighs-shopsy-shutdown-amid-profitability-push/"
+            },
+            {
+              "topic": "India",
+              "headline": "Battery Smart files for a Rs 1,650 crore IPO",
+              "summary": "The battery-swapping network's revenue rose 33% to Rs 315 crore in FY26; it runs 1,310 stations in over 80 cities with more than 1 lakh monthly drivers.",
+              "source": "Entrackr",
+              "url": "https://entrackr.com/news/battery-smart-files-drhp-to-raise-rs-1650-through-ipo-12927546"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "signal",
+      "groups": [
+        {
+          "items": [
+            {
+              "topic": "Demand",
+              "headline": "Anxious job seekers and exam aspirants are turning to astrology apps",
+              "summary": "Sensor Tower counts over 190 million astrology app downloads in India from January to November 2026, more than double 2025. Astrotalk users over-index on LinkedIn and Naukri, and Astroyogi users are 1,541% more likely than average to use exam-prep app Adda247.",
+              "why": "Career uncertainty is a mass-market need; honest, data-backed guidance on exams and jobs could meet people at the same anxious moment.",
+              "source": "Business Standard",
+              "url": "https://www.business-standard.com/technology/tech-news/astrology-app-boom-in-india-reveals-links-with-job-search-exam-preparation-126121800353_1.html"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dayidea",
+      "idea": {
+        "name": "Exam Radar",
+        "pitch": "An ad-free alert feed that tells a government-job aspirant only about the exams they are actually eligible for, with every deadline in one place.",
+        "demand": "Sarkari Result apps with millions of installs draw recent reviews complaining about intrusive ads, plus requests for search and per-exam sections.",
+        "evidence": [
+          {
+            "text": "Sarkari Result Official App (1M+ installs): 2026 reviews say 'ads are too irritating' and ask for a search option; an older one calls notifications clickbait",
+            "url": "https://play.google.com/store/apps/details?id=com.vinod.sarkarinaukri"
+          },
+          {
+            "text": "Sarkari Result® Official App (50L+ installs): a July 2026 review says ads block content; an older review asks for separate UPSC/SSC/railway sections",
+            "url": "https://play.google.com/store/apps/details?id=com.app.app14f269771c01&hl=en_IN"
+          }
+        ],
+        "who": "Graduates preparing for SSC, railway, banking and state exams, and their families.",
+        "pays": "Aspirants already buy test series; Rs 199-299 a year, or free with paid WhatsApp reminders.",
+        "gap": "Sarkari Result apps are ad-heavy generic feeds; Adda247 and Testbook bundle generic alerts with course sales; checkers like Book of Exams match age and qualification once but don't alert you.",
+        "what": "An agent that reads official notification PDFs into a structured eligibility schema, matches them to a saved profile (age, degree, category, state) and sends Telegram or WhatsApp alerts for openings, last dates and admit cards."
+      }
+    }
+  ]
+}
