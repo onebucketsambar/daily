@@ -70,7 +70,7 @@ reader: >
   building AI agents; Scala, TypeScript, Python. India-first coverage.
   Wants a 5-minute read.
 
-sections:                 # order = page order; remove a block to turn it off
+sections:                 # order = Slack DM order (page layout is fixed); remove a block to turn it off
   must_know: {max: 5}
   try:       {max: 3}
   reads:     {max: 2}
@@ -124,7 +124,7 @@ prompt trusted. The reader then trims them. Length is controlled by the section 
   "found_by": "search"|"candidates", "when"?}`. `when` is an ISO date and is required for fixtures.
 - Sections that are off or empty are left out.
 
-`check.py` checks the following:
+`build.py` validates only the structure of stored issues, so editing `config.yaml` can't break old issues. `check.py` applies the config rules to today's issue only. It checks the following:
 - the section keys are known and switched on, and each section is within its max;
 - the required fields are present and the urls are http(s);
 - each source appears no more than `max_per_source` times across the issue;
@@ -138,7 +138,7 @@ prompt trusted. The reader then trims them. Length is controlled by the section 
 | `daily/config.py` | Loads and validates `config.yaml`, and gives a clear error on bad input. | pyyaml |
 | `daily/guard.py` | Prints D. Writes `state/D.started`, or exits 1 if it already exists. `--clear D` removes all of D's markers (used for reruns). | config |
 | `daily/gather.py` | Fetches every feed with a per-feed timeout, keeps items from the last 36 h, and drops urls used in the last 3 issues. Writes `work/D/candidates.json` with title, source, url, published, and topic or sports. One dead feed is logged, not fatal. Zero candidates in total is fatal. | feedparser, config |
-| `prompts/editor.md` | The Editor's instructions: run guard, gather, choose, read, write, check, have the Checker verify, publish. On any failing step, call `notify-failure` and stop. The Checker's findings are fixed or the item is dropped. If a fix isn't possible, the run fails. | — |
+| `prompts/editor.md` | The Editor's instructions: run guard, gather, choose, read, write, check, have the Checker verify, publish. On any failing step, call `notify-failure` and stop. The Checker's findings are fixed when the page supports the fix, otherwise the item is dropped. If no must_know item is left, the run fails. | — |
 | `daily/check.py` | Validates the schema and the rules above. | config |
 | `build.py` | Renders the new schema and reads site settings from `config.yaml`. See "Old issues". | config |
 | `daily/publish.py` | `run D`: build, stage only `data/ issues/ s/ index.html archive.html feed.xml`, commit as papernews98, `pull --rebase`, push, DM, then write `state/D.done`. A rebase conflict aborts the rebase and fails the run; it never resolves the conflict by itself. `notify-failure D step error`: DM and `state/D.failed`. `--dry-run`: build and DM, without committing or pushing. | git, Slack Web API |
@@ -200,7 +200,7 @@ survive only while their renderers survive. So:
   the check.py rules, the watchdog decision, and build rendering a sample issue in both the new and legacy formats.
   No test calls an LLM, a live feed or Slack.
 - The first runs use `publish.py run --dry-run`, which builds and sends the DM but doesn't push. After two good mornings, the runs go live.
-- The claude.ai scheduled task is switched off on the day the first live issue publishes.
+- The claude.ai scheduled task is switched off before the new code is pushed, so two writers never collide.
 - Watch the Claude usage page for the first week. Usage is expected to be close to today's: one Editor
   and one Checker per day.
 
