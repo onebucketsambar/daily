@@ -22,7 +22,7 @@ def fake(rewrite):
 
 
 def run(tmp_path, call, env={"GEMINI_API_KEY": "k"}, cfg=CFG):
-    return polish.polish("2026-12-21", cfg, root=tmp_path, call=call, env=env)
+    return polish.polish("2026-12-21", cfg, root=tmp_path, call=call, env=env, env_file=tmp_path / "no-env")
 
 
 def issue(tmp_path):
@@ -66,3 +66,17 @@ def test_off_does_nothing(tmp_path):
 def test_numbers_guard():
     assert polish.new_numbers("Raised 40 crore in 2026", "In 2026 it raised 40 crore") == set()
     assert polish.new_numbers("Raised 40 crore", "Raised 45 crore") == {"45"}
+
+
+def test_key_falls_back_to_env_file(tmp_path):
+    setup(tmp_path)
+    f = tmp_path / "env"
+    f.write_text("SLACK_BOT_TOKEN=x\nGEMINI_API_KEY=AQ.from-file\n")
+    seen = []
+
+    def call(model, key, prompt):
+        seen.append(key)
+        return fake(str)(model, key, prompt)
+
+    assert polish.polish("2026-12-21", CFG, root=tmp_path, call=call, env={}, env_file=f) == "polished"
+    assert seen == ["AQ.from-file"]

@@ -3,6 +3,7 @@
   python -m daily.polish D     prints polished | off | skipped: <reason>; always exits 0
 """
 import json
+import pathlib
 import os
 import re
 import sys
@@ -49,7 +50,22 @@ def fields(d):
     return out
 
 
-def polish(D, cfg, root=ROOT, call=gemini, env=os.environ):
+# shortcut: Paperclip doesn't inject this one secret into runs (2026-12-20); drop the fallback once it does.
+ENV_FILE = pathlib.Path.home() / ".config" / "daily" / "env"
+
+
+def key_from(env, env_file):
+    if env.get("GEMINI_API_KEY"):
+        return env["GEMINI_API_KEY"]
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            name, _, value = line.partition("=")
+            if name.strip() == "GEMINI_API_KEY":
+                return value.strip()
+    return ""
+
+
+def polish(D, cfg, root=ROOT, call=gemini, env=os.environ, env_file=ENV_FILE):
     writer = cfg.get("writer") or {"polish": "off"}
     if writer["polish"] == "off":
         return "off"
@@ -61,13 +77,14 @@ def polish(D, cfg, root=ROOT, call=gemini, env=os.environ):
         skip_file.write_text(reason)
         return f"skipped: {reason}"
 
-    if not env.get("GEMINI_API_KEY"):
+    key = key_from(env, env_file)
+    if not key:
         return skip("GEMINI_API_KEY is not set")
     d = json.loads(path.read_text())
     todo = fields(d)
     items = json.dumps([{"id": i, "text": t} for i, _, _, _, t in todo], ensure_ascii=False)
     try:
-        got = {x["id"]: x["text"] for x in call(writer["model"], env["GEMINI_API_KEY"],
+        got = {x["id"]: x["text"] for x in call(writer["model"], key,
                                                  PROMPT.format(reader=cfg.get("reader", ""), items=items))["items"]}
     except Exception as err:  # quota, outage, bad JSON: Claude's wording stands
         return skip(f"Gemini call failed: {err}"[:300])
