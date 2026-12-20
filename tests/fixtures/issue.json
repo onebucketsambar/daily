@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T01:40:00Z",
+  "sections": {
+    "must_know": [
+      {"topic": "ai_agents", "headline": "Model X ships", "summary": "It shipped. It is fast.",
+       "why": "Cheaper agents.", "source": "Simon Willison", "url": "https://simonwillison.net/2026/Dec/20/x/"}
+    ],
+    "try": [
+      {"topic": "engineering", "headline": "Tool Y", "summary": "A tool.", "why": "Saves time.",
+       "source": "Cloudflare", "url": "https://blog.cloudflare.com/y/"}
+    ],
+    "idea": [
+      {"name": "Z", "pitch": "Do z.", "demand": "People ask.", "who": "Students", "pays": "Parents, 99/mo",
+       "gap": "A misses b", "what": "An app.",
+       "evidence": [{"text": "Thread asking for z", "url": "https://www.reddit.com/r/india/comments/abc/", "found_by": "search"}]}
+    ],
+    "sports": [
+      {"kind": "fixture", "headline": "India v Australia, 1st Test", "summary": "Starts Friday.",
+       "source": "ESPNcricinfo", "url": "https://www.espncricinfo.com/series/x", "found_by": "candidates",
+       "when": "2026-12-26"}
+    ]
+  }
+}
