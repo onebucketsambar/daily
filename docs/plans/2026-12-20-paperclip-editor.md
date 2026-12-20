@@ -14,7 +14,7 @@
 
 The Editor agent only chooses, reads and writes. Its instructions are in `prompts/editor.md`. `build.py` keeps its existing renderers for old-format issues and learns the new five-section format.
 
-**Tech Stack:** Python 3.11+ (the board has 3.13), uv, pyyaml, feedparser, pytest, git, Slack Web API (`chat.postMessage`). There are no other dependencies.
+**Tech Stack:** Python 3.11+ (the board has 3.13), uv, pyyaml, feedparser, pytest, git, Slack Web API (`chat.postMessage`), Gemini API (`generateContent`, free AI Studio key). There are no other dependencies.
 
 **Spec:** `docs/specs/2026-12-20-paperclip-editor-design.md`
 
@@ -38,6 +38,7 @@ The Editor agent only chooses, reads and writes. Its instructions are in `prompt
 | `daily/slack.py` | create | `post(token, channel, text)` |
 | `daily/publish.py` | create | `run` (build, commit, push, DM, done) and `notify-failure` |
 | `daily/watchdog.py` | create | DM when a run started but never finished |
+| `daily/polish.py` | create | one Gemini call that rewrites prose fields only; skips cleanly on any problem |
 | `build.py` | modify | read config.yaml, render new format, keep legacy, real footer time |
 | `prompts/editor.md` | create | the Editor agent's instructions |
 | `tests/…` | create | one test file per module plus `tests/fixtures/` |
@@ -123,6 +124,7 @@ GOOD = {
     "max_per_source": 2,
     "topics": {"ai": {"label": "AI", "feeds": ["https://f.test/a.xml"]}},
     "rules": {"never": []},
+    "writer": {"polish": "gemini", "model": "gemini-2.5-flash"},
     "delivery": {"slack_user": "U123"},
 }
 
@@ -152,6 +154,7 @@ def test_good_config_passes():
     (("topics", "ai", "feeds"), [], "topics.ai"),
     (("max_per_source",), 0, "max_per_source"),
     (("delivery", "slack_user"), "karun", "slack_user"),
+    (("writer", "polish"), "gpt", "writer.polish"),
 ])
 def test_bad_config_names_the_field(path, value, msg):
     with pytest.raises(config.ConfigError, match=msg):
@@ -226,6 +229,9 @@ def validate(cfg):
 
     need(isinstance(cfg.get("max_per_source"), int) and cfg["max_per_source"] > 0,
          "max_per_source must be a positive integer")
+    writer = cfg.get("writer") or {"polish": "off"}
+    need(writer.get("polish") in ("gemini", "off"), "writer.polish must be gemini or off")
+    need(writer["polish"] == "off" or writer.get("model"), "writer.model is required when writer.polish is gemini")
     need(str((cfg.get("delivery") or {}).get("slack_user", "")).startswith("U"),
          "delivery.slack_user must be a Slack member ID (starts with U)")
 ```
@@ -299,6 +305,10 @@ topics:                   # feed must_know / try / reads
 
 rules:
   never: [US stock market and US economy, partisan outlets, SEO content farms]
+
+writer:
+  polish: gemini            # gemini = one Gemini pass rewrites the prose; off = Claude's wording as is
+  model: gemini-2.5-flash
 
 delivery:
   slack_user: U0000000000   # replace with your Slack member ID (Task 12)
@@ -1312,6 +1322,10 @@ def test_digest_text():
     assert "https://news.test/issues/2026-12-21.html" in text
 
 
+def test_digest_mentions_skipped_polish():
+    assert "Polish skipped: quota" in publish.digest_text(ISSUE, CFG, skipped="quota")
+
+
 def test_run_builds_pushes_posts_and_marks_done(repo):
     r = Recorder()
     publish.run("2026-12-21", CFG, root=repo, sh=r.sh, post=r.post, env=ENV)
@@ -1394,7 +1408,7 @@ CRED = ["-c", "credential.helper=",
         "-c", 'credential.helper=!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f']
 
 
-def digest_text(d, cfg):
+def digest_text(d, cfg, skipped=""):
     lines = [f"*{cfg['site']['title']} · {dates.nice(d['date'])}*"]
     for k in cfg["sections"]:
         items = d["sections"].get(k)
@@ -1406,6 +1420,8 @@ def digest_text(d, cfg):
         lines.append(f"\n*{LABELS[k]}*")
         lines += [f"• {it['headline']}" for it in items]
     lines.append(f"\n{cfg['site']['base_url'].rstrip('/')}/issues/{d['date']}.html")
+    if skipped:
+        lines.append(f"_Polish skipped: {skipped}_")
     return "\n".join(lines)
 
 
@@ -1423,7 +1439,8 @@ def run(D, cfg, root=ROOT, sh=subprocess.run, post=slack.post, env=os.environ, d
             raise
         git(*CRED, "push", "origin", "main")
     d = json.loads((root / "data" / f"{D}.json").read_text())
-    text = digest_text(d, cfg)
+    note = root / "work" / D / "polish_skipped"
+    text = digest_text(d, cfg, note.read_text().strip() if note.exists() else "")
     post(env["SLACK_BOT_TOKEN"], cfg["delivery"]["slack_user"], ("[dry run] " if dry_run else "") + text)
     guard.mark(D, "done", root / "state")
 
@@ -1541,6 +1558,209 @@ git commit -m "Watchdog for silent run deaths"
 
 ---
 
+### Task 9b: Gemini polish
+
+**Files:** create `daily/polish.py`, `tests/test_polish.py`
+
+It rewrites only prose fields: `summary` and `why` in must_know, try, reads and sports, plus the idea's `pitch`, `demand`, `who`, `pays`, `gap` and `what`. Headlines, urls, sources and topics are never sent. The rewrite is rejected, and the whole polish skipped, if any of these hold:
+- an id is missing or extra;
+- a text is empty;
+- a text grew by more than 50%;
+- any number in the new text is not in the original. This catches invented figures.
+
+On any problem (no key, an HTTP error, quota, bad JSON, a failed guard), the file stays untouched, the reason goes in `work/D/polish_skipped`, and the script exits 0. The issue is already complete without the polish, so skipping it never fails the run. It runs before check.py and the Checker, so the fact-check covers the final wording.
+
+- [ ] **Step 1: Write the failing tests**
+
+```python
+# tests/test_polish.py
+import copy
+import json
+
+from daily import polish
+from tests.test_schema import ISSUE
+
+CFG = {"writer": {"polish": "gemini", "model": "m"}, "reader": "r"}
+
+
+def setup(tmp_path):
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "2026-12-21.json").write_text(json.dumps(ISSUE))
+    return tmp_path
+
+
+def fake(rewrite):
+    def call(model, key, prompt):
+        items = json.loads(prompt.split("ITEMS:\n", 1)[1])
+        return {"items": [{"id": i["id"], "text": rewrite(i["text"])} for i in items]}
+    return call
+
+
+def run(tmp_path, call, env={"GEMINI_API_KEY": "k"}, cfg=CFG):
+    return polish.polish("2026-12-21", cfg, root=tmp_path, call=call, env=env)
+
+
+def issue(tmp_path):
+    return json.loads((tmp_path / "data" / "2026-12-21.json").read_text())
+
+
+def test_rewrites_prose_only(tmp_path):
+    setup(tmp_path)
+    assert run(tmp_path, fake(lambda s: s.upper())) == "polished"
+    d = issue(tmp_path)
+    mk = d["sections"]["must_know"][0]
+    assert mk["summary"] == "IT SHIPPED. IT IS FAST." and mk["headline"] == "Model X ships"
+    assert d["sections"]["idea"][0]["pitch"] == "DO Z."
+    assert d["sections"]["sports"][0]["url"] == ISSUE["sections"]["sports"][0]["url"]
+
+
+def test_invented_number_skips_and_keeps_file(tmp_path):
+    setup(tmp_path)
+    before = (tmp_path / "data" / "2026-12-21.json").read_text()
+    reason = run(tmp_path, fake(lambda s: s + " Up 40%."))
+    assert "40" in reason
+    assert (tmp_path / "data" / "2026-12-21.json").read_text() == before
+    assert (tmp_path / "work" / "2026-12-21" / "polish_skipped").exists()
+
+
+def test_error_or_missing_key_skips(tmp_path):
+    setup(tmp_path)
+    def boom(*a):
+        raise OSError("429 quota")
+    assert "429" in run(tmp_path, boom)
+    assert "GEMINI_API_KEY" in run(tmp_path, fake(str), env={})
+
+
+def test_off_does_nothing(tmp_path):
+    setup(tmp_path)
+    cfg = copy.deepcopy(CFG); cfg["writer"]["polish"] = "off"
+    assert run(tmp_path, fake(str.upper), cfg=cfg) == "off"
+    assert issue(tmp_path) == ISSUE
+
+
+def test_numbers_guard():
+    assert polish.new_numbers("Raised 40 crore in 2026", "In 2026 it raised 40 crore") == set()
+    assert polish.new_numbers("Raised 40 crore", "Raised 45 crore") == {"45"}
+```
+
+- [ ] **Step 2: Run the tests and confirm they fail**
+
+Run: `uv run pytest tests/test_polish.py -q`
+Expected: FAIL with `ImportError`.
+
+- [ ] **Step 3: Write `daily/polish.py`**
+
+```python
+"""One Gemini pass over the prose of data/D.json. Never fails the run.
+
+  python -m daily.polish D     prints polished | off | skipped: <reason>; always exits 0
+"""
+import json
+import os
+import re
+import sys
+import urllib.request
+
+from daily import ROOT, config
+
+PROSE = {"must_know": ("summary", "why"), "try": ("summary", "why"), "reads": ("summary", "why"),
+         "sports": ("summary",), "idea": ("pitch", "demand", "who", "pays", "gap", "what")}
+
+PROMPT = """You edit a morning news digest for this reader: {reader}
+Rewrite each text to be clearer, tighter and more alive, like a sharp colleague talking.
+Rules: keep every fact, name and number exactly; add nothing that is not in the text; no hype, no emoji;
+never longer than the original by more than a third. Return JSON: {{"items": [{{"id": ..., "text": ...}}]}}
+with every id exactly once.
+ITEMS:
+{items}"""
+
+
+def gemini(model, key, prompt):
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps({"contents": [{"parts": [{"text": prompt}]}],
+                         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.4}}).encode(),
+        headers={"x-goog-api-key": key, "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=90) as r:
+        body = json.loads(r.read())
+    return json.loads(body["candidates"][0]["content"]["parts"][0]["text"])
+
+
+def new_numbers(old, new):
+    nums = lambda s: set(re.findall(r"\d+(?:[.,]\d+)*", s))
+    return nums(new) - nums(old)
+
+
+def fields(d):
+    """[(id, section, index, field, text)] for every prose field present."""
+    out = []
+    for k, names in PROSE.items():
+        for i, it in enumerate(d["sections"].get(k, [])):
+            for f in names:
+                if str(it.get(f, "")).strip():
+                    out.append((f"{k}.{i}.{f}", k, i, f, it[f]))
+    return out
+
+
+def polish(D, cfg, root=ROOT, call=gemini, env=os.environ):
+    writer = cfg.get("writer") or {"polish": "off"}
+    if writer["polish"] == "off":
+        return "off"
+    path = root / "data" / f"{D}.json"
+    skip_file = root / "work" / D / "polish_skipped"
+
+    def skip(reason):
+        skip_file.parent.mkdir(parents=True, exist_ok=True)
+        skip_file.write_text(reason)
+        return f"skipped: {reason}"
+
+    if not env.get("GEMINI_API_KEY"):
+        return skip("GEMINI_API_KEY is not set")
+    d = json.loads(path.read_text())
+    todo = fields(d)
+    items = json.dumps([{"id": i, "text": t} for i, _, _, _, t in todo], ensure_ascii=False)
+    try:
+        got = {x["id"]: x["text"] for x in call(writer["model"], env["GEMINI_API_KEY"],
+                                                 PROMPT.format(reader=cfg.get("reader", ""), items=items))["items"]}
+    except Exception as err:  # quota, outage, bad JSON: Claude's wording stands
+        return skip(f"Gemini call failed: {err}"[:300])
+    if set(got) != {i for i, *_ in todo}:
+        return skip("Gemini returned a different set of items")
+    for i, k, n, f, old in todo:
+        new = str(got[i]).strip()
+        if not new or len(new) > 1.5 * len(old) + 20:
+            return skip(f"{i}: empty or too long")
+        if new_numbers(old, new):
+            return skip(f"{i}: new numbers {sorted(new_numbers(old, new))}")
+        d["sections"][k][n][f] = new
+    path.write_text(json.dumps(d, indent=1, ensure_ascii=False))
+    skip_file.unlink(missing_ok=True)
+    return "polished"
+
+
+def main(argv):
+    print(polish(argv[0], config.load()))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
+```
+
+- [ ] **Step 4: Run all tests**
+
+Run: `uv run pytest -q`
+Expected: all pass.
+
+- [ ] **Step 5: Commit**
+
+```bash
+git add daily/polish.py tests/test_polish.py
+git commit -m "Gemini prose polish with fact guards"
+```
+
+---
+
 ### Task 10: The Editor's instructions
 
 **Files:** create `prompts/editor.md`
@@ -1593,6 +1813,11 @@ Read `config.yaml`. It holds the reader, the sections, their limits, the topics 
 
 Write `data/D.json` in the format defined by `daily/schema.py`, with `generated_at` set to the current UTC time. Always write
 the whole file. Never patch an existing one.
+
+## 3b. Polish
+    uv run python -m daily.polish D
+This always exits 0. Either Gemini rewrote the wording or it was skipped, and both outcomes are fine. Don't undo its wording. If the Checker
+later finds that a polished sentence misstates its source, fix the sentence.
 
 ## 4. Check
     uv run python -m daily.check D
@@ -1700,7 +1925,7 @@ Replace `PASTE-xoxb-TOKEN` before running. Note that the token ends up in your s
 1. Create a new agent named **Editor**, using the Claude Code adapter and the default model (Sonnet).
 2. Under **Secrets & variables**:
    - add the variable `CLAUDE_CODE_EXECUTABLE=/home/paperclip/.local/bin/claude`;
-   - add the secrets `GITHUB_TOKEN` and `SLACK_BOT_TOKEN`;
+   - add the secrets `GITHUB_TOKEN`, `SLACK_BOT_TOKEN` and `GEMINI_API_KEY`. Create the Gemini key at aistudio.google.com → Get API key, signed in with your personal Google account. The free tier is enough, because the polish makes one call a day;
    - add the variable `PATH` with `/home/paperclip/.local/bin` prepended, if uv isn't found.
 3. Set the working directory or workspace to `/home/paperclip/work/daily`, if the agent settings have that option.
 4. Create a routine (schedule) that runs daily at 07:00 Asia/Kolkata. Its task text is: *"Follow prompts/editor.md. Use --dry-run at the publish step."*

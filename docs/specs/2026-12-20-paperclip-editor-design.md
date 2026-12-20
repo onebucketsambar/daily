@@ -43,6 +43,8 @@ work that needs judgement.
   1. gather.py D  config.yaml feeds → work/D/candidates.json (no LLM)
   2. Editor       picks, reads each chosen article, writes data/D.json;
                   web-searches only for idea evidence and sports fixtures
+  2b. polish.py D one Gemini call rewrites prose fields only (no new numbers, same items);
+                  any problem → keep Claude's wording, note it in the DM, carry on
   3. check.py D   data/D.json vs config and schema
   4. Checker      fresh sub-agent re-opens every link, confirms every fact
   5. publish.py run D   build.py → commit → push → Slack DM → state/D.done
@@ -203,6 +205,15 @@ survive only while their renderers survive. So:
 - The claude.ai scheduled task is switched off before the new code is pushed, so two writers never collide.
 - Watch the Claude usage page for the first week. Usage is expected to be close to today's: one Editor
   and one Checker per day.
+
+## Gemini polish
+
+`writer.polish: gemini` (or `off`) in `config.yaml`, with `writer.model`. A free AI Studio key is stored as the `GEMINI_API_KEY`
+secret. One API call a day, about 10k tokens. It only sees prose fields: never headlines, urls, sources or topics.
+The result is rejected if items are missing, a text is empty or too long, or it contains a number that is not in the original.
+Skipping is never a failure: the DM says "polish skipped: <reason>". It runs before check.py and the Checker,
+so the fact-check covers the final wording. On the free tier, Google may use the text to improve its models.
+That's acceptable for public news summaries.
 
 ## Out of scope
 
