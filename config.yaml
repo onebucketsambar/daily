@@ -68,4 +68,4 @@ writer:
   model: gemini-2.5-flash
 
 delivery:
-  slack_user: U0000000000   # replace with your Slack member ID (Task 12)
+  slack_user: U0CU6R24M3L
