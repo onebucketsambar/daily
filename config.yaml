@@ -65,7 +65,7 @@ rules:
 
 writer:
   polish: gemini            # gemini = one Gemini pass rewrites the prose; off = Claude's wording as is
-  model: gemini-2.5-flash
+  model: gemini-helium
 
 delivery:
   slack_user: U0CU6R24M3L
