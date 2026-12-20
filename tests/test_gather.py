@@ -37,3 +37,10 @@ def test_recent_urls_reads_last_three_issues_before_D(tmp_path):
 
 def test_norm_drops_fragment_and_trailing_slash():
     assert gather.norm("https://X.test/a/#top") == "https://x.test/a"
+
+
+def test_one_feed_cannot_flood_the_pool(tmp_path, monkeypatch):
+    monkeypatch.setattr(gather, "PER_FEED", 1)
+    cfg = {"topics": {"news": {"label": "N", "feeds": ["https://ok.test/feed"]}}, "sections": {}}
+    cands, _ = gather.gather(cfg, "2026-12-21", NOW, fetch=fake_fetch, data_dir=tmp_path)
+    assert [c["url"] for c in cands] == ["https://example.test/used"]  # the newest of the two fresh items

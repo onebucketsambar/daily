@@ -15,6 +15,7 @@ from daily import ROOT, config, dates
 
 WINDOW = dt.timedelta(hours=36)
 RECENT_ISSUES = 3
+PER_FEED = 15  # newest items kept per feed, so one busy feed can't flood the pool
 
 
 def fetch(url, timeout=20):
@@ -76,7 +77,7 @@ def gather(cfg, D, now, fetch=fetch, data_dir=ROOT / "data"):
     cands, errors, seen = [], [], set()
     for url, bucket in feeds_of(cfg):
         try:
-            items = parse(fetch(url), bucket, now - WINDOW)
+            items = sorted(parse(fetch(url), bucket, now - WINDOW), key=lambda i: i["published"], reverse=True)[:PER_FEED]
         except Exception as err:  # one dead feed must not stop the run
             errors.append(f"{url}: {err}")
             continue
