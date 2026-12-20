@@ -1,156 +1,145 @@
 {
-  "date": "2026-12-20",
-  "generated_at": "2026-12-20T02:29:00Z",
-  "sections": [
-    {
-      "slug": "top5",
-      "groups": [
-        {
-          "items": [
-            {
-              "topic": "Engineering",
-              "tag": "try",
-              "headline": "Anthropic releases Rattle, a Rust-like language that refuses to build unproven code",
-              "summary": "Function contracts written in Anthropic's AnTT proof assistant become proof obligations, and failed proofs block the build unless verification is switched off. Two Agent Skills help models write implementations and proofs. A verified zlib decompressed whole files about 1.5x faster than libdeflate in a preliminary test. It is an unaudited research preview that Anthropic will not maintain.",
-              "why": "A concrete glimpse of 'agents write code, proofs check it'; note the frontend is unverified and agents can weaken a contract instead of fixing a bug.",
-              "source": "The New Stack",
-              "url": "https://thenewstack.io/anthropic-rattle-verified-language/"
-            },
-            {
-              "topic": "Ad tech",
-              "headline": "Meta will feed what you tell its Muse agent into Facebook and Instagram",
-              "summary": "A new Interests connector shares a summary of users' interests and shopping preferences from Muse chats with Facebook and Instagram, including chats from before it was switched on. It is on by default for new Muse users with other Meta profiles; existing users opt in. Meta says it won't use the data to personalise ads before 31 March, and excludes sensitive traits.",
-              "why": "Conversational intent becomes a first-party targeting signal inside the biggest walled garden; open-web DSPs have nothing comparable.",
-              "source": "Axios",
-              "url": "https://www.axios.com/2026/12/19/meta-muse-ai-ad-targeting-privacy"
-            },
-            {
-              "topic": "India",
-              "headline": "NCPCR draft would switch off targeted ads and algorithmic feeds for under-18s",
-              "summary": "The child rights body's draft guidelines require ads shown to children to be contextual, with no targeting by interests, behaviour or precise location. Algorithmic feeds, autoplay and infinite scroll would be off by default, AI chatbots barred for 13-15-year-olds, and loot boxes barred under 16. The guidelines are not legally binding; comments close 20 January 2027.",
-              "why": "If adopted, ad stacks serving Indian apps would need reliable age signals and a contextual-only path for minors.",
-              "source": "MediaNama",
-              "url": "https://www.medianama.com/2026/12/223-ncpcr-social-media-guidelines-children/"
-            },
-            {
-              "topic": "AI",
-              "headline": "Anthropic's next Opus will refuse help with LLM pretraining research",
-              "summary": "Co-founder Sam McCandlish said the next Opus will block pretraining research, with users told when work is blocked and able to continue on an older model. The aim is to keep new models from going substantially beyond Claude Opus 5.5 at AI research. Anthropic's internal use is exempt; critics including Tim Sweeney and David Sacks accused it of kneecapping competitors.",
-              "why": "Model providers are starting to restrict what you may build with them; check whether your ML or training work depends on a single vendor.",
-              "source": "TechCrunch",
-              "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
-            },
-            {
-              "topic": "AI",
-              "tag": "read",
-              "headline": "A quarter of AI benchmark tasks are broken, Hamel Husain's audit roundup finds",
-              "summary": "One audit flagged major defects in 25.7% of 34,285 tasks across 168 benchmarks. On Terminal-Bench 4, 41 of 65 tasks graded rules the prompt never stated; fixing them lifted one model from 62.8% to 89.2%. Changing only the harness swung a SWE-bench Verified Mini score from 34% to 68%.",
-              "why": "Read traces before trusting a leaderboard, and build a small private eval on your own tasks before picking a model.",
-              "source": "Hamel Husain and Antaripa Saha",
-              "url": "https://hamel.dev/blog/posts/benchmarks/"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "quick",
-      "groups": [
-        {
-          "items": [
-            {
-              "topic": "Ad tech",
-              "headline": "Dentsu's iProspect expects PMPs to take over 70% of programmatic spend for some clients",
-              "summary": "iProspect wants SSP-side 'containers' to screen impressions before bid requests go out, leaving DSPs a pre-vetted pool; today 35% of a small client sample runs through PMPs.",
-              "source": "Digiday",
-              "url": "https://digiday.com/media-buying/why-dentsus-iprospect-sees-pmps-taking-70-of-programmatic-spend-for-some-clients/"
-            },
-            {
-              "topic": "Agents",
-              "headline": "Agents now produce 76% of OpenAI's enterprise output tokens",
-              "summary": "Up from 38% six months earlier and 3% a year before; top-decile firms generate 8.1x the output tokens per user of typical firms.",
-              "source": "OpenAI",
-              "url": "https://openai.com/index/enterprise-ai-in-2027/"
-            },
-            {
-              "topic": "Security",
-              "tag": "upgrade",
-              "headline": "Redis replaced its package signing keys after attackers used stolen GitHub tokens on its repos",
-              "summary": "If you install Redis from packages.redis.io, remove the old APT/RPM key and add the new one before your next update; Redis says no packages were modified.",
-              "source": "Redis",
-              "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/"
-            },
-            {
-              "topic": "AI",
-              "tag": "try",
-              "headline": "Meta's Muse Glimmer 1.5 is an Apache 2.0 agent model for 24-32 GB consumer hardware",
-              "summary": "The 30B model has 1M+ token context, adds native image and video input, and Meta says its 4-bit builds suit 24/32 GB consumer hardware.",
-              "source": "Meta (Hugging Face)",
-              "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
-            },
-            {
-              "topic": "Engineering",
-              "headline": "LiteRT adds TensorRT RTX, Apple Neural Engine and Intel NPU backends for Gemma 4",
-              "summary": "Google reports 1.4x faster decode than llama.cpp on an RTX 5080 and 13.2x less energy on Apple's Neural Engine than its default GPU backend.",
-              "source": "Google Developers Blog",
-              "url": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/"
-            },
-            {
-              "topic": "India",
-              "headline": "Flipkart weighs shutting Shopsy as daily orders fall to about 50,000",
-              "summary": "Orders were 3-4 lakh a day a few months ago, per an Economic Times report; Cleartrip and the Eat-in by Minutes food service are also under review.",
-              "source": "Inc42",
-              "url": "https://inc42.com/buzz/flipkart-weighs-shopsy-shutdown-amid-profitability-push/"
-            },
-            {
-              "topic": "India",
-              "headline": "Battery Smart files for a Rs 1,650 crore IPO",
-              "summary": "The battery-swapping network's revenue rose 33% to Rs 315 crore in FY26; it runs 1,310 stations in over 80 cities with more than 1 lakh monthly drivers.",
-              "source": "Entrackr",
-              "url": "https://entrackr.com/news/battery-smart-files-drhp-to-raise-rs-1650-through-ipo-12927546"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "signal",
-      "groups": [
-        {
-          "items": [
-            {
-              "topic": "Demand",
-              "headline": "Anxious job seekers and exam aspirants are turning to astrology apps",
-              "summary": "Sensor Tower counts over 190 million astrology app downloads in India from January to November 2026, more than double 2025. Astrotalk users over-index on LinkedIn and Naukri, and Astroyogi users are 1,541% more likely than average to use exam-prep app Adda247.",
-              "why": "Career uncertainty is a mass-market need; honest, data-backed guidance on exams and jobs could meet people at the same anxious moment.",
-              "source": "Business Standard",
-              "url": "https://www.business-standard.com/technology/tech-news/astrology-app-boom-in-india-reveals-links-with-job-search-exam-preparation-126121800353_1.html"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "slug": "dayidea",
-      "idea": {
-        "name": "Exam Radar",
-        "pitch": "An ad-free alert feed that tells a government-job aspirant only about the exams they are actually eligible for, with every deadline in one place.",
-        "demand": "Sarkari Result apps with millions of installs draw recent reviews complaining about intrusive ads, plus requests for search and per-exam sections.",
-        "evidence": [
-          {
-            "text": "Sarkari Result Official App (1M+ installs): 2026 reviews say 'ads are too irritating' and ask for a search option; an older one calls notifications clickbait",
-            "url": "https://play.google.com/store/apps/details?id=com.vinod.sarkarinaukri"
-          },
-          {
-            "text": "Sarkari Result® Official App (50L+ installs): a July 2026 review says ads block content; an older review asks for separate UPSC/SSC/railway sections",
-            "url": "https://play.google.com/store/apps/details?id=com.app.app14f269771c01&hl=en_IN"
-          }
-        ],
-        "who": "Graduates preparing for SSC, railway, banking and state exams, and their families.",
-        "pays": "Aspirants already buy test series; Rs 199-299 a year, or free with paid WhatsApp reminders.",
-        "gap": "Sarkari Result apps are ad-heavy generic feeds; Adda247 and Testbook bundle generic alerts with course sales; checkers like Book of Exams match age and qualification once but don't alert you.",
-        "what": "An agent that reads official notification PDFs into a structured eligibility schema, matches them to a saved profile (age, degree, category, state) and sends Telegram or WhatsApp alerts for openings, last dates and admit cards."
-      }
-    }
+ "date": "2026-12-20",
+ "generated_at": "2026-12-20T04:13:43Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "security",
+    "headline": "Fake fixes on Codex and Claude Code GitHub issues install malware",
+    "summary": "Attackers are posting tailored fake fixes on GitHub bug reports, urging users to paste a one-line PowerShell command that fetches a loader from a domain assembled from fragments. One researcher counted 50 comments from 36 accounts across 45 repositories. On the Claude Code issue, the developer who filed the bug appears to have run it; at the time of writing, the comments on Codex, Bambu Studio and v2rayN were still visible.",
+    "why": "If you triage issues on your agent tools or maintain a public repo, treat any 'paste this into PowerShell' reply as an attack.",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "WhatsApp starts SIM binding in India ahead of January 1 rules",
+    "summary": "The latest Android build adds a 'SIM permission' setting, warning that WhatsApp may stop working if the registered number's SIM is removed or replaced. DoT has told messaging apps, including WhatsApp and Telegram, to enforce SIM binding for new accounts from January 1, 2027. Existing users migrate in phases, and accounts that keep failing verification will eventually be logged out.",
+    "why": "Running a number without its SIM in the phone may break, and any product built on WhatsApp numbers inherits the same constraint.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/technology/whatsapp-rolls-out-sim-binding-in-india-warns-users-about-service-deactivation-11797611613857.html"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "NCPCR draft would switch off personalised ads and algorithmic feeds for Indian teens",
+    "summary": "Draft guidelines from the child-rights commission would require social media and gaming platforms to turn on child-safety defaults for every user under 18 in India. For 13 to 15-year-olds, autoplay, algorithmic feeds, personalised advertising, monetisation and AI chatbots would be off at account creation; 16 to 17-year-olds get slightly more access under parental controls. Comments close January 20, 2027.",
+    "why": "If adopted, personalised targeting goes away for a large slice of Indian users, putting age signals squarely at the centre of ad delivery.",
+    "source": "MediaNama",
+    "url": "https://www.medianama.com/2026/12/223-ncpcr-social-media-guidelines-children/"
+   },
+   {
+    "topic": "adtech",
+    "headline": "WARC: social media takes about half of 2026's new ad money",
+    "summary": "WARC now forecasts global ad spend rising 12.5% in 2026 to $1.35 trillion, with social media up 23.9% to $403.5 billion—just over half of the roughly $150 billion increase by PPC Land's estimate. Growth cools to 7.9% in 2027, then rebounds to 8.3% in 2028, while WARC expects growth at Instagram, Google and YouTube to fade over that period.",
+    "why": "Budgets are flowing into walled gardens, leaving open-web DSPs competing for a smaller share of growth.",
+    "source": "PPC Land",
+    "url": "https://ppc.land/half-the-ad-markets-new-money-goes-to-social-media-warc-figures-show/"
+   },
+   {
+    "topic": "security",
+    "headline": "Linux TCP use-after-free reached without Multipath TCP",
+    "summary": "Google Project Zero's Jann Horn triggered CVE-2026-98432—a 9.8-rated race in IPv4 TCP connection setup—over a single ordinary TCP connection by sending a duplicate request split into IP fragments. Because fragmented packets carry no ports, receive-side scaling can route them to another core. He widened the race window on a tuned kernel and doesn't claim the technique is practical for real attacks.",
+    "why": "Disabling MPTCP isn't a fix. Any server accepting inbound IPv4 TCP needs the kernel patch that's been out since October.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html"
+   }
+  ],
+  "try": [
+   {
+    "topic": "engineering",
+    "headline": "Drop GitHub App private keys from Actions secrets",
+    "summary": "Now in public preview, a GitHub App can trust a specific Actions workflow to swap its OIDC token for a short-lived installation token—so you can delete the app's private key from Actions secrets. Use actions/create-github-app-token v3.5.0 or later with client-id, omit private-key, and grant id-token: write. Each policy binds one workflow file, repo and branch (up to 10 per app), and the preview only covers private apps used inside their own organisation.",
+    "why": "Drops a long-lived secret that CI pipelines tend to leak or forget to rotate.",
+    "source": "GitHub Changelog",
+    "url": "https://blog.github.com/changelog/2026-12-18-github-apps-now-trust-actions-workflows-as-credentials/"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Gemini Helium is now in Copilot for agentic coding",
+    "summary": "Google's Gemini Helium is now generally available in GitHub Copilot (app, CLI and VS Code), built for multistep, tool-call-driven work. It runs at provider list price under usage-based billing and isn't included in annual plans still using premium requests. Rollout is gradual; Business and Enterprise admins gate access via Copilot policy.",
+    "why": "An easy way to compare another agentic model on your own repo—no new API integration needed.",
+    "source": "GitHub Changelog",
+    "url": "https://blog.github.com/changelog/2026-12-18-gemini-helium-in-github-copilot/"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "india_tech",
+    "headline": "Swiggy's two-speed year: profitable food, costly Instamart",
+    "summary": "Food delivery topped ₹1,000 Cr in annual adjusted EBITDA, while Instamart hit 1,240 dark stores as its Q2 FY27 adjusted EBITDA loss widened to ₹895 Cr. The piece unpacks the shift to an inventory-led model, leadership exits, roughly 340 job cuts, and brokerage valuations of Instamart starting at zero.",
+    "why": "A clear case study in how the market prices a profitable core against a cash-hungry growth bet.",
+    "source": "Inc42",
+    "url": "https://inc42.com/features/inside-swiggys-year-of-fighting-on-two-fronts/"
+   },
+   {
+    "topic": "engineering",
+    "headline": "What BGP did when RIPE's RPKI trust anchor broke",
+    "summary": "Cloudflare and RIPE NCC trace the November 18 incident: RIPE published its renewed trust-anchor certificate up to 15 minutes before it became valid, breaking validation on networks running Routinator. Thousands of normally hidden Invalid prefixes turned visible, up to 85 Valid prefixes vanished behind upstreams rejecting NotFound, and tagging RPKI state in BGP communities drove heavy churn. Their advice: fail open and keep validation state out of transitive attributes.",
+    "why": "Shows how failing closed in a single dependency turns a certificate glitch into an outage.",
+    "source": "Cloudflare Blog",
+    "url": "https://blog.cloudflare.com/bgp-during-rpki-outage/"
+   }
+  ],
+  "idea": [
+   {
+    "name": "Issue Quarantine",
+    "pitch": "A GitHub App that hides risky replies from new accounts—paste-this commands, download links—within seconds until a maintainer approves them.",
+    "demand": "Maintainers keep finding fake 'fixes' and malware links under issues and have asked GitHub for better moderation. This week's campaign hit Codex, Claude Code, Bambu Studio and v2rayN; on Bambu Studio, the comment stayed up even after the issue author warned it was malware. Maintainers have started writing their own bots and Actions to cope.",
+    "who": "Maintainers of popular open-source repos—especially dev and AI tools where users run commands straight from issue threads.",
+    "pays": "Companies running open-source developer tools on a per-organisation subscription, with a free tier for individual maintainers.",
+    "gap": "Maintainers say GitHub's reporting flow has too many steps, and cleanup bots still let spam hit everyone's notifications. Get Out Spam reviews suspicious commenters and a community Action strips suspicious links, but neither is built for obfuscated paste-this shell commands like this week's.",
+    "what": "A webhook app that scores new comments on account age and history, shell or download patterns, and cross-repo similarity—then minimises risky replies and queues them for maintainer review.",
+    "evidence": [
+     {
+      "text": "This week: fake-fix malware comments on Codex, Claude Code, Bambu Studio and v2rayN issues, one still visible after the issue author warned it was malware",
+      "url": "https://www.bleepingcomputer.com/news/security/fake-fixes-in-openai-codex-claude-code-github-issues-push-malware/",
+      "found_by": "candidates"
+     },
+     {
+      "text": "Developer's post: crypto spam is flooding GitHub and reporting it takes too many steps",
+      "url": "https://dev.to/codewithshahan/github-spam-is-getting-out-of-hand-1cai",
+      "found_by": "search"
+     },
+     {
+      "text": "Maintainer built a spam-comment review bot (Get Out Spam) after a suspicious issue thread",
+      "url": "https://dev.to/syi0808/i-built-a-spam-comment-review-bot-after-almost-moving-a-github-issue-conversation-to-telegram-ikf",
+      "found_by": "search"
+     },
+     {
+      "text": "2024 wave of spambots posting malicious downloads on issues renewed maintainers' calls for better moderation tools",
+      "url": "https://socket.dev/blog/github-users-targeted-by-new-wave-of-spambots-promoting-malicious-downloads",
+      "found_by": "search"
+     }
+    ]
+   }
+  ],
+  "sports": [
+   {
+    "kind": "result",
+    "headline": "Gill 172*, Kohli 107* as India beat Sri Lanka by nine wickets",
+    "summary": "Sri Lanka posted 311 for 5 in Saturday's third ODI in Ahmedabad on the back of Kusal Mendis's 108. India chased it down at 314 for 1 in 47.2 overs.",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/cricket/scorecard/e-237264?at_medium=RSS&at_campaign=rss",
+    "found_by": "candidates"
+   },
+   {
+    "kind": "fixture",
+    "headline": "India v Sri Lanka, 1st T20I, Rajkot",
+    "summary": "The three-match T20I series opens at Niranjan Shah Stadium at 19:00, then moves to Cuttack on December 24 and Pune on December 27.",
+    "source": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Sri_Lankan_cricket_team_in_India_in_2026%E2%80%9327",
+    "found_by": "search",
+    "when": "2026-12-22"
+   },
+   {
+    "kind": "fixture",
+    "headline": "South Africa v India women, 3rd ODI, Bloemfontein",
+    "summary": "The ODI series wraps up at Mangaung Oval at 2pm local time (5:30pm IST). The games count towards the ICC Women's Championship.",
+    "source": "Wisden",
+    "url": "https://wisden.com/series/south-africa-vs-india-w-2026/cricket-news/sa-w-vs-ind-w-odis-schedule-squads-venues-match-timings",
+    "found_by": "search",
+    "when": "2026-12-22"
+   }
   ]
+ }
 }
