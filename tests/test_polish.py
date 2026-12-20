@@ -21,7 +21,7 @@ def fake(rewrite):
     return call
 
 
-def run(tmp_path, call, env={"GEMINI_API_KEY": "k"}, cfg=CFG):
+def run(tmp_path, call, env={"DAILY_GEMINI_KEY": "k"}, cfg=CFG):
     return polish.polish("2026-12-21", cfg, root=tmp_path, call=call, env=env)
 
 
@@ -53,7 +53,7 @@ def test_error_or_missing_key_skips(tmp_path):
     def boom(*a):
         raise OSError("429 quota")
     assert "429" in run(tmp_path, boom)
-    assert "GEMINI_API_KEY" in run(tmp_path, fake(str), env={})
+    assert "DAILY_GEMINI_KEY" in run(tmp_path, fake(str), env={})
 
 
 def test_off_does_nothing(tmp_path):

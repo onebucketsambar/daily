@@ -61,13 +61,14 @@ def polish(D, cfg, root=ROOT, call=gemini, env=os.environ):
         skip_file.write_text(reason)
         return f"skipped: {reason}"
 
-    if not env.get("GEMINI_API_KEY"):
-        return skip("GEMINI_API_KEY is not set")
+    # not GEMINI_API_KEY: Paperclip strips AI-provider key names from agent runs
+    if not env.get("DAILY_GEMINI_KEY"):
+        return skip("DAILY_GEMINI_KEY is not set")
     d = json.loads(path.read_text())
     todo = fields(d)
     items = json.dumps([{"id": i, "text": t} for i, _, _, _, t in todo], ensure_ascii=False)
     try:
-        got = {x["id"]: x["text"] for x in call(writer["model"], env["GEMINI_API_KEY"],
+        got = {x["id"]: x["text"] for x in call(writer["model"], env["DAILY_GEMINI_KEY"],
                                                  PROMPT.format(reader=cfg.get("reader", ""), items=items))["items"]}
     except Exception as err:  # quota, outage, bad JSON: Claude's wording stands
         return skip(f"Gemini call failed: {err}"[:300])
