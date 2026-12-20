@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0"><channel><title>Example News</title>
+<item><title>Fresh story</title><link>https://example.test/fresh</link>
+  <pubDate>Sun, 20 Dec 2026 20:00:00 +0000</pubDate></item>
+<item><title>Old story</title><link>https://example.test/old</link>
+  <pubDate>Mon, 14 Dec 2026 10:00:00 +0000</pubDate></item>
+<item><title>Already used</title><link>https://example.test/used</link>
+  <pubDate>Sun, 20 Dec 2026 21:00:00 +0000</pubDate></item>
+<item><title>No date</title><link>https://example.test/nodate</link></item>
+</channel></rss>
