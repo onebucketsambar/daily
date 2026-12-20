@@ -41,7 +41,7 @@ topics:                   # feed must_know / try / reads
     label: India
     feeds:
       - https://inc42.com/feed/
-      - https://entrackr.com/feed/
+      - https://entrackr.com/rss
       - https://www.medianama.com/feed/
       - https://www.livemint.com/rss/technology
   engineering:
