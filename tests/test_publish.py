@@ -40,6 +40,7 @@ def test_digest_text():
     text = publish.digest_text(ISSUE, CFG)
     assert "Model X ships" in text and "India v Australia" in text and "Z: Do z." in text
     assert "https://news.test/issues/2026-12-21.html" in text
+    assert "India v Australia, 1st Test (Sat 26 Dec)" in text  # fixtures carry their date
 
 
 def test_digest_mentions_skipped_polish():

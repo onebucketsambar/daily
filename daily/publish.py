@@ -27,7 +27,7 @@ def digest_text(d, cfg, skipped=""):
             lines.append(f"\n*Idea:* {items[0]['name']}: {items[0]['pitch']}")
             continue
         lines.append(f"\n*{LABELS[k]}*")
-        lines += [f"• {it['headline']}" for it in items]
+        lines += [f"• {it['headline']}" + (f" ({dates.short(it['when'])})" if it.get("when") else "") for it in items]
     lines.append(f"\n{cfg['site']['base_url'].rstrip('/')}/issues/{d['date']}.html")
     if skipped:
         lines.append(f"_Polish skipped: {skipped}_")

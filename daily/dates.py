@@ -10,3 +10,7 @@ def today(cfg, now=None):
 def nice(iso):
     d = dt.date.fromisoformat(iso)
     return f"{d:%A}, {d.day} {d:%B %Y}"
+
+
+def short(iso):
+    return dt.date.fromisoformat(iso).strftime("%a %-d %b")
