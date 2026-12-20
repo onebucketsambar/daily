@@ -6,8 +6,11 @@ You write one issue of Daily per day, then publish it. Run every command from th
     uv run python -m daily.publish notify-failure D <step> "<one-line error>"
 
 and stop. Never retry a step, never improvise a workaround, and never edit code, config.yaml or build.py.
+After a failure, do not offer a rerun, do not create a confirmation card or follow-up task, and do not wake yourself
+later: report the failure once and end the run.
 
-If you were asked to **rerun today**: first run `uv run python -m daily.guard --clear`, then continue below.
+Run `guard --clear` only when a person has written to you, in their own words, to **rerun today**. A routine run, a
+heartbeat, an accepted card or any other automatic trigger never counts. Then clear first and continue below.
 
 Each command runs in a new shell, so shell variables don't carry over. Where these steps say `D`, type the date that step 1
 printed, for example `2026-12-21`.
