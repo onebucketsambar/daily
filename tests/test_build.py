@@ -1,0 +1,47 @@
+# tests/test_build.py
+import json
+import pathlib
+import shutil
+import subprocess
+import sys
+import xml.etree.ElementTree as ET
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+FIX = REPO / "tests" / "fixtures"
+
+
+def make_site(tmp_path):
+    for name in ("build.py", "config.yaml"):
+        shutil.copy(REPO / name, tmp_path / name)
+    shutil.copytree(REPO / "daily", tmp_path / "daily")
+    (tmp_path / "data").mkdir()
+    issue = json.loads((FIX / "issue.json").read_text())
+    issue["sections"]["must_know"][0]["topic"] = next(iter(
+        __import__("yaml").safe_load((REPO / "config.yaml").read_text())["topics"]))
+    issue["sections"]["try"][0]["topic"] = issue["sections"]["must_know"][0]["topic"]
+    (tmp_path / "data" / "2026-12-21.json").write_text(json.dumps(issue))
+    shutil.copy(REPO / "data" / "2026-12-19.json", tmp_path / "data")  # legacy Top 5 format
+    return tmp_path
+
+
+def test_builds_new_and_legacy_issues(tmp_path):
+    site = make_site(tmp_path)
+    r = subprocess.run([sys.executable, "build.py"], cwd=site, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    index = (site / "index.html").read_text()
+    for text in ("Must know", "Model X ships", "Try this", "Sports", "India v Australia", "Idea", "07:10 IST"):
+        assert text in index, text
+    assert "7:42" not in index
+    assert (site / "issues" / "2026-12-19.html").exists()
+    ET.fromstring((site / "feed.xml").read_bytes())
+    assert "Must know" in (site / "feed.xml").read_text()
+
+
+def test_bad_new_issue_fails_with_reason(tmp_path):
+    site = make_site(tmp_path)
+    p = site / "data" / "2026-12-21.json"
+    d = json.loads(p.read_text())
+    del d["sections"]["must_know"][0]["why"]
+    p.write_text(json.dumps(d))
+    r = subprocess.run([sys.executable, "build.py"], cwd=site, capture_output=True, text=True)
+    assert r.returncode != 0 and "'why'" in r.stderr

@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """Build the Daily site and Atom feed from data/YYYY-MM-DD.json.
 
+Site settings come from config.yaml. Issues from 2026-12-21 use the five-section format
+defined in daily/schema.py (`sections` is an object). The older list format documented
+below still renders until the last such issue ages out (2027-01-03).
+
 Run from anywhere:  python3 build.py
 It validates every data file, then regenerates feed.xml, index.html,
 archive.html, issues/<date>.html and s/<date>-<slug>.html. Data older than
@@ -48,11 +52,17 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+from zoneinfo import ZoneInfo
+
+from daily import config as _config
+from daily import schema as _schema
+
 ROOT = pathlib.Path(__file__).resolve().parent
-CFG = json.loads((ROOT / "site.json").read_text())
-BASE = CFG["base_url"].rstrip("/")
-TITLE = CFG.get("title", "Daily")
-KEEP_DAYS = 14
+CFG = _config.load(ROOT / "config.yaml")
+BASE = CFG["site"]["base_url"].rstrip("/")
+TITLE = CFG["site"]["title"]
+KEEP_DAYS = CFG["site"]["keep_days"]
+TZ = ZoneInfo(CFG["site"]["timezone"])
 STRICT_FROM = "2026-12-12"  # issues from this date must give every story a summary and a why
 NEW_FROM = "2026-12-20"     # issues from this date must use the Top 5 format (19 Dec may use either)
 
@@ -62,7 +72,7 @@ SECTIONS = {
     "quick": "Quick hits",
     "markets": "Markets",
     "signal": "Demand signal",
-    "dayidea": "Idea of the day",
+    "dayidea": "Idea",
     "idea": "Idea of the week",
     "week": "Best of the week",
     # older format
@@ -74,9 +84,13 @@ SECTIONS = {
     "releases": "Releases & security",
     "headlines": "Headlines",
     "build": "Build this",
+    # five-section format (2026-12-21 on), see daily/schema.py
+    "must_know": "Must know",
+    "try": "Try this",
+    "sports": "Sports",
 }
-ORDER = ["top5", "top3", "quick", "india", "markets", "adtech", "agents", "reads", "releases",
-         "headlines", "signal", "build", "dayidea", "idea", "week"]
+ORDER = ["must_know", "top5", "top3", "quick", "india", "markets", "adtech", "agents", "try", "reads",
+         "releases", "headlines", "sports", "signal", "build", "dayidea", "idea", "week"]
 LEGACY_MAIN = ["india", "adtech", "agents", "reads", "releases", "headlines"]
 NO_WHY = ("markets", "week", "quick")  # sections whose items don't need a why
 TAGS = {"upgrade": "Upgrade", "try": "Try", "read": "Read"}
@@ -104,7 +118,15 @@ def load():
             d = json.loads(p.read_text())
         except json.JSONDecodeError as err:
             fail(f"{p.name}: invalid JSON: {err}")
-        validate(p.name, d)
+        if isinstance(d.get("sections"), dict):  # five-section format
+            errs = _schema.validate_issue(d, CFG, strict=False)
+            if str(d.get("date")) + ".json" != p.name:
+                errs.append("'date' must match the file name")
+            if errs:
+                fail(f"{p.name}: " + "; ".join(errs))
+            d = normalize(d)
+        else:
+            validate(p.name, d)
         days.append(d)
     if not days:
         fail("no data files in data/")
@@ -188,6 +210,17 @@ def items_of(s):
     return [i for g in s.get("groups", []) for i in g["items"]]
 
 
+def normalize(d):
+    """Five-section issue -> the internal list-of-sections form the renderers use."""
+    out = []
+    for k, items in d["sections"].items():
+        if k == "idea":
+            out.append({"slug": "dayidea", "idea": items[0]})
+        else:
+            out.append({"slug": k, "groups": [{"items": items}]})
+    return {**d, "sections": out, "five": True}
+
+
 def story_key(it):
     """Same story = same article URL (or same headline when the URL is just a site root)."""
     url = re.sub(r"[?#].*$", "", it["url"]).rstrip("/").lower()
@@ -206,7 +239,7 @@ def sections_of(day):
         if k not in by:
             continue
         s = by[k]
-        if k in ("top3", "top5"):
+        if k in ("top3", "top5", "must_know"):
             shown.update(story_key(i) for i in items_of(s))
             out.append(s)
             continue
@@ -233,6 +266,11 @@ def nice_date(iso, short=False):
     return f"{d.day} {d:%b}" if short else f"{d:%A}, {d.day} {d:%B %Y}"
 
 
+def written_at(day):
+    t = dt.datetime.fromisoformat(day["generated_at"].replace("Z", "+00:00")).astimezone(TZ)
+    return t.strftime("%H:%M %Z")
+
+
 def body_text(it):
     """(summary, why) with old-style items (why only) shown as the summary."""
     if it.get("summary"):
@@ -248,18 +286,23 @@ def src_html(it, cls="src"):
     return f'<a class="{cls}" href="{e(it["url"])}">{e(it["source"])} ↗</a>'
 
 
+def topic_label(it):
+    t = it.get("topic", "")
+    return CFG["topics"].get(t, {}).get("label", t)
+
+
 # ---------- web pages: current format ----------
 
-def web_top5(s, h="h2"):
+def web_top5(s, h="h2", label="Top 5"):
     lis = []
     for n, it in enumerate(items_of(s), 1):
         summary, why = body_text(it)
         wim = f'<p class="wim"><b>Why it matters:</b> {e(why)}</p>' if why else ""
         lis.append(f'<li class="t5"><span class="t5-n">{n}</span><div class="t5-body">'
-                   f'<p class="topic">{e(it.get("topic", ""))}{tag_html(it)}</p>'
+                   f'<p class="topic">{e(topic_label(it))}{tag_html(it)}</p>'
                    f'<h3>{e(it["headline"])}</h3><p class="sum">{e(summary)}</p>{wim}'
                    f'{src_html(it)}</div></li>')
-    return (f'<section id="top5" class="top5"><{h} class="lbl">Top 5</{h}>'
+    return (f'<section id="{s["slug"]}" class="top5"><{h} class="lbl">{label}</{h}>'
             f'<ol class="t5-list">{"".join(lis)}</ol></section>')
 
 
@@ -311,7 +354,7 @@ def web_idea_week(s, h="h2"):
 
 def web_dayidea(s, h="h2"):
     return (f'<section id="dayidea" class="band"><div class="band-row">'
-            f'{web_idea(s["idea"], "Idea of the day")}</div></section>')
+            f'{web_idea(s["idea"], "Idea")}</div></section>')
 
 
 def web_week(s, h="h2"):
@@ -327,6 +370,23 @@ def web_week(s, h="h2"):
     return (f'<section id="week" class="band"><p class="lbl">Best of the week</p>'
             f'<{h} class="band-title">Five stories that mattered this week</{h}>'
             f'<div class="band-row"><ol class="week">{lis}</ol></div></section>')
+
+
+def web_must_know(s, h="h2"):
+    return web_top5(s, h, label="Must know")
+
+
+SPORT_KIND = {"result": "Result", "fixture": "Coming up", "story": "Story"}
+
+
+def web_sports(s, h="h2"):
+    lis = []
+    for it in items_of(s):
+        when = f' · {nice_date(it["when"], short=True)}' if it.get("when") else ""
+        lis.append(f'<li><p class="topic">{SPORT_KIND[it["kind"]]}{when}</p>'
+                   f'<p class="q"><b>{e(it["headline"])}.</b> {e(it["summary"])} {src_html(it)}</p></li>')
+    return (f'<section id="sports" class="quick"><{h} class="lbl">Sports</{h}>'
+            f'<ul class="q-list">{"".join(lis)}</ul></section>')
 
 
 # ---------- web pages: older format ----------
@@ -391,7 +451,7 @@ def web_build(s, h="h2"):
 
 
 RENDER = {"top5": web_top5, "quick": web_quick, "signal": web_signal, "idea": web_idea_week,
-          "dayidea": web_dayidea,
+          "dayidea": web_dayidea, "must_know": web_must_know, "sports": web_sports,
           "week": web_week, "top3": web_top3, "markets": web_markets, "build": web_build}
 
 
@@ -401,7 +461,7 @@ def render(s, h="h2"):
 
 # ---------- page shell ----------
 
-def page(title, body, rel, date_line=""):
+def page(title, body, rel, date_line="", written=""):
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -422,7 +482,7 @@ def page(title, body, rel, date_line=""):
 <header class="mast"><a class="brand" href="{rel}index.html">{e(TITLE)}</a>
 <div class="mast-r">{f"<span>{e(date_line)}</span>" if date_line else ""}<a href="{rel}archive.html">Archive</a><a href="{rel}feed.xml">RSS</a></div></header>
 {body}
-<footer class="foot"><span>{e(TITLE)} · written each morning at 7:42 IST</span><span><a href="{rel}archive.html">Archive</a> · <a href="{rel}feed.xml">RSS</a></span></footer>
+<footer class="foot"><span>{e(TITLE)}{f" · written at {e(written)}" if written else ""}</span><span><a href="{rel}archive.html">Archive</a> · <a href="{rel}feed.xml">RSS</a></span></footer>
 </div>
 </body>
 </html>
@@ -434,6 +494,14 @@ def issue_body(day):
     nav = [k for k in ORDER if k in secs and k not in ("top3",)]
     out = ['<nav class="toc" aria-label="Sections">' +
            "".join(f'<a href="#{k}">{e(SECTIONS[k])}</a>' for k in nav) + "</nav>"]
+    if day.get("five"):
+        main = "".join(RENDER.get(k, web_std)(secs[k]) for k in ("must_know", "try", "reads") if k in secs)
+        side = web_sports(secs["sports"]) if "sports" in secs else ""
+        out.append(f'<div class="cols"><main class="main">{main}</main>'
+                   + (f'<aside class="side">{side}</aside>' if side else "") + "</div>")
+        if "dayidea" in secs:
+            out.append(web_dayidea(secs["dayidea"]))
+        return "".join(out)
     if "top5" in secs:  # current format
         main = web_top5(secs["top5"]) + (web_quick(secs["quick"]) if "quick" in secs else "")
         side = "".join(RENDER[k](secs[k]) for k in ("markets", "signal") if k in secs)
@@ -465,7 +533,7 @@ def archive_body(days):
 
 def feed_item(it, short=False):
     summary, why = body_text(it)
-    topic = it.get("topic", "")
+    topic = topic_label(it)
     tag = TAGS[it["tag"]].upper() if it.get("tag") else ""
     kicker = " · ".join(x for x in (topic.upper(), tag) if x)
     kicker = f"<small><b>{e(kicker)}</b></small><br>" if kicker else ""
@@ -513,9 +581,9 @@ def feed_content(s, day):
 
 
 def summary_of(s):
-    if s["slug"] in ("top3", "top5"):
+    if s["slug"] in ("top3", "top5", "must_know"):
         return " · ".join(i["headline"] for i in items_of(s))
-    if s["slug"] == "quick":
+    if s["slug"] in ("quick", "sports", "try", "reads"):
         return " · ".join(i["headline"] for i in items_of(s)[:4])
     if s.get("idea"):
         return f'{s["idea"]["name"]}: {s["idea"]["pitch"]}'
@@ -587,16 +655,16 @@ def main():
     for d in keep:
         short = nice_date(d["date"], short=True)
         write(ROOT / "issues" / f'{d["date"]}.html',
-              page(f"{TITLE} — {short}", issue_body(d), "../", nice_date(d["date"])))
+              page(f"{TITLE} — {short}", issue_body(d), "../", nice_date(d["date"]), written_at(d)))
         for s in sections_of(d):
             body = (f'<p class="crumb"><a href="../issues/{d["date"]}.html#{s["slug"]}">'
                     f'Full issue · {nice_date(d["date"])}</a></p>'
                     f'<div class="solo">{render(s, "h1")}</div>')
             write(ROOT / "s" / f'{d["date"]}-{s["slug"]}.html',
-                  page(f'{SECTIONS[s["slug"]]} — {short}', body, "../", nice_date(d["date"])))
+                  page(f'{SECTIONS[s["slug"]]} — {short}', body, "../", nice_date(d["date"]), written_at(d)))
 
     latest = keep[0]
-    write(ROOT / "index.html", page(TITLE, issue_body(latest), "", nice_date(latest["date"])))
+    write(ROOT / "index.html", page(TITLE, issue_body(latest), "", nice_date(latest["date"]), written_at(latest)))
     write(ROOT / "archive.html", page(f"{TITLE} — Archive", archive_body(keep), ""))
     write(ROOT / "feed.xml", build_feed(keep))
     print(f"built {len(keep)} issue(s); latest {latest['date']} with "
