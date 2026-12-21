@@ -11,7 +11,12 @@ reader: >
 
 sections:                 # order = page order; remove a block to turn it off
   must_know: {max: 5}
-  try:       {max: 3}
+  try:
+    max: 3
+    focus: >
+      Tools of any kind worth trying this week, not only the reader's languages. New and interesting
+      developer tools, terminal and agent tools (like Herdr), editors, CLIs, apps, services, languages,
+      hardware. Prefer something new or newly notable over a familiar library's point release.
   reads:     {max: 2}
   idea:      {max: 1}
   sports:
@@ -53,6 +58,10 @@ topics:                   # feed must_know / try / reads
       - https://zerodha.tech/index.xml
       - https://lobste.rs/rss
       - https://github.blog/changelog/feed/
+  tools:
+    label: Tools
+    feeds:
+      - https://hnrss.org/show?points=100
   security:
     label: Security
     feeds:
