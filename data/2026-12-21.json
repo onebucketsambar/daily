@@ -1,0 +1,145 @@
+{
+ "date": "2026-12-21",
+ "generated_at": "2026-12-21T01:33:54Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "security",
+    "headline": "Gemini's update feed leaked other users' chat titles to signed-out clients",
+    "summary": "Paul Koeck dropped his user ID from the watch filter on Gemini's task-update feed (served via Google's Punctual) and kept getting events, even signed out. No full prompts or replies leaked, but each event carried a prompt-generated chat title, conversation and turn IDs, task status, timestamps, and a stable pseudonymous user ID. Reported September 7, fixed November 19, earning $31,337 under Google's VRP.",
+    "why": "A user ID in a subscription path isn't access control. If your agents stream status over pub/sub, test both sides: strangers get nothing, owners still get the event.",
+    "source": "Paul Koeck",
+    "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "Bank of Maharashtra confirms cyber incident; about ₹92 Cr allegedly siphoned",
+    "summary": "In a December 19 filing, the public sector lender confirmed the incident, began remedial measures, and said it expects no significant hit to operations. Kotak Mahindra Bank, AU Small Finance Bank, SBI, and Bank of Baroda all had incidents this year too. From January 1, 2027, RBI's revised rules extend the zero-liability reporting window for qualifying third-party breaches from three working days to five calendar days.",
+    "why": "Indian banks keep taking hits, and RBI issued a new cyber framework and AI guidance this year. Anyone integrating with them should expect tighter security requirements.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/technology/not-just-a-tick-box-approach-cyber-expert-flags-ai-risks-following-bank-of-maharashtra-cyber-breach-11797775814495.html"
+   },
+   {
+    "topic": "adtech",
+    "headline": "Jounce: the most ad-cluttered sites drive 15% fewer sales",
+    "summary": "Across 40,000 top ad-selling domains, Jounce Media tested Chrome's four experimental CrUX ad metrics against its own advertiser conversion score. Ad Count predicted best: sites at or above the 80th percentile drove 15% fewer sales, dropping to roughly half at the extreme. Caveats: the full report is subscriber-only, skips correlation coefficients and confounder checks, and Chrome hasn't said whether these metrics will touch Search.",
+    "why": "Chrome now measures ad clutter from real browsing, giving buyers a public, per-domain signal to tune supply and bids.",
+    "source": "PPC Land",
+    "url": "https://ppc.land/ad-heavy-sites-drive-15-fewer-sales-jounce-finds-in-chrome-data/"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "49 more publishers sue Microsoft and OpenAI over training data",
+    "summary": "On December 16, The Post and Courier and 48 other local and specialty publishers sued in New York, alleging copyright infringement and stripped bylines and notices. They want the suit joined to the consolidated OpenAI litigation under Judge Sidney Stein. It's the third filing from Platkin LLP, which says it now represents 109 publishers and over 800 outlets. A summary-judgment motion is pending in the main case, with no fair-use ruling yet.",
+    "why": "This consolidated case's fair-use ruling will set the terms for training on scraped web content.",
+    "source": "PPC Land",
+    "url": "https://ppc.land/post-and-courier-and-48-other-publishers-sue-microsoft-and-openai/"
+   }
+  ],
+  "try": [
+   {
+    "topic": "engineering",
+    "headline": "Type-check SQL, CSS Modules and GraphQL with TypeScript 7.1 Content Mappers",
+    "summary": "TypeScript 7.1 lets tsc and your editor hand non-TS imports to an external executable over JSON-RPC, which returns a virtual TypeScript module plus diagnostics and span mappings for hover, go-to-definition, and rename. Register packages under \"contentMappers\" in tsconfig.json, run tsc --noEmit --runExternalCode, and trust the workspace in VS Code. Type-checking only—runtime still needs a bundler plugin or Node loader.",
+    "why": "Typed SQL and GraphQL imports without a codegen step. Note that the essay's author built Reylo, one of the showcased mappers.",
+    "source": "colinhacks.com",
+    "url": "https://colinhacks.com/essays/typescript-content-mappers"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "india_tech",
+    "headline": "India's digital lenders go public, and investors check the loan books",
+    "summary": "InCred and Fibe both listed below their IPO prices; meanwhile Kissht raised about ₹926 Cr in May, Navi filed for a ₹3,000 Cr issue, and KreditBee is expected within months. The piece unpacks why platforms that once only matched borrowers to banks now own NBFCs, why public money follows, and what investors scrutinize: unsecured personal-loan concentration, guarantee payouts exceeding premiums, and gaps between reported bad loans and credit costs.",
+    "why": "A clear look at how Indian fintech shifted from asset-light to balance-sheet lending.",
+    "source": "Inc42",
+    "url": "https://inc42.com/features/lending-tech-startups-tap-public-markets-but-will-investors-buy-in/"
+   },
+   {
+    "topic": "engineering",
+    "headline": "How install -C emptied macOS's certificate bundle",
+    "summary": "Astral's macOS CI started failing TLS on newer runner images. The culprit: install -C copies file flags even when contents match, clearing UF_COMPRESSED on a transparently compressed /etc/ssl/cert.pem. That made it read empty while the data sat orphaned in an extended attribute, and a second install -C restores it. The post walks through libcurl and install source, a repro, and the cmp-first workaround.",
+    "why": "A clean trace from a vague CI failure down to the filesystem—and a reminder that 'unchanged' system files aren't always safe to touch.",
+    "source": "blog.yossarian.net",
+    "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug"
+   }
+  ],
+  "idea": [
+   {
+    "name": "Frozen Runners",
+    "pitch": "Hosted GitHub Actions runners pinned to an exact image snapshot—your CI doesn't change until you decide to upgrade.",
+    "demand": "GitHub rebuilds hosted runner images roughly weekly with no way to pick an older one. Breakage keeps hitting out of nowhere: a Clang C++20 build on Ubuntu 22, .NET builds after windows-2022 switched its default SDK, and this week Astral's macOS TLS failures on a newer image. What devs ask for: 'the ability to (temporarily) get back to a previously-working image.'",
+    "who": "Teams with large or compiled CI pipelines (C++, .NET, native toolchains) where a surprise toolchain shift costs a day.",
+    "pays": "Engineering orgs paying per runner-minute near GitHub's hosted rates, plus a premium for long snapshot retention.",
+    "gap": "GitHub staff say older images can't be selected, and the free runner-drift tool only reports which tool versions changed. That leaves teams pinning container tags or running their own runners and images.",
+    "what": "A runs-on label mapped to an immutable, content-addressed image snapshot, paired with a diff of the next snapshot and a one-click canary job to test your workflow before moving the pin.",
+    "evidence": [
+     {
+      "text": "'How do we lock a runner to a specific image version?' after an Ubuntu 22 update broke C++20 Clang builds; replies say it isn't offered",
+      "url": "https://github.com/actions/runner-images/discussions/8674",
+      "found_by": "search"
+     },
+     {
+      "text": "windows-2022 image update broke a .NET build; reporter asks for 'the ability to (temporarily) get back to a previously-working image'",
+      "url": "https://github.com/actions/runner-images/issues/8836",
+      "found_by": "search"
+     },
+     {
+      "text": "Images rebuild roughly weekly and can't be pinned; author built runner-drift to report what changed",
+      "url": "https://dev.to/booyaka101/you-cant-pin-a-github-actions-runner-image-but-you-can-find-out-exactly-what-changed-58hm",
+      "found_by": "search"
+     },
+     {
+      "text": "This week: Astral's macOS CI broke TLS on newer runner images",
+      "url": "https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug",
+      "found_by": "candidates"
+     }
+    ]
+   }
+  ],
+  "sports": [
+   {
+    "kind": "fixture",
+    "headline": "India v Sri Lanka, 1st T20I, Rajkot",
+    "summary": "Sri Lanka's T20I series in India starts at Niranjan Shah Stadium on Tuesday at 7pm IST.",
+    "source": "MyKhel",
+    "url": "https://www.mykhel.com/cricket/india-vs-sri-lanka-2026-1st-t20i-live-score-m270283/",
+    "found_by": "search",
+    "when": "2026-12-22",
+    "card": {
+     "match": "1st T20I · Rajkot",
+     "teams": [
+      {
+       "name": "India"
+      },
+      {
+       "name": "Sri Lanka"
+      }
+     ],
+     "time": "19:00 IST"
+    }
+   },
+   {
+    "kind": "fixture",
+    "headline": "South Africa v India women, 3rd ODI, Bloemfontein",
+    "summary": "India Women's tour of South Africa continues with the third ODI at Mangaung Oval on Tuesday at 5:30pm IST.",
+    "source": "MyKhel",
+    "url": "https://www.mykhel.com/cricket/south-africa-women-vs-india-women-2026-3rd-odi-scorecard-m270158/",
+    "found_by": "search",
+    "when": "2026-12-22",
+    "card": {
+     "match": "Women's 3rd ODI · Bloemfontein",
+     "teams": [
+      {
+       "name": "South Africa"
+      },
+      {
+       "name": "India"
+      }
+     ],
+     "time": "17:30 IST"
+    }
+   }
+  ]
+ }
+}

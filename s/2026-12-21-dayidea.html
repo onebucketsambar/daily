@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Idea — 21 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Monday, 21 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-21.html#dayidea">Full issue · Monday, 21 December 2026</a></p><div class="solo"><section id="dayidea" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Idea</p><h3>Frozen Runners</h3><p class="pitch">Hosted GitHub Actions runners pinned to an exact image snapshot—your CI doesn&#x27;t change until you decide to upgrade.</p><dl><dt>Demand</dt><dd>GitHub rebuilds hosted runner images roughly weekly with no way to pick an older one. Breakage keeps hitting out of nowhere: a Clang C++20 build on Ubuntu 22, .NET builds after windows-2022 switched its default SDK, and this week Astral&#x27;s macOS TLS failures on a newer image. What devs ask for: &#x27;the ability to (temporarily) get back to a previously-working image.&#x27;</dd><dt>Evidence</dt><dd><ul class="ev"><li><a href="https://github.com/actions/runner-images/discussions/8674">&#x27;How do we lock a runner to a specific image version?&#x27; after an Ubuntu 22 update broke C++20 Clang builds; replies say it isn&#x27;t offered ↗</a></li><li><a href="https://github.com/actions/runner-images/issues/8836">windows-2022 image update broke a .NET build; reporter asks for &#x27;the ability to (temporarily) get back to a previously-working image&#x27; ↗</a></li><li><a href="https://dev.to/booyaka101/you-cant-pin-a-github-actions-runner-image-but-you-can-find-out-exactly-what-changed-58hm">Images rebuild roughly weekly and can&#x27;t be pinned; author built runner-drift to report what changed ↗</a></li><li><a href="https://blog.yossarian.net/2026/12/20/a-17-year-old-macos-bug">This week: Astral&#x27;s macOS CI broke TLS on newer runner images ↗</a></li></ul></dd><dt>Who it's for</dt><dd>Teams with large or compiled CI pipelines (C++, .NET, native toolchains) where a surprise toolchain shift costs a day.</dd><dt>Who pays</dt><dd>Engineering orgs paying per runner-minute near GitHub&#x27;s hosted rates, plus a premium for long snapshot retention.</dd><dt>Competition</dt><dd>GitHub staff say older images can&#x27;t be selected, and the free runner-drift tool only reports which tool versions changed. That leaves teams pinning container tags or running their own runners and images.</dd><dt>MVP</dt><dd>A runs-on label mapped to an immutable, content-addressed image snapshot, paired with a diff of the next snapshot and a one-click canary job to test your workflow before moving the pin.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written at 07:03 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
