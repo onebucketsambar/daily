@@ -86,10 +86,11 @@ SECTIONS = {
     "build": "Build this",
     # five-section format (2026-12-21 on), see daily/schema.py
     "must_know": "Must know",
+    "local": "Bangalore & India",
     "try": "Try this",
     "sports": "Sports",
 }
-ORDER = ["must_know", "top5", "top3", "quick", "india", "markets", "adtech", "agents", "try", "reads",
+ORDER = ["must_know", "local", "top5", "top3", "quick", "india", "markets", "adtech", "agents", "try", "reads",
          "releases", "headlines", "sports", "signal", "build", "dayidea", "idea", "week"]
 LEGACY_MAIN = ["india", "adtech", "agents", "reads", "releases", "headlines"]
 NO_WHY = ("markets", "week", "quick")  # sections whose items don't need a why
@@ -216,6 +217,10 @@ def normalize(d):
     for k, items in d["sections"].items():
         if k == "idea":
             out.append({"slug": "dayidea", "idea": items[0]})
+        elif k == "local":  # Bangalore first, then India, each under its own label
+            out.append({"slug": k, "groups": [
+                {"label": t.capitalize(), "items": [i for i in items if i["topic"] == t]}
+                for t in _schema.LOCAL_TOPICS if any(i["topic"] == t for i in items)]})
         else:
             out.append({"slug": k, "groups": [{"items": items}]})
     return {**d, "sections": out, "five": True}
@@ -518,7 +523,7 @@ def issue_body(day):
             out.append('<section class="brief" aria-label="The 30-second version"><p class="lbl">The 30-second version</p><ol>'
                        + "".join(f'<li><a href="#mk-{n}">{e(it["headline"])}</a></li>'
                                  for n, it in enumerate(items_of(secs["must_know"]), 1)) + "</ol></section>")
-        main = "".join(RENDER.get(k, web_std)(secs[k]) for k in ("must_know", "try", "reads") if k in secs)
+        main = "".join(RENDER.get(k, web_std)(secs[k]) for k in ("must_know", "local", "try", "reads") if k in secs)
         side = web_sports(secs["sports"]) if "sports" in secs else ""
         out.append(f'<div class="cols"><main class="main">{main}</main>'
                    + (f'<aside class="side">{side}</aside>' if side else "") + "</div>")
@@ -606,7 +611,7 @@ def feed_content(s, day):
 def summary_of(s):
     if s["slug"] in ("top3", "top5", "must_know"):
         return " · ".join(i["headline"] for i in items_of(s))
-    if s["slug"] in ("quick", "sports", "try", "reads"):
+    if s["slug"] in ("quick", "sports", "try", "reads", "local"):
         return " · ".join(i["headline"] for i in items_of(s)[:4])
     if s.get("idea"):
         return f'{s["idea"]["name"]}: {s["idea"]["pitch"]}'

@@ -11,7 +11,7 @@ import sys
 from daily import ROOT, config, dates, guard, slack
 
 STAGE = ["data", "issues", "s", "index.html", "archive.html", "feed.xml"]
-LABELS = {"must_know": "Must know", "try": "Try this", "reads": "Worth reading", "sports": "Sports"}
+LABELS = {"must_know": "Must know", "local": "Bangalore & India", "try": "Try this", "reads": "Worth reading", "sports": "Sports"}
 # git reads the token from the environment at push time; it never lands in .git/config or argv
 CRED = ["-c", "credential.helper=",
         "-c", 'credential.helper=!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f']

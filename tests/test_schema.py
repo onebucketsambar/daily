@@ -88,3 +88,16 @@ def test_result_scorecard_needs_status_and_a_real_winner():
 
 def test_scorecard_is_optional():
     assert errs(lambda d: [it.pop("card") for it in d["sections"]["sports"]]) == []
+
+
+def test_local_topics_are_bangalore_or_india():
+    def add(d, topic):
+        it = dict(d["sections"]["must_know"][0], topic=topic)
+        d["sections"]["local"] = [it]
+    cfg = copy.deepcopy(CFG)
+    cfg["sections"]["local"] = {"max": 5}
+    cfg["topics"].update({"bangalore": {"label": "Bangalore", "feeds": ["x"]}, "india": {"label": "India", "feeds": ["x"]}})
+    for topic, ok in (("bangalore", True), ("india", True), ("adtech", False)):
+        d = copy.deepcopy(ISSUE)
+        add(d, topic)
+        assert (schema.validate_issue(d, cfg) == []) is ok, topic

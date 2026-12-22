@@ -5,12 +5,14 @@ import re
 
 FIELDS = {
     "must_know": ("topic", "headline", "summary", "why", "source", "url"),
+    "local": ("topic", "headline", "summary", "why", "source", "url"),
     "try": ("topic", "headline", "summary", "why", "source", "url"),
     "reads": ("topic", "headline", "summary", "why", "source", "url"),
     "idea": ("name", "pitch", "demand", "who", "pays", "gap", "what"),
     "sports": ("kind", "headline", "summary", "source", "url", "found_by"),
 }
 KINDS = ("result", "fixture", "story")
+LOCAL_TOPICS = ("bangalore", "india")  # in page order
 FOUND_BY = ("search", "candidates")
 
 
@@ -79,6 +81,8 @@ def validate_issue(d, cfg, strict=True):
             for f in FIELDS[k]:
                 if not str(it.get(f, "")).strip():
                     errs.append(f"{k}: {name!r} is missing {f!r}")
+            if k == "local" and it.get("topic") not in LOCAL_TOPICS:
+                errs.append(f"local: {name!r} topic must be one of {LOCAL_TOPICS}")
             if strict and k in ("must_know", "try", "reads") and it.get("topic") not in cfg["topics"]:
                 errs.append(f"{k}: {name!r} topic {it.get('topic')!r} is not a key in config.yaml topics")
             if k == "sports":

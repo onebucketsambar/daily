@@ -10,7 +10,7 @@ import urllib.request
 
 from daily import ROOT, config
 
-PROSE = {"must_know": ("summary", "why"), "try": ("summary", "why"), "reads": ("summary", "why"),
+PROSE = {"must_know": ("summary", "why"), "local": ("summary", "why"), "try": ("summary", "why"), "reads": ("summary", "why"),
          "sports": ("summary",), "idea": ("pitch", "demand", "who", "pays", "gap", "what")}
 
 PROMPT = """You edit a morning news digest for this reader: {reader}

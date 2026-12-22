@@ -31,6 +31,8 @@ Read `config.yaml`. It holds the reader, the sections, their limits, the topics 
 - For each section in `config.yaml`, choose up to its `max` items. Fewer, better items beat a full quota, and you can leave
   a section out if nothing earns a place in it.
   - **must_know**: what this reader would be embarrassed not to know.
+  - **local**: follow `sections.local.focus`. Bangalore items get topic `bangalore`, national ones `india`.
+    A story in local is not repeated in must_know.
   - **try**: follow `sections.try.focus`: something concrete to try this week.
   - **reads**: long or deep pieces worth 10 minutes.
   - **sports**: follow `sections.sports.focus`. For fixtures, if no candidate lists them, you may web-search,

@@ -6,7 +6,7 @@ import yaml
 
 from daily import ROOT
 
-SECTION_KEYS = ("must_know", "try", "reads", "idea", "sports")
+SECTION_KEYS = ("must_know", "local", "try", "reads", "idea", "sports")
 
 
 class ConfigError(Exception):

@@ -11,6 +11,12 @@ reader: >
 
 sections:                 # order = page order; remove a block to turn it off
   must_know: {max: 5}
+  local:
+    max: 5
+    focus: >
+      Bangalore first, then India. Up to 2 Bangalore stories that affect living in the city: civic issues,
+      metro and traffic, water, power, weather, safety, city and state decisions. Then up to 3 national
+      stories: politics, policy, the economy, courts. Facts and stakes, no spin.
   try:
     max: 3
     focus: >
@@ -42,8 +48,21 @@ topics:                   # feed must_know / try / reads
       - https://www.adexchanger.com/feed/
       - https://digiday.com/feed/
       - https://ppc.land/rss/
-  india_tech:
+  bangalore:
+    label: Bangalore
+    feeds:
+      - https://www.thehindu.com/news/cities/bangalore/feeder/default.rss
+      - https://indianexpress.com/section/cities/bangalore/feed/
+      - https://timesofindia.indiatimes.com/rssfeeds/-2128833038.cms
+  india:
     label: India
+    feeds:
+      - https://www.thehindu.com/news/national/feeder/default.rss
+      - https://indianexpress.com/section/india/feed/
+      - https://www.livemint.com/rss/politics
+      - https://www.livemint.com/rss/economy
+  india_tech:
+    label: India tech
     feeds:
       - https://inc42.com/feed/
       - https://entrackr.com/rss

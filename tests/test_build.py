@@ -19,6 +19,11 @@ def make_site(tmp_path):
     issue["sections"]["must_know"][0]["topic"] = next(iter(
         __import__("yaml").safe_load((REPO / "config.yaml").read_text())["topics"]))
     issue["sections"]["try"][0]["topic"] = issue["sections"]["must_know"][0]["topic"]
+    mk = issue["sections"]["must_know"][0]
+    issue["sections"]["local"] = [  # India listed first on purpose: the page must still show Bangalore first
+        dict(mk, topic="india", headline="Parliament passes the data bill", url="https://www.thehindu.com/n/1"),
+        dict(mk, topic="bangalore", headline="Yellow Line metro opens to Electronic City", url="https://indianexpress.com/b/1"),
+    ]
     (tmp_path / "data" / "2026-12-21.json").write_text(json.dumps(issue))
     shutil.copy(REPO / "data" / "2026-12-19.json", tmp_path / "data")  # legacy Top 5 format
     return tmp_path
@@ -36,6 +41,8 @@ def test_builds_new_and_legacy_issues(tmp_path):
                  "05:00 IST", 'class="sb-row win"'):
         assert text in index, text
     assert "googleapis" not in index  # system font only
+    lb, li = index.find("Yellow Line metro"), index.find("Parliament passes")
+    assert "Bangalore &amp; India" in index and -1 < index.find(">Bangalore<") < lb < index.find(">India<") < li
     assert (site / "issues" / "2026-12-19.html").exists()
     ET.fromstring((site / "feed.xml").read_bytes())
     assert "Must know" in (site / "feed.xml").read_text()
