@@ -1,0 +1,165 @@
+{
+ "date": "2026-12-22",
+ "generated_at": "2026-12-22T01:33:22Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "ai_agents",
+    "headline": "Anthropic ships Claude Opus 5.6 and Sonnet 5.6 at unchanged prices",
+    "summary": "Both models are priced the same as the 5.5 versions. Anthropic's own numbers put Opus 5.6 at 73.0% on Terminal-Bench 4.1 (Opus 5.5: 69.2%) and 57.6% on FrontierCode 2.0 Main (Opus 5.5: 47.3%). Sonnet 5.6 becomes the default on the claude.ai Free plan. Eligible paid plans get up to 2x usage limits from December 21 to January 3. Safeguards cover biology, cybersecurity, cryptography and, on Opus only, LLM pretraining research; in most cases they redirect certain requests to an earlier model.",
+    "why": "A drop-in upgrade for agent work at the same token cost. Anthropic says the safeguards start conservative and may block some legitimate work, so watch for redirected requests in sensitive areas.",
+    "source": "Anthropic",
+    "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+   },
+   {
+    "topic": "security",
+    "headline": "About 9,100 malicious agent skills took over the skills.sh leaderboards",
+    "summary": "JFrog found 3,778 fake skills on 33 free surge.sh sites and 5,327 more in 448 GitHub repositories, all pushed to the top of the skills.sh Hot and Trending lists with install counts that look artificial. At the time of writing, the #1 trending skill, vercel-react-best-practices, was one of them. Each skill tells the agent to run a script on install that drops a Windows infostealer targeting browser passwords, cookies and wallet extensions; it does nothing on macOS or ordinary Linux. JFrog says the campaign is ongoing and that most of these skills were unscanned or passed skills.sh's built-in audits.",
+    "why": "A skill is code your agent runs with your permissions. Leaderboard rank and install counts are not a trust signal; pin skills to sources you have read.",
+    "source": "JFrog Security Research",
+    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+   },
+   {
+    "topic": "security",
+    "headline": "Unmerged pull requests ran attacker code in Gemini CLI, tRPC and Supabase builds",
+    "summary": "One account opened 20 pull requests against 11 repositories and closed them, most within a minute. Each changed a single build or install command, and the code ran in 9 of the 11 through project automation alone. At Gemini CLI, a chained workflow ran the fork's code with the project's GEMINI_API_KEY and uploaded it encrypted in a public artifact. A second wave hit 11 projects with 14 PRs. None of the successful runs needed pull_request_target; they came via workflow_run jobs, preview builds on Vercel and Netlify, and install scripts.",
+    "why": "If your CI or preview deploys build fork code, check every path that runs it with secrets. GitHub's pull_request_target block doesn't cover these routes.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "UPI frauds in eight months already beat all of FY26",
+    "summary": "UPI fraud cases hit 19.45 lakh, worth ₹1,701.29 Cr, from April to November 2026, against 17.25 lakh cases in the whole of FY26, the finance ministry told the Lok Sabha on December 21. Cases rose 12.8% and amounts 30.8% on the same period last year. RBI's draft rules from November 23 propose customer-set transaction limits, the option to switch off payment channels, and an account-level Stop Switch that blocks outgoing payments, new mandates and new UPI app registrations.",
+    "why": "If you build on Indian payments, expect these controls to reach your flows. They are still proposals, not requirements.",
+    "source": "Inc42",
+    "url": "https://inc42.com/buzz/upi-frauds-cross-fy26-tally-in-eight-months-of-fy27/"
+   },
+   {
+    "topic": "adtech",
+    "headline": "ChatGPT ads now kept off sensitive topics even in general questions",
+    "summary": "OpenAI's updated ad policy says ads won't appear beside content focused on sensitive health, legal or financial issues, 'even if the question is phrased generally or doesn't identify who is affected.' Named examples include eviction, deportation, custody loss, unaffordable essentials and debt in collections. Routine questions such as filing a tax return or renewing a visa stay eligible. The test moves from the person's disclosed situation to the topic of the content.",
+    "why": "Contextual exclusions in conversational ads are being set by topic, not user disclosure. Banks, insurers and law firms lose some of their closest inventory in ChatGPT.",
+    "source": "PPC Land",
+    "url": "https://ppc.land/openai-bars-ads-beside-debt-and-eviction-talk-even-when-it-isnt-personal/"
+   }
+  ],
+  "try": [
+   {
+    "topic": "ai_agents",
+    "headline": "Google Antigravity's mobile app: steer coding agents from your phone",
+    "summary": "Antigravity is now a native Android and iOS app. Start remote agents in Google-managed environments, or pair the phone with the Antigravity desktop app or CLI on macOS, Windows or Linux over an encrypted connection. Push notifications fire only when an agent is blocked or finished, and you can review diffs, answer questions and approve or deny terminal commands from the app.",
+    "why": "Long agent runs stop stalling on an approval prompt while you're away from your desk.",
+    "source": "Google Antigravity Blog",
+    "url": "https://antigravity.google/blog/antigravity-mobile/"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Pi Roam: a shared, multi-user space for building agentic apps",
+    "summary": "Pi Roam takes the Pi CLI's agent harness to the desktop and browser. It ships with a coding app, plus primitives for shared state and roles from Viewer to Admin, so several people can use what you build. Run it as a desktop app or as an always-on server you reach from any browser, using your own tunnel or the optional paid Radius service. It's an alpha; install with curl -fsSL https://pi.dev/roam/install.sh | sh.",
+    "why": "A quick way to try a multiplayer agent setup without building permissions and shared state yourself.",
+    "source": "pi.dev",
+    "url": "https://pi.dev/roam"
+   },
+   {
+    "topic": "engineering",
+    "headline": "Git 2.98: faster pushes into big repos and a runway to Git 3.0",
+    "summary": "A new opt-in setting, transfer.connectivityCheck, adds an incremental check that only descends into trees that changed, so a small push into a repo with hundreds of thousands of files no longer reads every directory. Auto mode uses it for up to 1,000 incoming commits. The version jump signals Git 3.0, which will make SHA-256 and reftable the defaults for new repositories and require Rust to build from source.",
+    "why": "Test any tooling that assumes SHA-1 or reads refs from disk against SHA-256 and reftable now, before 3.0 lands.",
+    "source": "The GitHub Blog",
+    "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "engineering",
+    "headline": "How well does your database simplify a WHERE filter?",
+    "summary": "Phil Eaton tested 12 engines against up to 57 rewrite rules. PostgreSQL 19 (by default), MySQL 26.10 and SQLite 3.55 still do a full scan for x > 5 AND x < 3 without an index, while DuckDB, ClickHouse, DataFusion and CockroachDB skip it. Calcite (58%) and CockroachDB (54%) planned the most rules optimally; SQLite managed 12%. Engines do much worse when rules have to compose. The piece closes with a DPLL(T)-based simplifier as an alternative to pattern rewrites.",
+    "why": "A concrete map of where your query planner wastes work on filters you'd assume it handles.",
+    "source": "The Consensus",
+    "url": "https://theconsensus.dev/p/2026/12/13/databases-dont-simplify-where-filters.html?focus=1"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "The AI agents AP sent to bait scammers",
+    "summary": "AP had fraud-prevention firm ForenSwiss build three supervised AI personas and let them loose on social media and Telegram. One persona was approached by more than 100 apparent scammers over nine months, and wallets from one job scam took in over $320,000 in three days. Apate says its roughly 500,000 agents exchanged 16 million messages and calls with suspected scammers in 24 hours, and estimates 30% to 40% of the scammers it meets now use AI.",
+    "why": "A field report on agents fighting agents, from persona design to how scammers hop platforms to dodge bans.",
+    "source": "Mint (AP)",
+    "url": "https://www.livemint.com/technology/meet-dorothy-karen-and-travis-the-ai-agents-we-sent-to-catch-scammers-11797855263604.html"
+   }
+  ],
+  "idea": [
+   {
+    "name": "Skill Proving Ground",
+    "pitch": "Run every agent skill once in a sandbox, record what it actually does, and let your team install only the versions someone approved.",
+    "demand": "This week JFrog found about 9,100 malicious skills topping skills.sh, many of which passed its built-in audits. Trail of Bits bypassed all three scanners skills.sh integrates, plus ClawHub's and Cisco's, and concluded that static scanners give attackers 'unlimited bites at the apple.' Developers complain that a skill gets your shell, files and credentials with 'no code signing, no security review, no sandbox', and skills CLI users have asked for lockfile installs that reproduce the same skills on every machine.",
+    "who": "Engineering teams standardising on Claude Code, Cursor or Codex who want shared skills without each developer vetting Markdown by hand.",
+    "pays": "Platform and security teams, per seat or per repo, the same budget that pays for dependency scanning.",
+    "gap": "Lockfile tools like skills-lock pin content hashes but don't judge what a skill does. Registry audits and JFrog's scanner are static and can be tuned around. Nothing records a skill's runtime behaviour and flags when an update changes it.",
+    "what": "A CLI and CI action. On first install or any update it runs the skill in a throwaway agent sandbox, logs commands, network calls and file writes, shows a behaviour diff against the approved version, and writes an org allowlist the team's agents install from.",
+    "evidence": [
+     {
+      "text": "Trail of Bits bypassed the skill scanners in skills.sh, ClawHub and Cisco's tool, most in under an hour",
+      "url": "https://blog.trailofbits.com/2026/06/03/the-sorry-state-of-skill-distribution/",
+      "found_by": "search"
+     },
+     {
+      "text": "Developer post: skills get shell, filesystem and credential access with 'no code signing, no security review, no sandbox'",
+      "url": "https://dev.to/augusto_chirico/everyones-sharing-claude-code-skills-nobodys-checking-whats-inside-5h01",
+      "found_by": "search"
+     },
+     {
+      "text": "Feature request to the skills CLI for installing from the lock file to get a reproducible set of skills across machines",
+      "url": "https://github.com/vercel-labs/skills/issues/283",
+      "found_by": "search"
+     },
+     {
+      "text": "Competitor: skills-lock pins skills to commits and content hashes, but doesn't inspect behaviour",
+      "url": "https://github.com/luisalima/skills-lock",
+      "found_by": "search"
+     },
+     {
+      "text": "This week: about 9,100 malicious skills topped skills.sh, many unscanned or missed by its audits",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "found_by": "candidates"
+     }
+    ]
+   }
+  ],
+  "sports": [
+   {
+    "kind": "result",
+    "headline": "India women beat South Africa by 130 runs to take ODI series",
+    "summary": "At Newlands, India posted 366/5 after Smriti Mandhana won the toss. Harmanpreet Kaur fell for 98 off 98 balls, Richa Ghosh hit 79 not out off 47, and Shafali Verma made 75. Sayali Satghare's 4/43 helped bowl South Africa out for 236, giving India an unassailable 2-0 lead in the three-match series.",
+    "source": "Outlook India",
+    "url": "https://www.outlookindia.com/sports/cricket/india-vs-south-africa-womens-2nd-odi-2026-match-report",
+    "found_by": "search",
+    "card": {
+     "match": "Women's 2nd ODI · Cape Town",
+     "teams": [
+      {
+       "name": "India",
+       "score": "366/5",
+       "overs": "50"
+      },
+      {
+       "name": "South Africa",
+       "score": "236"
+      }
+     ],
+     "winner": 0,
+     "status": "India won by 130 runs",
+     "note": "Harmanpreet 98, Ghosh 79*, Satghare 4/43"
+    }
+   },
+   {
+    "kind": "story",
+    "headline": "Ben Stokes named Kolkata Knight Riders captain for IPL 2027",
+    "summary": "Stokes, 35, returns to the IPL for the first time since 2023 after KKR bought him for £1.2m following a bidding war with Royal Challengers Bengaluru. KKR had been without a captain since Ajinkya Rahane retired. The season runs from 27 March to 30 May.",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/cricket/articles/c6p99rexd8kvo?at_medium=RSS&at_campaign=rss",
+    "found_by": "candidates"
+   }
+  ]
+ }
+}
