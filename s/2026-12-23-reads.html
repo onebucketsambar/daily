@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Worth reading — 23 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Wednesday, 23 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-23.html#reads">Full issue · Wednesday, 23 December 2026</a></p><div class="solo"><section id="reads" class="sec"><h1 class="lbl">Worth reading</h1><article class="it"><h3 class="hl">The rising cost of securing hyper</h3><p class="sum">hyper&#x27;s maintainer used to see under 10 security reports a year. In 2026 he&#x27;s had 86 so far—over one a day in November, peaking at 12 in a single day. Just 1 turned into an advisory, 29 were bug fixes, and the rest were wrong. Think book-length LLM-written reports, batched duplicates, LLM-generated follow-up replies, and sponsorship that hasn&#x27;t kept pace.</p><p class="wim"><b>Why it matters:</b> A sharp first-hand look at what AI bug-hunting is costing dependency maintainers—and why he still urges upgrading.</p><a class="src" href="https://seanmonstar.com/blog/rising-cost-of-hyper-security/">seanmonstar ↗</a></article><article class="it"><h3 class="hl">Getting slow operations out of Raft&#x27;s way</h3><p class="sum">Raft applies entries sequentially, so one slow op stalls the queue behind it. Using a download-and-insert example, this post compares running it inline, downloading on the leader and replicating data, or having every replica download outside Raft. Its answer: split the op into stage, apply, and abort log entries so Raft keeps owning failover and membership changes.</p><p class="wim"><b>Why it matters:</b> A clean pattern whenever heavy, mostly commutative work shares a replicated state machine with fast writes.</p><a class="src" href="https://joekoshakow.com/blogs/2026-12-21-addressing-head-of-line-blocking-in-raft.html">Joseph Koshakow ↗</a></article></section></div>
+<footer class="foot"><span>Daily · written at 07:10 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>

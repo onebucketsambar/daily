@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Idea — 23 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Wednesday, 23 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-23.html#dayidea">Full issue · Wednesday, 23 December 2026</a></p><div class="solo"><section id="dayidea" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Idea</p><h3>Report Gate</h3><p class="pitch">A pre-maintainer intake gate for open-source security reports: reproduce, deduplicate, and check against the threat model before a human reads it.</p><dl><dt>Demand</dt><dd>Maintainers are drowning in AI-written reports. hyper got 86 this year (versus under 10/year previously), yielding just 1 advisory. Node.js&#x27;s Matteo Collina says AI accounts for nearly all 20-40 weekly reports, often with 3-5 duplicates. Linus Torvalds called the kernel security list &quot;almost entirely unmanageable&quot; due to duplication. curl scrapped bug bounties, and GitHub now requires a working proof of concept. A reader responding to Collina&#x27;s post asked for an intake gate that requires a concrete attacker capability, affected boundary, minimal reproducer and duplicate check before a report reaches a maintainer.</dd><dt>Evidence</dt><dd><ul class="ev"><li><a href="https://seanmonstar.com/blog/rising-cost-of-hyper-security/">hyper&#x27;s maintainer: 86 reports this year, nearly all LLM-written; 1 advisory, 29 bug fixes, the rest incorrect ↗</a></li><li><a href="https://daily.dev/posts/triaging-the-ai-horde-vnpsgvlgt.md">Matteo Collina (Node.js): AI reports are nearly all of the 20-40 he gets each week, often with 3-5 duplicates ↗</a></li><li><a href="https://www.helpnetsecurity.com/2026/05/18/problems-with-ai-assisted-vulnerability-research/">Torvalds calls the kernel security list &#x27;almost entirely unmanageable&#x27;; GitHub now requires a working proof of concept ↗</a></li><li><a href="https://thenewstack.io/akrites-ai-vulnerability-reports/">Competitor: Linux Foundation&#x27;s Akrites uses AI plus seconded engineers to dedupe and validate reports ↗</a></li><li><a href="https://techcrunch.com/2025/07/24/ai-slop-and-fake-reports-are-exhausting-some-security-bug-bounties">Competitor: HackerOne&#x27;s Hai Triage uses AI agents to flag duplicates before human analysts review ↗</a></li></ul></dd><dt>Who it's for</dt><dd>Maintainers of widely used libraries, plus the foundations and companies relying on them.</dd><dt>Who pays</dt><dd>Companies depending on those projects, via sponsorships or support retainers. Foundations and bug-bounty platforms could pay per project.</dd><dt>Competition</dt><dd>Hai Triage is HackerOne&#x27;s own triage system, and the Linux Foundation&#x27;s Akrites relies on engineers seconded by member companies to review reports before they reach maintainers. A small project taking reports on its own GitHub or email has to triage them by hand.</dd><dt>MVP</dt><dd>A GitHub app and email intake requiring a stated attacker capability, affected boundary, and minimal reproducer—which it runs in a sandbox. It deduplicates against open and closed issues, checks the project&#x27;s threat model file, and delivers the maintainer a one-paragraph summary.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written at 07:10 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
