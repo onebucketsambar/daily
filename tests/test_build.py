@@ -42,6 +42,10 @@ def test_builds_new_and_legacy_issues(tmp_path):
         assert text in index, text
     assert "googleapis" not in index  # system font only
     lb, li = index.find("Yellow Line metro"), index.find("Parliament passes")
+    brief = index[index.find('class="brief"'):index.find("</section>", index.find('class="brief"'))]
+    assert '<a href="#lc-1"><span class="brief-tag">Bangalore</span>Yellow Line metro' in brief
+    assert '<a href="#lc-2"><span class="brief-tag">India</span>Parliament passes' in brief
+    assert 'id="lc-1"' in index and 'id="lc-2"' in index
     assert "Bangalore &amp; India" in index and -1 < index.find(">Bangalore<") < lb < index.find(">India<") < li
     assert (site / "issues" / "2026-12-19.html").exists()
     ET.fromstring((site / "feed.xml").read_bytes())

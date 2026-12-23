@@ -418,11 +418,34 @@ def web_sports(s, h="h2"):
 
 # ---------- web pages: older format ----------
 
-def web_item(it):
+def web_item(it, anchor=""):
     summary, why = body_text(it)
     wim = f'<p class="wim"><b>Why it matters:</b> {e(why)}</p>' if why else ""
-    return (f'<article class="it">{tag_html(it)}<h3 class="hl">{e(it["headline"])}</h3>'
+    return (f'<article class="it"{f" id={chr(34)}{anchor}{chr(34)}" if anchor else ""}>{tag_html(it)}<h3 class="hl">{e(it["headline"])}</h3>'
             f'<p class="sum">{e(summary)}</p>{wim}{src_html(it)}</article>')
+
+
+def local_items(s):
+    """Bangalore & India stories in page order, with their group label: [(label, item)]."""
+    return [(g["label"], i) for g in s.get("groups", []) for i in g["items"]]
+
+
+def local_anchor(s, it):
+    if s["slug"] != "local":
+        return ""
+    return f"lc-{[id(i) for _, i in local_items(s)].index(id(it)) + 1}"
+
+
+def web_brief(secs):
+    lis = [f'<li><a href="#mk-{n}">{e(it["headline"])}</a></li>'
+           for n, it in enumerate(items_of(secs["must_know"]), 1)] if "must_know" in secs else []
+    if "local" in secs:
+        lis += [f'<li><a href="#lc-{n}"><span class="brief-tag">{e(label)}</span>{e(it["headline"])}</a></li>'
+                for n, (label, it) in enumerate(local_items(secs["local"]), 1)]
+    if not lis:
+        return ""
+    return ('<section class="brief" aria-label="The 30-second version"><p class="lbl">The 30-second version</p>'
+            f'<ol>{"".join(lis)}</ol></section>')
 
 
 def web_std(s, h="h2"):
@@ -432,7 +455,7 @@ def web_std(s, h="h2"):
     for g in s.get("groups", []):
         if g.get("label"):
             out.append(f'<p class="group">{e(g["label"])}</p>')
-        out.extend(web_item(i) for i in g["items"])
+        out.extend(web_item(i, local_anchor(s, i)) for i in g["items"])
     out.append("</section>")
     return "".join(out)
 
@@ -519,10 +542,7 @@ def issue_body(day):
     out = ['<nav class="toc" aria-label="Sections">' +
            "".join(f'<a href="#{k}">{e(SECTIONS[k])}</a>' for k in nav) + "</nav>"]
     if day.get("five"):
-        if "must_know" in secs:
-            out.append('<section class="brief" aria-label="The 30-second version"><p class="lbl">The 30-second version</p><ol>'
-                       + "".join(f'<li><a href="#mk-{n}">{e(it["headline"])}</a></li>'
-                                 for n, it in enumerate(items_of(secs["must_know"]), 1)) + "</ol></section>")
+        out.append(web_brief(secs))
         main = "".join(RENDER.get(k, web_std)(secs[k]) for k in ("must_know", "local", "try", "reads") if k in secs)
         side = web_sports(secs["sports"]) if "sports" in secs else ""
         out.append(f'<div class="cols"><main class="main">{main}</main>'
