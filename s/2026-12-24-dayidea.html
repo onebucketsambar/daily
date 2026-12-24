@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Idea — 24 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Thursday, 24 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-24.html#dayidea">Full issue · Thursday, 24 December 2026</a></p><div class="solo"><section id="dayidea" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Idea</p><h3>Custody Map</h3><p class="pitch">A ledger tracking which SaaS vendor holds which secrets—turning a breach notice into an ordered, verified rotation plan in minutes.</p><dl><dt>Demand</dt><dd>&quot;Rotate everything you gave us&quot; is now standard breach advice. Braintrust asked everyone to rotate AI provider keys after three reported usage spikes; Redis is still seeing attempts to use last week&#x27;s stolen credentials. One developer hit by the Vercel breach said they never got the email, learned via a dashboard badge, and nearly revoked the key before cutting over—which would have taken production down.</dd><dt>Evidence</dt><dd><ul class="ev"><li><a href="https://thehackernews.com/2026/12/redis-confirms-stolen-credentials-were.html">Redis: stolen credentials used to gain access; attempts still ongoing; customers told to replace the package signing key ↗</a></li><li><a href="https://dev.to/kai_outputs/the-vercel-breach-hit-one-of-my-projects-heres-what-10-minutes-of-cleanup-looked-like-44ia">Developer hit by the Vercel breach: no email, only a dashboard badge, and order matters: new key, update, verify, then revoke ↗</a></li><li><a href="https://www.securityweek.com/ai-firm-braintrust-prompts-api-key-rotation-after-data-breach/">Braintrust asked all customers to rotate AI provider keys; three reported suspicious usage spikes ↗</a></li><li><a href="https://composio.dev/blog/composio-may-2026-security-incident">Composio&#x27;s breach leaked 5,001 GitHub connections and potentially exposed 5,241 API keys; customers had to rotate and revoke ↗</a></li><li><a href="https://www.token.security/blog/mitigating-the-gainsight-salesforce-breach-risk">Competitor: Token Security&#x27;s non-human identity platform, pitched for breaches like Gainsight-Salesforce ↗</a></li></ul></dd><dt>Who it's for</dt><dd>Platform and security engineers at startups and mid-size companies with dozens of SaaS and AI tools holding their keys.</dd><dt>Who pays</dt><dd>Engineering or security budget, priced per connected vendor like secrets managers.</dd><dt>Competition</dt><dd>Non-human identity platforms like Token Security sell discovery and posture to large security teams. Small teams lack a plain &quot;vendor X holds keys A, B and C&quot; record—and a runbook that rotates in safe order (new key, update, verify, revoke) and confirms every step.</dd><dt>MVP</dt><dd>Connect your secrets manager and cloud, tag each secret with the vendors holding it, and subscribe to vendor status and security pages. When one discloses a breach, build the rotation checklist in priority order, run the safe sequence where provider APIs allow, and confirm old keys are dead.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written at 07:08 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>

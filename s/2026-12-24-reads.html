@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Worth reading — 24 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Thursday, 24 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-24.html#reads">Full issue · Thursday, 24 December 2026</a></p><div class="solo"><section id="reads" class="sec"><h1 class="lbl">Worth reading</h1><article class="it"><h3 class="hl">Ordinary Rust beat hand-tuned CUDA on five NVIDIA GPUs</h3><p class="sum">VectorWare runs CPU-style Rust on GPUs by mapping each thread to a warp and each portable-SIMD lane to a warp lane. Switching the hyalite Smith-Waterman library to std::simd and std::thread—no unsafe code, no GPU intrinsics—beat CUDASW++ in that paper&#x27;s benchmark setup on every GPU tested: 18% faster on GB10 (DGX Spark), 16% on H100 and B200, 6% on L40S, 4% on A100, while drawing 6% to 14% less power on B200, H100 and A100. It also takes blake3 from slower on GPU to 3.3x the CPU&#x27;s speed.</p><p class="wim"><b>Why it matters:</b> A concrete case for writing perf code once in safe Rust and running it on both CPU and GPU.</p><a class="src" href="https://vectorware.com/blog/beating-cuda-with-ordinary-rust/">VectorWare ↗</a></article><article class="it"><h3 class="hl">How AI labs refuted the exponential time hypothesis</h3><p class="sum">Quanta traces how OpenAI and Anthropic separately unveiled subexponential 3SAT algorithms on October 26, refuting the exponential time hypothesis—a 1990s conjecture underlying hundreds of CS hardness results. It follows the email and phone call that tipped off co-formulator Russell Impagliazzo and explains how researchers read OpenAI&#x27;s approach as a translation to computing a matrix permanent. Follow-on papers are already applying the techniques to factoring, discrete logarithms and structured lattice problems.</p><p class="wim"><b>Why it matters:</b> The clearest account yet of an AI result overturning a field&#x27;s beliefs rather than confirming them—and what that means for cryptographic hardness assumptions.</p><a class="src" href="https://www.quantamagazine.org/disproof-of-a-flagship-hypothesis-leaves-computer-scientists-reeling-20261221/">Quanta Magazine ↗</a></article></section></div>
+<footer class="foot"><span>Daily · written at 07:08 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
