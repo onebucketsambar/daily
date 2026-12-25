@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Try this — 25 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Friday, 25 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-25.html#try">Full issue · Friday, 25 December 2026</a></p><div class="solo"><section id="try" class="sec"><h1 class="lbl">Try this</h1><article class="it"><h3 class="hl">ssh-tpm-agent: SSH keys sealed into your laptop&#x27;s TPM</h3><p class="sum">Foxboron&#x27;s ssh-tpm-agent binds SSH keys to your laptop&#x27;s Trusted Platform Module, making a leaked ~/.ssh useless without the machine. This guide covers installing tpm2-tools, joining the tss group, enabling the agent as a systemd user socket, generating a P-384 key with ssh-tpm-keygen -t 384 and pointing IdentityAgent at the socket. It&#x27;s packaged in Debian testing and Arch, with tarballs on GitHub. The author notes P-384 isn&#x27;t post-quantum, and you&#x27;ll occasionally need to restart the agent.</p><p class="wim"><b>Why it matters:</b> Hardware-bound SSH keys on Linux, with no extra device to carry or lose.</p><a class="src" href="https://mkir.ch/2026-12-23/ssh-keys-with-tpm.html">mkir.ch ↗</a></article><article class="it"><h3 class="hl">Roc 0.1: a pure functional language where every side effect comes from the host</h3><p class="sum">Roc—Richard Feldman&#x27;s fast, friendly functional language—just hit v0.1. Its standard library does zero IO; effects live in a platform (a host written in Rust, Zig, Go or C), and the compiler forces effectful functions to end in !. It compiles to binaries, static/shared libraries and Wasm. This post argues that suits sans-io design naturally: pure state machines for core logic, with real IO swappable for a simulated host to run deterministic simulation testing.</p><p class="wim"><b>Why it matters:</b> A cheap way to poke at sans-io design and deterministic simulation testing over the holidays.</p><a class="src" href="https://arjunbajaj.com/roc-is-sans-io/">Arjun Bajaj ↗</a></article><article class="it"><h3 class="hl">Futhark 1.0: a functional array language that compiles to GPU code</h3><p class="sum">Almost a decade after its first release, Futhark—a purely functional, data-parallel array language—has hit 1.0. Any well-typed program can now, in principle, compile to GPU code, including nonuniform nested parallelism (barring the still-rough WebGPU backend). This year&#x27;s language fixes are meant to keep 1.0 code working long term. FutharkScript is out, replaced by interpreted Futhark with IO extensions. Still a research compiler, though its author calls it a reasonably stable target.</p><p class="wim"><b>Why it matters:</b> High-level GPU array code, without hand-rolling CUDA.</p><a class="src" href="https://futhark-lang.org/blog/2026-12-24-futhark-1.0-released.html">Futhark ↗</a></article></section></div>
+<footer class="foot"><span>Daily · written at 07:05 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
