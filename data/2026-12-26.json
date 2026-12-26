@@ -1,0 +1,149 @@
+{
+ "date": "2026-12-26",
+ "generated_at": "2026-12-26T01:33:22Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "security",
+    "headline": "Adoptium's CI secrets leaked; a Temurin 17 listing was re-signed and its download API is offline",
+    "summary": "Workflows pushed under two Adoptium bot accounts dumped CI secrets into public GitHub Actions logs as lists of decimal numbers, dodging log masking. Targets included the marketplace signing key plus Artifactory, Docker Hub, and Jenkins credentials. Hours later, adoptium-bot repointed the Linux x64 Temurin JDK 17.0.21.1+2 marketplace download link to an outside host for about four minutes, with freshly forged signatures; the archive name and SHA-256 checksum were unchanged. Researchers found no altered Temurin release files. Adoptium says all affected secrets are rotated and its API is offline with no restoration timeline, so setup-java and dependent CI may fail.",
+    "why": "If your JVM builds pull Temurin via api.adoptium.net or packages.adoptium.net, verify checksums and signatures—and expect CI failures until the API is back.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html"
+   },
+   {
+    "topic": "security",
+    "headline": "Adminer 6.3.4 fixes a pre-auth RCE, but the official Docker image still ships 6.3.2",
+    "summary": "Every Adminer release through 6.3.3 lets an unauthenticated visitor run code on the web server via the PostgreSQL PDO path—rated 9.8 by the maintainer, who published a working PoC. Because Adminer connects to whatever database server the visitor names before checking login, strong passwords don't help. Exploitation needs the pdo_pgsql driver, outbound access to an attacker host, an executable temp directory, and OpenSSL 3.x with engine support. Both official 6.x Docker builds ship pdo_pgsql, and latest still pointed to 6.3.2 at publication. No attacks were publicly reported, and no fixed 5.x release was listed.",
+    "why": "If any team exposes Adminer, even for MySQL only, replace it with 6.3.4 or restrict access to the login page at the network level now.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html"
+   },
+   {
+    "topic": "security",
+    "headline": "The anacron backdoor also shipped in Ubuntu 26.10; Debian's fix is 2.3-53.1",
+    "summary": "The anacron backdoor (2.3-46 through 2.3-53, now CVE-2026-159651) hit Debian unstable, testing, and experimental, plus stable Ubuntu 26.10 and Kali Linux. Debian 13 (Trixie) ships 2.3-43, from before the backdoor, and is unaffected. Anyone who can write a matching file to /tmp can run code as root. Debian Security Team member Sébastien Delafond reverted the malicious commit in 2.3-53.1 on December 24. It's unclear whether it was ever used in attacks.",
+    "why": "Audit Ubuntu 26.10 and Kali machines and images—not just Debian testing—and upgrade anacron.",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/google-finds-year-old-anacron-backdoor-affecting-debian-ubuntu-kali-linux/"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "Rajasthan pulls 100+ government sites offline as Indian banks report a run of cyber incidents",
+    "summary": "Rajasthan pulled more than 100 department, board, and corporation websites offline—and halted e-Panjiyan property registration—after its Bhamashah State Data Centre team spotted early signs of a suspected ransomware attack. The same day, Bank of India suspended fund transfers and beneficiary additions over suspected credential compromise, while SBI Life blocked IPs sending unusually high request volumes. CSB Bank disclosed unauthorised customer transactions, Punjab & Sind Bank an attempted attack, and Pune Police are probing an alleged ₹92.5 crore Bank of Maharashtra breach spanning 1,113 transactions across 57 banks.",
+    "why": "Expect flaky netbanking for a few days—and tighter security asks from any Indian bank or fintech you integrate with.",
+    "source": "Inc42",
+    "url": "https://inc42.com/buzz/rajasthan-takes-100-govt-websites-offline-after-suspected-ransomware-threat/"
+   },
+   {
+    "topic": "adtech",
+    "headline": "Walmart's ad business closes in on Amazon's, with Vizio, Vibe.co and new DSP partners",
+    "summary": "WARC puts Walmart's global ad spend at $6.4 billion this fiscal year (up 46%), versus Amazon's $68 billion in annual ad revenue. Walmart's U.S. advertising grew 37% in the quarter to October 31. Since ending exclusivity with The Trade Desk last year, Walmart signed with Yahoo DSP in May and Google DV360 in June, reportedly paid $1.4 billion for CTV ad platform Vibe.co, and spent 2026 building data pipes, self-serve tools, and measurement. One agency exec says clients are raising Walmart spend about 20% a year, though Amazon remains roughly four times bigger for them.",
+    "why": "With Walmart data open to more DSPs, the bar just rose on retail-media audiences and closed-loop measurement.",
+    "source": "Digiday",
+    "url": "https://digiday.com/marketing/as-amazon-towers-over-retail-media-walmart-is-closing-in-with-a-bigger-ad-tech-arsenal-for-2027/?utm_campaign=digidaydis&utm_medium=rss&utm_source=general-rss"
+   }
+  ],
+  "local": [
+   {
+    "topic": "bangalore",
+    "headline": "New Year's Eve: vehicle curbs 8pm to 2am, Metro till 3am, no stop at MG Road",
+    "summary": "Bengaluru is deploying around 20,300 police across its five commissionerates, plus 2,201 extra CCTV cameras, 112 watchtowers, 41 drones, 73 first-aid centres, and 152 women's safety islands. Major celebration roads close to vehicles from 8pm December 31 to 2am January 1. Namma Metro runs until 3am January 1, skipping M.G. Road from 10pm—use Cubbon Park or Trinity. Special buses and tempo travellers start at midnight. Check maps, curbs, and pick-up points at bcp.karnataka.gov.in/112/newyear-2027.",
+    "why": "Plan your ride home around the road closures and the M.G. Road skip.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/20300-police-personnel-2201-cctv-cameras-for-bengaluru-new-year-metro-services-extended-till-3-am/article71855727.ece"
+   },
+   {
+    "topic": "bangalore",
+    "headline": "One SPV, B-SMILE, controls 94% of Bengaluru's roadworks money",
+    "summary": "Out of ₹66,293 crore of sanctioned Bengaluru roadworks, ₹62,572 crore went to B-SMILE—an SPV under the Chief Minister-chaired Greater Bengaluru Authority, not an elected council. Of that, ₹60,572 crore is for tunnel roads, elevated corridors, and drain buffer-zone roads. Civic activist V. Ravichandar notes the corporations pay B-SMILE with little say, while Janaagraha's Srikanth Viswanathan says walkability, last-mile links, and public transport get little funding.",
+    "why": "Most of Bengaluru's road budget is going to big corridors over neighbourhood fixes, while local councils have little say.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/cities/bangalore/b-smile-controls-94-of-bengalurus-roadworks-funds-raising-decentralisation-concerns/article71853020.ece"
+   },
+   {
+    "topic": "india",
+    "headline": "Awami League says Sheikh Hasina will cross into Bangladesh from Petrapole on December 28",
+    "summary": "The banned Awami League says ousted PM Sheikh Hasina will return via the Petrapole-Benapole land crossing in West Bengal on the morning of December 28, calling supporters to gather in Jashore district. She faces a death sentence in Bangladesh, which revoked her passport and wants her extradited from India. Bangladeshi authorities have put up barricades and obstacles in Jashore and Meherpur. Indian officials say she can return of her own free will, though Dhaka would see any border trip as India-facilitated.",
+    "why": "How Delhi handles the crossing will shape ties with Bangladesh's BNP government.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/sheikh-hasina-awami-league-petrapole-benapole-border-return-bangladesh-unrest-11021099/"
+   },
+   {
+    "topic": "india",
+    "headline": "Tamil Nadu scraps the Parandur airport and clears ₹97,060 crore of industrial projects",
+    "summary": "In its fourth meeting under Chief Minister C. Joseph Vijay, Tamil Nadu's Cabinet approved 17 industrial projects worth ₹97,060.13 crore (with ₹54,783.64 crore in incentives), expected to create 40,335 jobs across districts including Coimbatore, Krishnagiri, Chennai, and Kancheepuram. It also cancelled the proposed Parandur greenfield airport after farmer opposition—a call Minister Aadhav Arjuna said was taken in the farmers' interest.",
+    "why": "The proposed Parandur greenfield airport has been cancelled.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/economy/tn-cabinet-clears-17-industrial-projects-worth-rs-97-060-cr-aims-to-create-40k-jobs-parandur-airport-expansion-cancell-11798205398086.html"
+   },
+   {
+    "topic": "india",
+    "headline": "Election Commission's EVM budget jumped from ₹36 crore to nearly ₹987 crore",
+    "summary": "A parliamentary committee report tabled December 22 explains why the Election Commission's 2025-26 EVM requirement jumped from a projected ₹36.28 crore to ₹986.63 crore at the revised stage; it got ₹714.78 crore. The increase covers ₹661.32 crore in differential payments to manufacturers after final 2024 Lok Sabha EVM and VVPAT prices were fixed, ₹182.05 crore as an advance for 2029 machines, ₹39.15 crore to reimburse GST interest, and ₹77.09 crore for M3 VVPAT fixes.",
+    "why": "The final bill for the 2024 election machines came in far above the original budget.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/evm-budget-allocation-election-commission-11021088/"
+   }
+  ],
+  "try": [
+   {
+    "topic": "engineering",
+    "headline": "Ruby 4.1: production-ready ZJIT, per-Ractor GC and 16% less memory on Rails",
+    "summary": "Ruby 4.1 marks ZJIT (YJIT's successor) production-ready: turn it on with --zjit and stick with whichever JIT is faster for your app. On railsbench it uses 96 MB—16% less than Ruby 4.0. GC now runs per Ractor, making Ractors 8.6x faster than 4.0 on the release's 16-worker JSON benchmark. RubyGems signs gems with ML-DSA by default, YJIT runs on Windows, and official Windows x64 and arm64 binaries are out.",
+    "why": "Ractors scaling past forked processes is new territory for Ruby—worth a benchmark.",
+    "source": "ruby-lang.org",
+    "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+   },
+   {
+    "topic": "engineering",
+    "headline": "Distrobox 2.0: rewritten in Go as a single binary",
+    "summary": "Distrobox 2.0—which runs any Linux distro in your terminal on top of Docker or Podman—is rewritten in Go, replacing 1.x's POSIX shell scripts. Most CLI arguments stay the same, now in one binary, with better NVIDIA and AMD ROCm integration and more tests.",
+    "why": "Quick way to get a disposable Fedora or Arch toolbox with GPU access on an Ubuntu workstation.",
+    "source": "Phoronix",
+    "url": "https://www.phoronix.com/news/Distrobox-2.0-Released"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "engineering",
+    "headline": "Michael Stapelberg on building a 13k-line Go WiFi supplicant with coding agents",
+    "summary": "To replace a firmware feature upstream kernels are dropping, Stapelberg had agents build a Go supplicant for gokrazy—first on simulated hardware (mac80211_hwsim and hostapd), then in a lab of Raspberry Pis, a USB WiFi stick, and an OpenWrt access point on smart plugs the agent could power-cycle. One agent coded, another reviewed, in rounds until they mostly agreed. Output: ~13k lines of Go and ~14k of tests, with WPA3, enterprise auth, and roaming. His warning: reviewing code isn't the same as understanding it.",
+    "why": "A concrete blueprint for letting agents check their own work on real hardware.",
+    "source": "Michael Stapelberg",
+    "url": "https://michael.stapelberg.ch/posts/2026-12-25-gokrazy-wifi-vibe-supplicant/"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "India's 22 new-age tech IPOs of 2026, company by company",
+    "summary": "Twenty-two new-age tech companies raised about ₹32,860 crore in 2026—just over half as fresh issue. By December 22's close, SEDEMAC (+180.30%), Tonbo (+172.51%), and Shadowfax (+155.44%) led on issue price, while Turtlemint (-63.94%) and AceVector (-51.44%) tumbled. Profitable Amagi, Aye Finance, and Fractal opened at or below issue, and Atomberg's pre-IPO profit leaned on ₹93 crore of exceptional income. Inc42 covers each listing's size, financials, and performance.",
+    "why": "A year-end scorecard of India's startup listings, from Amagi's media software to ESDS's cloud business.",
+    "source": "Inc42",
+    "url": "https://inc42.com/features/big-offers-uneven-rewards-inside-indias-22-new-age-tech-ipos-worth-%e2%82%b932860-cr-in-2026/"
+   }
+  ],
+  "sports": [
+   {
+    "kind": "fixture",
+    "headline": "India v Sri Lanka, 3rd T20I, Pune",
+    "summary": "The third and final T20I of the series is in Pune on Sunday, December 27, starting at 7pm local time.",
+    "source": "Al Jazeera",
+    "url": "https://www.aljazeera.com/sports/2026/12/21/india-sri-lanka-cricket-t20-series-schedule-time-teams-livestreaming",
+    "found_by": "search",
+    "when": "2026-12-27",
+    "card": {
+     "match": "3rd T20I · Pune",
+     "teams": [
+      {
+       "name": "India"
+      },
+      {
+       "name": "Sri Lanka"
+      }
+     ],
+     "time": "19:00 IST"
+    }
+   }
+  ]
+ }
+}
