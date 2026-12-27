@@ -1,0 +1,213 @@
+{
+ "date": "2026-12-27",
+ "generated_at": "2026-12-27T01:35:40Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "security",
+    "headline": "Card skimmers are riding in on ad, analytics and consent scripts, and hiding in WebRTC",
+    "summary": "Australian retailer Supré says more than 32,000 customers may have had card details stolen by a skimmer that sat on its checkout page from November 10 to December 24. Researchers at Ohey and Sansec tie it to a group tracked as KghRtc, which doesn't breach shops directly: it alters third-party scripts from vendors such as Clarip, OneLink, UserWay and Preciso. At checkout the loader opens a WebRTC data channel through a TURN relay, pulls the card-stealing code over it and sends encrypted card fields back the same way, so neither shows up in ordinary web request logs. December's skimmers have hit accessibility widgets, consent banners, ad and analytics tags, ticketing and payment CDNs, and public CDNs like jsDelivr.",
+    "why": "Every tag a DSP or analytics vendor puts on an advertiser's checkout page is now a skimming route; expect tighter script-allowlisting and integrity demands from clients.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Anthropic's Sholto Douglas: Opus 5.6 is 'too paranoid about rules' and needs its self-made rules cleaned out",
+    "summary": "Replying to a researcher's complaint that Opus 5.6 had 'silently removed full protein sequences' from fine-tuning data, Anthropic's Sholto Douglas called 5.6 'spiky': the smartest model available, but too paranoid about rules, laws and guardrails. He said this is the single biggest drag on Anthropic's own internal productivity and isn't fixed yet. His advice: regularly clear out the rules the model writes for itself, and have it check it isn't over-complying with a constraint mentioned in passing.",
+    "why": "If your agents run on Opus 5.6 and keep memory or rule files, audit what they have written for themselves and spot-check outputs for silent deletions.",
+    "source": "Simon Willison's Weblog",
+    "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/"
+   },
+   {
+    "topic": "security",
+    "headline": "Orlando Health runs on paper after an attack using ARTEX, the open-source AI attack framework",
+    "summary": "Florida's Orlando Health began taking IT systems offline on December 20 and says ARTEX, an AI-agent attack tool, caused the outage. Staff are working with pen and paper, Epic has supplied 400 Chromebooks, and appointment booking, bill payment and prescription refills in its MyChart portal are still down. On Saturday the hospital group said it believes the attack is contained. ARTEX was released as an open-source penetration-testing framework in July 2026 and uses AI agents to find and exploit flaws, escalate privileges and steal data. The FBI has warned twice about it. ThreatLocker's CEO says the attacks aren't sophisticated but run as thousands of attempts in minutes.",
+    "why": "Attackers now probe at machine speed; harden exposed ports and services and automate incident response rather than waiting on a human on call.",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "Jio Payments Bank hit by an alleged ₹3.6 crore fraud via a hacked vendor, the latest in a run of Indian bank incidents",
+    "summary": "Attackers compromised the system of a third-party software provider that handles transactions for Jio Payments Bank's business correspondent agents, according to a Times of India report cited by Inc42. On December 19 they made 110 unauthorised IMPS transfers from the bank's virtual accounts to several beneficiaries, including suspected mule accounts. The transfers continued until the compromised system was shut down. Police have frozen about ₹68 lakh. In December, Bank of Maharashtra, Bank of India, CSB Bank, Indian Bank, Kotak Mahindra Bank and Punjab & Sind Bank have also reported fraud, attacks or attempted intrusions.",
+    "why": "Vendors connected to payment rails are the weak link; expect banks to scrutinise third-party integrations, including any you build or run.",
+    "source": "Inc42",
+    "url": "https://inc42.com/buzz/now-jio-payments-bank-hit-by-alleged-%e2%82%b93-6-cr-cyber-fraud-report/"
+   },
+   {
+    "topic": "security",
+    "headline": "Coinbase confirms a deposit-processing bug was exploited on Christmas Day; trackers saw $86 million leave",
+    "summary": "Lookonchain counted 40 wallets, possibly controlled by one actor, withdrawing over $86 million from Coinbase on December 25, mostly USDC plus 115.5 cbBTC. Most of it was swapped into 41,791 ETH and 18.68 million DAI. Coinbase's security chief says a deposit-processing bug was used to take 'a small amount' of corporate cash, the bug is patched, and customer funds weren't affected. Coinbase hasn't said how much was taken or confirmed that the withdrawals came from the bug. One researcher says they worked with Bybit to freeze about $604,000 sent there and that preparation may have started more than two months earlier.",
+    "why": "A logic bug in how deposits are credited, not a breach, was enough; it's a reminder to test balance and ledger code paths as hard as authentication.",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/"
+   }
+  ],
+  "local": [
+   {
+    "topic": "bangalore",
+    "headline": "LockBit ransomware takes down BESCOM's rooftop-solar application site",
+    "summary": "BESCOM says hackers used LockBit 3.0 ransomware on December 24, between 3pm and 3.30pm, against the server behind its Distributed Solar PV application. All files, including the MySQL 8.0 database, were encrypted and a ransom note was left. The DSPV web application and website became completely inaccessible. LockBit 3.0 is known for stealing data before encrypting it. The Central CEN Crime police have registered an FIR under the IT Act, and BESCOM has informed CERT-In.",
+    "why": "If you have a rooftop-solar application pending with BESCOM, expect delays, and treat any data you submitted as possibly exposed.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/cities/bangalore/lockbit-30-ransomware-attack-cripples-bescoms-solar-rooftop-application-and-website/article71858826.ece"
+   },
+   {
+    "topic": "bangalore",
+    "headline": "Only 10 of 40 IT firms want BMTC's company-only buses; 140 Metro feeder buses are planned",
+    "summary": "Minister Krishna Byre Gowda's plan for BMTC to run buses only for a company's employees, on routes based on where they live, has drawn interest from 10 of the 40 firms approached. An IT industry association says many firms already hire private air-conditioned buses, with JP Morgan running about 150, and that billing is unclear if staff from several companies share a bus. The association wants Metro work prioritised. Separately, after surveying 23 Metro stations, BMTC identified 39 routes needing about 140 feeder buses. It will introduce 43 immediately, and all routes should be running in six to seven months.",
+    "why": "If you commute along the Outer Ring Road, check whether your employer signed up, and watch for new feeder routes at your Metro station.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-it-bus-plan-bmtc-krishna-byre-gowda-low-response-orr-11021697/"
+   },
+   {
+    "topic": "india",
+    "headline": "Parliament debates tribal issues on Monday; over 10 lakh forest-rights claims are still pending",
+    "summary": "After tribal protesters breached the Chhattisgarh Assembly on December 15, the opposition pressed for a debate on tribal issues. The Lok Sabha is expected to hold it on Monday and the Rajya Sabha on Tuesday. The Tribal Affairs Ministry is compiling data on its schemes. As of August 31, 2026, 54.01 lakh claims had been filed under the Forest Rights Act: 25.42 lakh titles have been granted, 18.13 lakh rejected and 10,45,960 are pending across 401 districts. Of 738 sanctioned Eklavya Model Residential Schools, 539 are running, with 1.73 lakh students.",
+    "why": "The Forest Rights Act backlog is likely to be the most contested point of the debate.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/parliament-debate-tribal-issues-forest-rights-act-claims-pm-janman-da-jgua-11022046/"
+   },
+   {
+    "topic": "india",
+    "headline": "Delhi's unauthorised colonies and slums are protected from demolition until 2030",
+    "summary": "President Droupadi Murmu signed an amendment on December 26 that protects specified unauthorised structures and encroachments in Delhi from punitive action until December 31, 2030. The old protection was due to expire on December 31 this year. It covers slum dwellers, street vendors, residents of unauthorised colonies, schools, religious and cultural institutions, and agricultural godowns. The protection began with a 2006 notification, became law in 2011 and has been extended repeatedly since. The government says the extension gives it time for planned development, road-network plans and regulations.",
+    "why": "This is the latest of many extensions, which shows how slowly Delhi's planned regularisation is moving.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/law-extending-protection-to-unauthorised-structures-in-delhi-till-december-31-2030-gets-presidential-assent/article71860229.ece"
+   }
+  ],
+  "try": [
+   {
+    "topic": "tools",
+    "headline": "nami: declare your packages, dotfiles and services in one file, with no Nix language",
+    "summary": "nami is a Rust package and environment manager for Linux and macOS 14 or later. One plain-text file lists your apps, aliases, environment variables, desktop settings and dotfiles. It installs prebuilt packages from nixpkgs, which lists 153,230 packages, and also from Flathub, Homebrew, the AUR, PyPI and GitHub, without needing Nix itself. Each change creates a generation that 'nami undo' rolls back. Per-directory project files pin tools, tasks and services such as Postgres in nami.lock. It can also bundle an app with all its dependencies down to glibc.",
+    "why": "If Nix's language has kept you away from reproducible machine setups, this is a lower-friction way to try one.",
+    "source": "nami",
+    "url": "https://namios.dev/#"
+   },
+   {
+    "topic": "engineering",
+    "headline": "Freenet 1.0: serverless web apps hosted by the network's users",
+    "summary": "Freenet's 1.0 release follows a year of the network running publicly. Apps need no servers: every node contributes bandwidth, storage and processing, and as more people use an app, more peers hold and serve its data. People have already built group chat, forums, chess, a shared voxel world, encrypted file transfer and microblogging on it, and a directory called Atlas lists over 180 apps. 1.0 commits to backwards compatibility for deployed contracts. The team says it is still experimental. You can try it through a hosted gateway or run your own node.",
+    "why": "It's a working example of local-first, serverless app design to try over a weekend.",
+    "source": "Freenet",
+    "url": "https://freenet.org/about/news/freenet-1-0/"
+   },
+   {
+    "topic": "engineering",
+    "headline": "Moonotype: a font that runs Lua as you type",
+    "summary": "Type a line of Lua in Moonotype and the font draws the program's output underneath. The interpreter is built from OpenType glyph-substitution rules, the kind that normally make ligatures, and runs while the browser lays out text. The page has no JavaScript. Its demos include a ray-cast maze you walk and turn in with w, a, s and d, and a snake game. Backspace steps back in time.",
+    "why": "A few minutes of play show how much computation hides in text layout engines.",
+    "source": "Moonotype",
+    "url": "https://moonotype.jross.dev/"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "ai_agents",
+    "headline": "Epoch AI: laptop-sized open models reach frontier capability about 11 months later",
+    "summary": "Since January 2024, the best open-weight models under 40B parameters have matched the frontier's Epoch Capabilities Index score an average of 11.2 months later. That gap grew from 6.3 months to 16.2 months over the period because the frontier improves faster. The lag is shortest in agentic coding, at 5 to 6.4 months on FrontierCode 2.0 and Terminal-Bench 4.1, and longest on factual recall, at 28.5 months on SimpleQA Verified, where parameter count matters most. On a 48GB M5 Pro MacBook Pro, Muse Glimmer 1.5, Inkling 2 Mini and Qwen4 35B-A3B each finished an hour-long coding-agent task, running at 38 to 157 tokens per second.",
+    "why": "It's a data-driven answer to when a local model could run your coding agents, and why it still shouldn't be trusted for facts.",
+    "source": "Epoch AI",
+    "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+   },
+   {
+    "topic": "engineering",
+    "headline": "How one config migration in BIND broke a blog's DNSSEC",
+    "summary": "Ralf Jung ran DNSSEC for years using BIND's 'auto-dnssec maintain'. After a holiday dist-upgrade removed the option, he swapped in 'dnssec-policy default', following the docs' example. The default policy quietly generated new zone keys and stopped using the ones registered with his registrar, so validation broke. With no clear way back to the old keys, he had DNSSEC turned off. His post is a critique of how the change was documented and rolled out.",
+    "why": "It's a short case study in why config deprecations need migration guides, and it's worth reading before you upgrade BIND.",
+    "source": "Ralf Jung",
+    "url": "https://www.ralfj.de/blog/2026/12/22/dnssec.html"
+   }
+  ],
+  "sports": [
+   {
+    "kind": "result",
+    "headline": "Shafali Verma's unbeaten 61 sees India Women past South Africa in Benoni",
+    "summary": "South Africa made 157/9, with Tazmin Brits reaching a 36-ball fifty. India chased the target with 15 balls to spare and lead the series 1-0. Shafali Verma anchored the chase with 61 not out from 45 balls, sharing a quick fifty stand with Harmanpreet Kaur, and Richa Ghosh finished it with 26 not out from 10 balls.",
+    "source": "Cricket World",
+    "url": "https://www.cricketworld.com/ghosh-and-verma-secure-win-for-india-women-in-1st-t20i-at-willowmoore-park-benoni/114990.htm",
+    "found_by": "search",
+    "card": {
+     "match": "1st T20I · Benoni",
+     "teams": [
+      {
+       "name": "South Africa Women",
+       "score": "157/9",
+       "overs": "20.0"
+      },
+      {
+       "name": "India Women",
+       "score": "159/5",
+       "overs": "17.3"
+      }
+     ],
+     "winner": 1,
+     "status": "India Women won by 5 wickets",
+     "note": "Shafali Verma 61* (45), Richa Ghosh 26* (10)"
+    }
+   },
+   {
+    "kind": "fixture",
+    "headline": "India v Sri Lanka, 3rd T20I, Pune, tonight",
+    "summary": "India lead the series 2-0 after a 30-run win in Cuttack, so tonight's game at the Maharashtra Cricket Association Stadium is a dead rubber that could bring debuts. Ishan Kishan, who has 123 runs in two innings, has a back spasm, and Prabhsimran Singh, Mohammed Siraj and Shahbaz Ahmed are waiting for a game. India don't play another T20I series until the end of IPL 2027.",
+    "source": "CricketNews",
+    "url": "https://www.cricketnews.com/en/cricket/news/ind-vs-sl-3rd-t20i-predicted-xi-india-changes-starting-lineup-pune/610ed021b9b5ea1c1611756c",
+    "found_by": "search",
+    "when": "2026-12-27",
+    "card": {
+     "match": "3rd T20I · Pune",
+     "teams": [
+      {
+       "name": "India"
+      },
+      {
+       "name": "Sri Lanka"
+      }
+     ],
+     "time": "19:00 IST"
+    }
+   }
+  ],
+  "idea": [
+   {
+    "name": "Rule Ablation",
+    "pitch": "A CI job that reruns your coding agent's recorded tasks with each rule in CLAUDE.md, AGENTS.md or its memory turned off, and shows which rules change nothing and which make results worse.",
+    "demand": "Instruction files keep growing, and teams say agents ignore or over-apply them. Thoughtworks' Radar puts 'agent instruction bloat' in Caution and recommends re-testing instructions against each new model and deleting those no longer needed. This week Anthropic's Sholto Douglas said Opus 5.6 over-complies and that users need to regularly clean out the rules it writes for itself. Developers write about agents 'doing the exact things I told it not to' once files pass about 80 lines.",
+    "who": "Teams running coding agents across many repos with shared instruction files, skills and agent-written memory.",
+    "pays": "Platform and developer-experience teams, per seat or per repo, alongside what they already spend on model tokens.",
+    "gap": "Existing linters such as ctxlint, agnix and agents-doctor flag dead paths, missing commands, duplicates, token counts and contradictions, and ctxlint can also read past session logs. None runs the current model to check whether a rule still changes what it does.",
+    "what": "Take replayable task fixtures from past sessions, run them with and without each rule on the current model, score the diffs with tests, and open a PR deleting the rules that don't matter or flagging the ones that hurt.",
+    "evidence": [
+     {
+      "text": "Sholto Douglas (Anthropic): Opus 5.6 is 'too paranoid about rules'; regularly clean out the rules it makes for itself",
+      "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
+      "found_by": "candidates"
+     },
+     {
+      "text": "Thoughtworks Radar (Nov 2026), Caution: agent instructions grow long, conflicting and outdated; re-evaluate them against each new model",
+      "url": "https://www.thoughtworks.com/radar/techniques/agent-instruction-bloat",
+      "found_by": "search"
+     },
+     {
+      "text": "Developer's post: hours of CLAUDE.md rules, yet the agent kept 'doing the exact things I told it not to'",
+      "url": "https://dev.to/dylan_1e07ca370a5576/why-claude-code-ignores-your-claudemd-and-how-to-fix-it-2hip",
+      "found_by": "search"
+     },
+     {
+      "text": "On forum.cursor.com, a developer built a CLI after AGENTS.md was 'slowly drifting from the actual repo state'",
+      "url": "https://forum.cursor.com/t/built-a-small-cli-to-detect-agents-md-drift-missing-commands-dead-paths-conflicting-nested-files/159582",
+      "found_by": "search"
+     },
+     {
+      "text": "Competitor: ctxlint, which checks context files statically and from session logs, with no live model testing",
+      "url": "https://raw.githubusercontent.com/YawLabs/ctxlint/HEAD/README.md",
+      "found_by": "search"
+     }
+    ]
+   }
+  ]
+ }
+}

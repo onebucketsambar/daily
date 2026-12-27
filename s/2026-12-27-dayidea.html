@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Idea — 27 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Sunday, 27 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-27.html#dayidea">Full issue · Sunday, 27 December 2026</a></p><div class="solo"><section id="dayidea" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Idea</p><h3>Rule Ablation</h3><p class="pitch">A CI job that reruns your coding agent&#x27;s recorded tasks with each rule in CLAUDE.md, AGENTS.md or its memory turned off, and shows which rules change nothing and which make results worse.</p><dl><dt>Demand</dt><dd>Instruction files keep growing, and teams say agents ignore or over-apply them. Thoughtworks&#x27; Radar puts &#x27;agent instruction bloat&#x27; in Caution and recommends re-testing instructions against each new model and deleting those no longer needed. This week Anthropic&#x27;s Sholto Douglas said Opus 5.6 over-complies and that users need to regularly clean out the rules it writes for itself. Developers write about agents &#x27;doing the exact things I told it not to&#x27; once files pass about 80 lines.</dd><dt>Evidence</dt><dd><ul class="ev"><li><a href="https://simonwillison.net/2026/Dec/26/sholto-douglas/">Sholto Douglas (Anthropic): Opus 5.6 is &#x27;too paranoid about rules&#x27;; regularly clean out the rules it makes for itself ↗</a></li><li><a href="https://www.thoughtworks.com/radar/techniques/agent-instruction-bloat">Thoughtworks Radar (Nov 2026), Caution: agent instructions grow long, conflicting and outdated; re-evaluate them against each new model ↗</a></li><li><a href="https://dev.to/dylan_1e07ca370a5576/why-claude-code-ignores-your-claudemd-and-how-to-fix-it-2hip">Developer&#x27;s post: hours of CLAUDE.md rules, yet the agent kept &#x27;doing the exact things I told it not to&#x27; ↗</a></li><li><a href="https://forum.cursor.com/t/built-a-small-cli-to-detect-agents-md-drift-missing-commands-dead-paths-conflicting-nested-files/159582">On forum.cursor.com, a developer built a CLI after AGENTS.md was &#x27;slowly drifting from the actual repo state&#x27; ↗</a></li><li><a href="https://raw.githubusercontent.com/YawLabs/ctxlint/HEAD/README.md">Competitor: ctxlint, which checks context files statically and from session logs, with no live model testing ↗</a></li></ul></dd><dt>Who it's for</dt><dd>Teams running coding agents across many repos with shared instruction files, skills and agent-written memory.</dd><dt>Who pays</dt><dd>Platform and developer-experience teams, per seat or per repo, alongside what they already spend on model tokens.</dd><dt>Competition</dt><dd>Existing linters such as ctxlint, agnix and agents-doctor flag dead paths, missing commands, duplicates, token counts and contradictions, and ctxlint can also read past session logs. None runs the current model to check whether a rule still changes what it does.</dd><dt>MVP</dt><dd>Take replayable task fixtures from past sessions, run them with and without each rule on the current model, score the diffs with tests, and open a PR deleting the rules that don&#x27;t matter or flagging the ones that hurt.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written at 07:05 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
