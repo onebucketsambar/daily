@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Worth reading — 28 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Monday, 28 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-28.html#reads">Full issue · Monday, 28 December 2026</a></p><div class="solo"><section id="reads" class="sec"><h1 class="lbl">Worth reading</h1><article class="it"><h3 class="hl">False sharing at 32 KiB: a puzzling slowdown on Apple&#x27;s M5 Pro</h3><p class="sum">Orson Peters found that atomic writes to private, properly padded blocks slowed down 3 to 4 times when other threads were merely reading a nearby shared region, and the effect only vanished at a distance of 32 KiB. There are transition points at about 4.5 KiB and 32 KiB, and another when threads spill from the 6-core &#x27;super&#x27; cluster into the others. He includes the Rust benchmark and admits he can&#x27;t explain it.</p><p class="wim"><b>Why it matters:</b> A reminder that cache-line padding isn&#x27;t always enough; measure your hot concurrent paths on the hardware you ship to.</p><a class="src" href="https://orlp.net/blog/spooky-false-sharing/">orlp.net ↗</a></article><article class="it"><h3 class="hl">Parsing JSON on a GPU with maps, monoids and prefix scans</h3><p class="sum">The first part of a series showing how to parse JSON entirely on a GPU. The hard part is that a comma&#x27;s meaning depends on everything before it, such as whether it is inside a string; the post turns that sequential problem into parallel primitives, implemented in the author&#x27;s Rust library pleasant. Benchmarks against simdjson are promised in later posts.</p><p class="wim"><b>Why it matters:</b> The prefix-scan technique applies to any log or event-stream parsing you&#x27;d want to parallelise.</p><a class="src" href="http://chunkofcoal.com/posts/gpu-json/">chunkofcoal.com ↗</a></article></section></div>
+<footer class="foot"><span>Daily · written at 07:10 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>

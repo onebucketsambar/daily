@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Try this — 28 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Monday, 28 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-28.html#try">Full issue · Monday, 28 December 2026</a></p><div class="solo"><section id="try" class="sec"><h1 class="lbl">Try this</h1><article class="it"><h3 class="hl">dav1d 1.6.0: a mostly lock-free scheduler makes AV1 decoding 40% faster at 64 threads</h3><p class="sum">VideoLAN&#x27;s AV1 decoder, used in VLC, FFmpeg, browsers and many phones, reworked its thread scheduler so threads are woken only when there is work, with a lock-free task stack. At 64 threads that means 20 times fewer context switches, about 40% faster decoding, and about 12% at 32 threads; 4 to 8 threads gain 2 to 3%. Memory with frame threading is 6% to 17% lower at 1080p, AVX2 film grain is 2 to 3 times faster, and 10-bit decoding is faster on small ARM cores like the Cortex-A53.</p><p class="wim"><b>Why it matters:</b> The release post is also a clear worked example of fixing lock contention in a thread pool.</p><a class="src" href="https://jbkempf.com/blog/2026/dav1d-1.6.0/">Jean-Baptiste Kempf ↗</a></article><article class="it"><h3 class="hl">Host your Git repos as static files with Git&#x27;s &#x27;dumb&#x27; HTTP protocol</h3><p class="sum">Simon Willison points to Alex Chan&#x27;s write-up of moving public projects off GitHub to self-hosted static pages. The trick is Git&#x27;s &#x27;dumb protocol&#x27;, which serves a read-only copy of a repository as static files over HTTP.</p><p class="wim"><b>Why it matters:</b> A cheap way to publish mirrors of code or docs without running a Git server.</p><a class="src" href="https://simonwillison.net/2026/Dec/27/git-repos-static/">Simon Willison&#x27;s Weblog ↗</a></article></section></div>
+<footer class="foot"><span>Daily · written at 07:10 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>

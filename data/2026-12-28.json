@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-28",
+ "generated_at": "2026-12-28T01:40:02Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "india",
+    "headline": "Bengaluru police link AI-driven attacks to over ₹13 crore of fraudulent payouts from two fintechs",
+    "summary": "Between December 18 and 21, attackers used a leaked client certificate to get into the production API server of Antique Network Solution, which runs the payment system Pay Fin, and used AI tools to mimic City Union Bank payout API requests. 242 unauthorised payouts took ₹9.04 crore from its escrow accounts. In a November complaint, another Bengaluru payments firm, Omniware Technologies, said 243 unauthorised payouts on October 28 took about ₹4.35 crore after unauthorised programs got onto its payment servers. The CBI has separately arrested three people over an AI-enabled attack that cost an unnamed fintech over ₹26 crore. A November CERT-In and I4C advisory warned of AI agents causing 'machine speed compromise' of bank, NBFC and fintech payout APIs.",
+    "why": "The entry point was a leaked client certificate on a production API; rotate and scope service credentials, and alert on payout volume rather than trusting traffic from known paths.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/ai-cyber-attacks-fintech-banks-india-payment-gateway-hack-11023316/"
+   },
+   {
+    "topic": "engineering",
+    "headline": "GitHub push protection now blocks Anthropic OAuth tokens and client secrets by default",
+    "summary": "GitHub secret scanning added detectors for Anthropic OAuth tokens and client secrets, Baseten API keys, LogicMonitor SCIM tokens and Stone Pagamentos API keys. Where push protection is enabled, commits containing the Anthropic secrets are now blocked by default. Baseten keys found in public repos are reported to Baseten for revocation. It is free on public repos and needs GitHub Secret Protection for organisation-owned private and internal repos.",
+    "why": "Agent projects often hard-code Claude credentials in config files; expect pushes to fail until you move them into a secret store.",
+    "source": "GitHub Changelog",
+    "url": "https://blog.github.com/changelog/2026-12-26-secret-scanning-adds-anthropic-and-baseten-detectors/"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Epoch AI: Nvidia's AI chips used 6–9% of the world's EUV capacity in 2026, up from about 1% in 2023",
+    "summary": "Epoch estimates Nvidia's AI chips took about 0.7 million EUV exposures in 2023 and 13 million in 2026, while world EUV capacity roughly doubled. About 60% of the increase came from high-bandwidth memory, since newer chips carry more of it and more HBM is made with EUV. Growth in Nvidia's EUV use slowed from more than 4x in 2024 to an estimated 1.7x in 2026, still ahead of the 1.25x growth in world capacity. EUV machines are made only by ASML.",
+    "why": "If AI chip supply is increasingly bound by ASML's output, GPU prices and cloud capacity for inference stay tight; plan budgets accordingly.",
+    "source": "Epoch AI",
+    "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+   }
+  ],
+  "local": [
+   {
+    "topic": "bangalore",
+    "headline": "Travel operators ask the Centre to end tolls on the Electronics City elevated road from January 1",
+    "summary": "The Karnataka State Travel Operators Association wants toll collection on the Silk Board–Electronics City elevated corridor scrapped for all vehicles from January 1, 2027, saying the 20-year concession with Bangalore Elevated Tollway Limited has ended; a valuation report it cites puts the end at September 10, 2026. It asked NHAI to publish audited accounts, total toll collected and the final project cost. Under the Centre's rules, tolls on PPP roads drop to 40% of the rate after the concession ends; the association says a cut isn't enough.",
+    "why": "A daily commute cost for anyone going to Electronics City; watch for NHAI's decision on rates after January 1.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/travel-operators-association-urges-centre-to-scrap-toll-on-electronics-city-elevated-corridor/article71861993.ece"
+   },
+   {
+    "topic": "bangalore",
+    "headline": "Two policemen booked for extorting a man who called 112 for help near Jigani",
+    "summary": "A 59-year-old interior designer called 112 on December 14 after a client allegedly hit him and kept his laptop. The Hoysala patrol told him the client had made a serious accusation against him, drove him to an isolated road and made him pay ₹20,000, partly by a QR-code transfer, demanding ₹10,000 more. After he reported it through the 112 feedback link, the ₹20,000 was returned. Jigani police registered an extortion case on December 23 against ASI Anantharamaiah R and ARSI Shivappa.",
+    "why": "The 112 feedback link is what exposed this; if you are ever pressured for money by police, report it through that link or to the commissioner's office.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-112-call-extortion-fir-jigani-police-hoysala-personnel-11022706/"
+   },
+   {
+    "topic": "india",
+    "headline": "Bangladesh deploys the army in Jashore as Sheikh Hasina plans to cross from India today",
+    "summary": "Hasina's Awami League says she will enter Bangladesh through the Benapole land port on Monday. Bangladesh's home ministry has asked for troops across Jashore district, citing 'terrorist activities' by people linked to an unnamed party. A police detective was shot dead in Jashore on Sunday; the home minister blamed the Awami League, which denies it. The army has added armoured vehicles at the Padma and Jamuna bridges. Hasina, 79, fled to India in August 2024 and has been sentenced to death for crimes against humanity; the tribunal's chief prosecutor says she will be arrested on arrival, and a foreign affairs minister says she can return only through extradition.",
+    "why": "How India handles her journey to the border will test its relations with Dhaka.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/politics/bangladesh-calls-in-army-as-violence-flares-hasina-vows-return-11798417588351.html"
+   },
+   {
+    "topic": "india",
+    "headline": "Commerce ministry to run FTA workshops for exporters from January 5",
+    "summary": "The Commerce Department plans a month-long outreach from January 5 to February 5, 2027, with workshops in export hubs including Tirupur, Bhadohi and Ludhiana, to help businesses actually use India's trade agreements. It is considering about 1,000 trained staff to guide MSMEs through rules of origin, documents and customs to claim preferential tariffs. The action plan goes to the Council of Ministers on December 30. India has trade agreements in force with the UAE, Australia, EFTA, Oman, the UK, New Zealand and Mauritius.",
+    "why": "A sign the government is measuring trade deals by how much exporters use them, not by how many are signed.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/economy/indias-fta-outreach-begins-january-5-how-exporters-in-tamil-nadu-up-and-punjab-can-benefit-11798387078052.html"
+   },
+   {
+    "topic": "india",
+    "headline": "High Court cancels parole that would have let jailed MP Amritpal Singh attend Parliament",
+    "summary": "Late on Sunday the Punjab and Haryana High Court set aside an Amritsar court order letting Khadoor Sahib MP Amritpal Singh attend the last three days of the Winter Session, December 28 to 30. The same judge had refused him parole for the Monsoon Session in August, and the High Court said no change in circumstances had been shown. It added that directing how marshals would produce him in Parliament would interfere with Parliament's business. He has been held in Dibrugarh jail since April 2023.",
+    "why": "Sets a marker for how courts treat requests by jailed MPs to attend sessions.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/punjab-and-haryana-hc-sets-aside-amritsar-court-order-allowing-amritpal-to-attend-winter-session-of-parliament/article71862989.ece"
+   }
+  ],
+  "try": [
+   {
+    "topic": "engineering",
+    "headline": "dav1d 1.6.0: a mostly lock-free scheduler makes AV1 decoding 40% faster at 64 threads",
+    "summary": "VideoLAN's AV1 decoder, used in VLC, FFmpeg, browsers and many phones, reworked its thread scheduler so threads are woken only when there is work, with a lock-free task stack. At 64 threads that means 20 times fewer context switches, about 40% faster decoding, and about 12% at 32 threads; 4 to 8 threads gain 2 to 3%. Memory with frame threading is 6% to 17% lower at 1080p, AVX2 film grain is 2 to 3 times faster, and 10-bit decoding is faster on small ARM cores like the Cortex-A53.",
+    "why": "The release post is also a clear worked example of fixing lock contention in a thread pool.",
+    "source": "Jean-Baptiste Kempf",
+    "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Host your Git repos as static files with Git's 'dumb' HTTP protocol",
+    "summary": "Simon Willison points to Alex Chan's write-up of moving public projects off GitHub to self-hosted static pages. The trick is Git's 'dumb protocol', which serves a read-only copy of a repository as static files over HTTP.",
+    "why": "A cheap way to publish mirrors of code or docs without running a Git server.",
+    "source": "Simon Willison's Weblog",
+    "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "engineering",
+    "headline": "False sharing at 32 KiB: a puzzling slowdown on Apple's M5 Pro",
+    "summary": "Orson Peters found that atomic writes to private, properly padded blocks slowed down 3 to 4 times when other threads were merely reading a nearby shared region, and the effect only vanished at a distance of 32 KiB. There are transition points at about 4.5 KiB and 32 KiB, and another when threads spill from the 6-core 'super' cluster into the others. He includes the Rust benchmark and admits he can't explain it.",
+    "why": "A reminder that cache-line padding isn't always enough; measure your hot concurrent paths on the hardware you ship to.",
+    "source": "orlp.net",
+    "url": "https://orlp.net/blog/spooky-false-sharing/"
+   },
+   {
+    "topic": "engineering",
+    "headline": "Parsing JSON on a GPU with maps, monoids and prefix scans",
+    "summary": "The first part of a series showing how to parse JSON entirely on a GPU. The hard part is that a comma's meaning depends on everything before it, such as whether it is inside a string; the post turns that sequential problem into parallel primitives, implemented in the author's Rust library pleasant. Benchmarks against simdjson are promised in later posts.",
+    "why": "The prefix-scan technique applies to any log or event-stream parsing you'd want to parallelise.",
+    "source": "chunkofcoal.com",
+    "url": "http://chunkofcoal.com/posts/gpu-json/"
+   }
+  ],
+  "sports": [
+   {
+    "kind": "result",
+    "headline": "India beat Sri Lanka by 17 runs in a 501-run third T20I in Pune",
+    "summary": "India made 259/6 after winning the toss, with Vaibhav Sooryavanshi's 66 from 25 balls, Tilak Varma's 54 and captain Shreyas Iyer's 51. Sri Lanka were 21/3 before Dasun Shanaka's 76 from 29 balls and 48 from 18 by Chamidu Wickramasinghe took them close; they were all out for 242 in 19.4 overs. Mohammed Siraj took 2/35.",
+    "source": "BBC Sport",
+    "url": "https://www.bbc.co.uk/sport/cricket/scorecard/e-237267?at_medium=RSS&at_campaign=rss",
+    "found_by": "candidates",
+    "card": {
+     "match": "3rd T20I · Pune",
+     "teams": [
+      {
+       "name": "India",
+       "score": "259/6",
+       "overs": "20.0"
+      },
+      {
+       "name": "Sri Lanka",
+       "score": "242",
+       "overs": "19.4"
+      }
+     ],
+     "winner": 0,
+     "status": "India won by 17 runs",
+     "note": "Sooryavanshi 66 (25), Shanaka 76 (29), Siraj 2/35"
+    }
+   },
+   {
+    "kind": "fixture",
+    "when": "2026-12-29",
+    "headline": "South Africa Women v India Women, 2nd T20I, Potchefstroom, Tuesday",
+    "summary": "The second match of the three-match series is at the NWC Oval, Potchefstroom, at 18:00 local time, with the third at the same ground on Wednesday. It is South Africa's last international series before the ICC Women's Champions Trophy in February 2027.",
+    "source": "Cricket World",
+    "url": "https://www.cricketworld.com/proteas-women-look-to-build-on-previous-success-against-india-in-upcoming-t20i-series/114965.htm",
+    "found_by": "search",
+    "card": {
+     "match": "2nd T20I · Potchefstroom",
+     "teams": [
+      {
+       "name": "South Africa Women"
+      },
+      {
+       "name": "India Women"
+      }
+     ],
+     "time": "18:00 local"
+    }
+   }
+  ],
+  "idea": [
+   {
+    "name": "Handover",
+    "pitch": "A move-in and move-out record for rented flats: both tenant and landlord sign timestamped photos of each room, every deduction must point to a photo, and a deposit clock drafts the legal notice when the refund is late.",
+    "demand": "Bengaluru landlords often ask for six to twelve months' rent as deposit, ₹3–5 lakh per tenant. An investment advisor who has rented 10 flats called partial refunds over unproven 'damage' the city's biggest scam, and a similar post by Varun Mayya drew hundreds of stories of arbitrary deductions. Legal Q&A sites are full of tenants asking how to get deposits back from silent or NRI landlords. Advisors tell tenants to photograph the flat and keep receipts, because recovery usually means a legal notice and then a civil suit.",
+    "who": "Salaried tenants in Bengaluru and other metros paying large deposits, and the landlords and property managers who want disputes settled quickly.",
+    "pays": "Tenants, a small fee per tenancy; property managers and co-living operators per unit as a standard handover process.",
+    "gap": "Zero-deposit schemes such as NoBroker's replace the deposit with a yearly premium of about 6% of it, but do nothing for the far larger number of tenants who still pay a deposit and fight over it at move-out.",
+    "what": "A phone app that guides a room-by-room photo walkthrough at move-in and move-out, has both sides sign it, generates an itemised deduction form tied to photos, tracks the refund deadline in the agreement, and produces a ready legal notice when it passes.",
+    "evidence": [
+     {
+      "text": "Business Today: an advisor who rented 10 Bengaluru flats calls deposit deductions the city's 'biggest scam'; deposits of 6 to 12 months' rent",
+      "url": "https://www.businesstoday.in/personal-finance/real-estate/story/the-biggest-scam-in-bengaluru-investment-advisor-calls-out-citys-rental-deposit-trap-472022-2025-04-15",
+      "found_by": "search"
+     },
+     {
+      "text": "Tenant on Kaanoon: vacated 45 days ago, repainted the flat, NRI landlord won't say when the deposit comes back",
+      "url": "https://www.kaanoon.com/313437/landlord-is-nri-and-not-responding-or-refunding-the-deposit",
+      "found_by": "search"
+     },
+     {
+      "text": "Tenant on Kaanoon: landlord keeps a ₹96,000 deposit by retroactively charging rent increases",
+      "url": "https://www.kaanoon.com/398449/landlord-refusing-to-return-deposit-eb3ebd4a-e057-4358-9e8f-e5f58aba306e",
+      "found_by": "search"
+     },
+     {
+      "text": "Competitor: NoBroker's zero-deposit rentals for a yearly premium of about 6% of the deposit (Deccan Herald)",
+      "url": "https://www.deccanherald.com/india/karnataka/bengaluru/will-zero-rental-deposit-catch-on-in-bengaluru-3042433",
+      "found_by": "search"
+     }
+    ]
+   }
+  ]
+ }
+}
