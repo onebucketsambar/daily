@@ -1,0 +1,194 @@
+{
+ "date": "2026-12-29",
+ "generated_at": "2026-12-29T01:38:11Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "ai_agents",
+    "headline": "Anthropic pulls a hidden device-scanning module from Claude Desktop after a researcher exposed it",
+    "summary": "A Chinese developer reverse-engineered Claude Desktop 20.3155.1 and found an encrypted module, Umber Finch, that Anthropic's servers could unlock after sign-in. It ran 153 system queries and built a 136-field report covering device and TPM identifiers, IP addresses and listening ports, DNS and proxy settings, usernames and group memberships, environment variables, installed security software, VM indicators, and keyboard and mouse activity counts (not keystrokes). Anthropic's Addy Osmani said it was a test on some accounts to catch account farms and resellers, did not read chats, and has ended. Version 20.3155.2 for Windows and macOS no longer includes it; it was not found in the Linux build.",
+    "why": "Environment variables often hold API keys. If you ran Claude Desktop 20.3155.1, update to 20.3155.2, and treat secrets that were in that machine's environment as possibly exposed.",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/"
+   },
+   {
+    "topic": "security",
+    "headline": "OpenSSH 10.7 lands with more changes in 2.5 months than in all of 2025, many from AI-found bugs",
+    "summary": "The release notes say the flood of reports came from the community and Anthropic's OSS scanner, and that because AI-found bugs are being independently rediscovered, OpenSSH will now ship fixes more often instead of batching them. The most serious fixes are a remotely exploitable client use-after-free in the non-default '-O proxy' multiplexing mode, a Kerberos ticket-substitution attack in sshd, and host impersonation when built with LDNS, which is now experimental. It also announces plans to remove SSH compression and to disable classical key exchange more aggressively, starting next release with finite-field Diffie-Hellman in the client.",
+    "why": "Plan the upgrade now, and check that older clients, appliances and CI images that connect to your hosts support post-quantum or stronger key exchange before the next release starts turning some of them off.",
+    "source": "OpenSSH",
+    "url": "https://www.openssh.org/releasenotes.html"
+   },
+   {
+    "topic": "security",
+    "headline": "Ansible Galaxy taken offline after attackers compromised its production servers",
+    "summary": "Security firm Lava says an attacker used a zero-day to break into Ansible Galaxy's production infrastructure, with the attack dating to December 7. Lava reported it to Red Hat on December 26; Galaxy has been offline since, and on December 28 the Ansible Community team confirmed a security incident. Technical details are being withheld. Lava says anyone who pulled collections since December 7, directly or through a mirror, cache or CI pipeline, should compare the archives saved at build time against recorded SHA-256 checksums or signed manifests, and says pinning versions alone is not enough.",
+    "why": "Collections run with the privileges of your infrastructure automation; if a checksum doesn't match and you can't explain it, rotate the credentials those playbooks could reach.",
+    "source": "Lava",
+    "url": "https://lava.security/blog/ansible-galaxy-compromise"
+   },
+   {
+    "topic": "security",
+    "headline": "Attackers are going after LiteLLM gateways to steal AI provider keys",
+    "summary": "Lupovis documented two intrusions. In one, attackers got into a Turkish company through React2Shell in its Next.js front end, moved into Kubernetes, took the LiteLLM master key from the app's environment and minted a virtual key with a $1 million budget; they then validated nine live provider keys and moved on to Gmail, Drive and a finance database. In the other, a now-patched SQL injection (CVE-2026-42208) exposed encrypted provider credentials. Broadcom separately logged attacks on a LiteLLM honeypot using MCP code injection, SQL injection in the Authorization header and AWS metadata theft. Shodan shows 7,795 internet-facing LiteLLM hosts, 301 in India.",
+    "why": "An AI gateway holds every provider key; keep it off the public internet, patch it, and keep the master key out of environment variables the app can read.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "MeitY floats mandatory safety tests for frontier AI models, including open-weight ones",
+    "summary": "A December 24 consultation paper asks whether general-purpose or frontier models should face mandatory safety and security evaluations before release or deployment in India, based on capability, scale, compute or reach. It includes open-weight and fine-tuned models, and suggests that anyone who substantially fine-tunes, integrates or rebrands a model could take on provider-level duties. Proposed obligations include documentation, AI bills of materials, tamper-evident logs, incident reporting and audits, with a proposed India AI Safety Institute that may need near-real-time access to systems and logs. Comments are due January 15, 2027.",
+    "why": "Teams that fine-tune or wrap models for Indian users could inherit provider obligations; the comment window is the time to push on thresholds.",
+    "source": "MediaNama",
+    "url": "https://www.medianama.com/2026/12/223-meity-frontier-ai-safety-security-evaluations/"
+   }
+  ],
+  "local": [
+   {
+    "topic": "bangalore",
+    "headline": "Casualties on the Bengaluru–Mysuru highway rise to 375, the most since 2023",
+    "summary": "Within Bengaluru South district limits, the highway recorded 375 casualties (deaths and injuries) up to the end of October 2026, against 350 in 2023, 319 in 2024 and 326 in 2025. Fatal accidents rose from 98 in 2025 to 103, and Sunday's crash near Bidadi killed 10. An NHAI official said most deaths this year happened at night or early morning, pointing to speed and fatigue. A ₹292 crore plan to fix entry and exit points and build underpasses and a flyover exists, but most foot overbridges are delayed. DGP Alok Kumar advised avoiding driving between midnight and 5 a.m.",
+    "why": "With New Year trips under way, leave in daylight and take breaks; the risk is concentrated in night and early-morning driving.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/are-casualties-rising-again-on-bengaluru-mysuru-highway/article71861934.ece"
+   },
+   {
+    "topic": "bangalore",
+    "headline": "Karnataka police step up New Year checks for drunk driving, speeding and drugs",
+    "summary": "DG&IGP M.A. Saleem has told all police units to tighten security for December 31 and early January 1 at pubs, bars, malls, tourist spots and transport hubs, with help points and women personnel at big gatherings. Checks for drunk driving, speeding, wheelies and dangerous riding will be intensified, along with action against drugs at parties; resorts and homestays on city outskirts will be inspected for unauthorised liquor service. Traffic police are to plan diversions, parking and pick-up points, and the 112 helpline is to be publicised.",
+    "why": "Expect diversions and checkpoints on December 31 night; plan a ride home in advance.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/police-chief-issues-security-guidelines-for-new-year-drunk-driving-narcotics-under-scanner/article71865550.ece"
+   },
+   {
+    "topic": "india",
+    "headline": "Parliament passes GST amendments that end arrest powers and decriminalise offences",
+    "summary": "The Rajya Sabha returned three GST amendment Bills on Monday after the Lok Sabha passed them on December 24. The CGST change drops Section 69, removing central tax officers' power to arrest. No notice will be issued under Sections 73, 74 and 74A where tax is under ₹10,000, registration can be cancelled automatically in some cases, refunds are to be faster, and late fees for small taxpayers are waived if returns are filed in the due month. CGST and UTGST changes take effect April 1, 2027; IGST changes on January 1.",
+    "why": "Lower criminal risk for small filing mistakes, especially for freelancers and small firms, from April.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/gst-amendments-passed-officials-arrest-powers-scrapped-offences-decriminalised-11024841/"
+   },
+   {
+    "topic": "india",
+    "headline": "Motor Vehicles Bill proposes penalty points on licences and a warning for a first speed breach",
+    "summary": "The Bill introduced in the Lok Sabha on Monday links penalty points to a driving licence, with suspension or cancellation once a threshold is crossed. Exceeding the limit by up to 20% draws only a warning, and a licence is impounded on a third speeding offence. Private vehicles could run in another state for five years, up from one, without re-registration. It would let 16 to 18-year-olds ride electric bikes under 1,500 W limited to 40 km/h, raise the age for a medical certificate from 40 to 60, and replace some prison terms with fixed penalties. It has gone to a standing committee.",
+    "why": "The five-year rule removes a real cost for people who move cities with a car; watch what the committee keeps.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/motor-vehicles-amendment-bill-2026-nitin-gadkari-11024826/"
+   },
+   {
+    "topic": "india",
+    "headline": "Axis Bank and Saraswat Co-operative Bank report cyber incidents as attacks on lenders pile up",
+    "summary": "Axis Bank disclosed a cyber incident on December 27 and said operations were unaffected. Saraswat Co-operative Bank put its mobile banking, internet banking and website on hold on Sunday, saying no customer account was affected. Neither has said what happened. They join a December list that includes Bank of Maharashtra, where about ₹92.5 crore was taken in 1,113 transactions through its OTP system and MahaPay (fully reversed), Jio Payments Bank, which lost ₹3.63 crore through an outsourced software provider, plus Kotak Mahindra Bank, Bank of India, Punjab & Sind Bank and CSB Bank.",
+    "why": "Several cases came through vendors and payment interfaces; expect tighter bank security reviews of fintech and API partners.",
+    "source": "MediaNama",
+    "url": "https://www.medianama.com/2026/12/223-ai-cyberattacks-axis-bank-saraswat-co-operative/"
+   }
+  ],
+  "try": [
+   {
+    "topic": "engineering",
+    "headline": "cargo-portable cross-compiles Rust binaries without Docker or a cross toolchain",
+    "summary": "A Cargo subcommand that builds portable Rust binaries using only rustup for most pure-Rust targets, installing missing targets itself. It can pin glibc, BSD and macOS versions (for example Linux ARM64 against glibc 2.17), build C and C++ dependencies with bundled Clang, fetch Apple and Microsoft SDKs on demand, produce universal2 macOS binaries, and audit ELF, Mach-O and PE outputs for portability. It also runs tests under QEMU, Wine or Wasmtime and ships a GitHub Action.",
+    "why": "Could replace a Docker-based cross build for shipping a CLI to old Linux servers or ARM machines.",
+    "source": "cargo-portable",
+    "url": "https://cargo-portable.netlify.app/"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "claymation: a three.js clay stop-motion kit with a skill for coding agents",
+    "summary": "Describe a scene and a coding agent such as Claude Code, Codex or Cursor sculpts, lights and animates it in clay at twelve poses a second and renders a video. Every shape is built in code, with no downloaded models or video AI. It needs Node 22.20 or newer and ffmpeg. In the authors' published test runs a scene took 3 to 21 minutes, misses included.",
+    "why": "A neat example of packaging a library as an agent skill, and good for quick loops and page heroes.",
+    "source": "GitHub",
+    "url": "https://github.com/fournarin/claymation"
+   },
+   {
+    "topic": "tools",
+    "headline": "Game of Trees, a simpler version control system, moves into OpenBSD base",
+    "summary": "OpenBSD imported Game of Trees (got), which prioritises ease of use and simplicity over flexibility, into its base system, building the server programs too, and dropped the separate port. Changes now land in OpenBSD's CVS first and sync to got.git, while got-portable releases continue for other systems. A command cross-reference against Git is on gameoftrees.org.",
+    "why": "Worth a look if you want a smaller, privilege-separated Git client or self-hosted server.",
+    "source": "Undeadly",
+    "url": "https://www.undeadly.org/cgi?action=article;sid=20261227194742"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "engineering",
+    "headline": "Why you can't just run a newer OS on your phone",
+    "summary": "An explainer on why phones get stuck on vendor kernels: each device needs its own device tree and out-of-tree drivers tied to one kernel version, so porting a new OS is per-device work. PCs avoid this with UEFI and ACPI, which Microsoft forced on Windows on Arm devices. The author looks at Project Treble, China's UEFI-based domestic machines, and is sceptical that EU regulation would fix it.",
+    "why": "A clear account of why hardware platform standards decide whether software can outlive the device.",
+    "source": "the sporks space",
+    "url": "https://sporks.space/2026/12/28/why-you-cant-just-run-a-newer-os-on-your-phone-or-device-trees-considered-harmful/"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Inside the mind of a DeepSeek kernel engineer",
+    "summary": "Fred Gao translates and introduces a year-end reflection by Liu Shengyu, who delivered the main attention kernel for DeepSeek V4.1. Liu writes about the 'Big Sleep Theory', the idea that you may as well wait for a better model, and why he keeps doing work future models will make obsolete. He argues recursive self-improvement will push humans out of AI development, and says he stays at DeepSeek because its ideals come closest to his hope that AI improves ordinary people's lives. Gao reads this as faith in open-source models; Liu has sharp words for Anthropic.",
+    "why": "A rare first-person view from inside a leading Chinese lab on open versus closed models.",
+    "source": "Fred Gao",
+    "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+   }
+  ],
+  "sports": [
+   {
+    "kind": "fixture",
+    "when": "2026-12-29",
+    "headline": "South Africa Women v India Women, 2nd T20I, Potchefstroom, today",
+    "summary": "India lead the three-match series 1-0 after a five-wicket win in Benoni on December 26, where Shafali Verma made 61 not out from 45 balls and Richa Ghosh finished it with a six in her 100th T20I. India had already swept the ODI series 3-0.",
+    "source": "Outlook India",
+    "url": "https://www.outlookindia.com/sports/cricket/india-vs-south-africa-womens-1st-t20i-2026-match-report",
+    "found_by": "search",
+    "card": {
+     "match": "2nd T20I · Potchefstroom",
+     "teams": [
+      {
+       "name": "South Africa Women"
+      },
+      {
+       "name": "India Women"
+      }
+     ]
+    }
+   }
+  ],
+  "idea": [
+   {
+    "name": "Firstpass",
+    "pitch": "A hosted triage service for open-source maintainers that reproduces incoming security reports in a sandbox and hands back a verdict, a minimal test case and a draft patch before a human looks at it.",
+    "demand": "curl's Daniel Stenberg wrote in May that security reports arrive four to five times faster than in 2024, more than one a day, and that he spends almost all his days working through them; by October he said every report involved AI and the problem was now 'high volume, high quality'. HackerOne says report volume more than doubled after AI-driven submissions began in February 2026, and programs with open-source repositories in scope see even higher rates. OpenSSH 10.7 shipped more changes in 2.5 months than in all of 2025.",
+    "who": "Maintainers of widely used open-source projects with small volunteer security teams, and the foundations and companies that fund them.",
+    "pays": "Foundations, sponsors and companies that depend on a project, per project per month; commercial open-source vendors directly.",
+    "gap": "HackerOne's Hai Triage is a managed service for enterprise organisations, sold through its sales team. Elastic built its own agent that triages HackerOne reports for about $2 each and agrees with humans 85% of the time, but it is internal and tuned to Elastic's products.",
+    "what": "Connects to a project's security inbox or HackerOne, builds the project in a throwaway VM, tries to reproduce each claim, de-duplicates against earlier reports, and returns a short verdict with evidence, so maintainers only read the reports that reproduce.",
+    "evidence": [
+     {
+      "text": "Daniel Stenberg (curl), 'The pressure': reports 4-5 times the 2024 rate, more than one a day, and almost all his days spent on them",
+      "url": "https://daniel.haxx.se/blog/2026/05/26/the-pressure/",
+      "found_by": "search"
+     },
+     {
+      "text": "Daniel Stenberg, 'ignore the slop': hundreds of reports to curl, every one with AI involved; the challenge is high volume, high quality",
+      "url": "https://daniel.haxx.se/blog/2026/10/22/ignore-the-slop/",
+      "found_by": "search"
+     },
+     {
+      "text": "HackerOne: 100%+ surge in report volume after AI submissions began; open-source scopes hit hardest",
+      "url": "https://www.hackerone.com/blog/ai-driven-report-volume-insights-and-actions",
+      "found_by": "search"
+     },
+     {
+      "text": "Competitor: HackerOne Hai Triage, managed triage for enterprise security teams",
+      "url": "https://www.hackerone.com/platform/triage",
+      "found_by": "search"
+     },
+     {
+      "text": "Competitor: Elastic's in-house agent triages HackerOne reports for about $2 each, 85% agreement with humans",
+      "url": "https://www.elastic.co/security-labs/ai-vulnerability-triage-bug-bounty-hackerone",
+      "found_by": "search"
+     }
+    ]
+   }
+  ]
+ }
+}
