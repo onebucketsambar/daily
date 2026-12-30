@@ -1,0 +1,187 @@
+{
+ "date": "2026-12-30",
+ "generated_at": "2026-12-30T01:34:03Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "security",
+    "headline": "ConfusedTCP: a remote Linux kernel memory-corruption bug on default configs since v3.6, with no fix yet for 6.12, 6.6 or 6.1",
+    "summary": "The IPv4 ICMP error handler doesn't check whether the socket it finds is IPv6, so a forged 'fragmentation needed' error can plant an IPv4 route in an IPv6 socket and corrupt kernel memory. It is remote and unauthenticated against servers running both IPv4 and IPv6. The default-config route needs about 2^29 SYN-cookie guesses (40 GB of traffic); a test VM running nginx on Ubuntu 24.04 panicked after 48 minutes. The researcher reports code execution only in the lab, with KASLR disabled. Fixed in 7.4, 7.3.11 and 6.18.71; stable 6.12, 6.6 and 6.1 had no patch as of December 29.",
+    "why": "The researcher's lab exploit ran on a Debian 13 cloud kernel (6.12). Until your distro ships a fix, apply the posted iptables rule that drops ICMPv4 unreachables quoting 127.0.0.6, in every network namespace that has a reachable IPv4 address, and reapply it after reboots.",
+    "source": "oss-security (Openwall)",
+    "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
+   },
+   {
+    "topic": "security",
+    "headline": "A glibc bug gives local users root through su, before any password prompt",
+    "summary": "CVE-2026-136270: gettext honoured the OUTPUT_CHARSET environment variable inside setuid programs, and a UTF-7 null-termination flaw then let translated text be used as an fprintf format string. It needs glibc with the 2.32 and 2.33 changes (including RHEL 8 and Debian 11 backports) and at least one installed translation. The researchers exploited Debian 11 to 13, Ubuntu 20.04 to 26.04 desktop, Amazon Linux 2023, RHEL 8 and 9, Fedora, Arch and openSUSE. Alpine and other musl systems are not affected, nor are most container images, though the official postgres and postgis images were. Fixes were released on December 8.",
+    "why": "Any shared box, CI runner or desktop with a language pack is exposed to anyone who has a shell on it. Update glibc through your distro's package manager.",
+    "source": "Wakefield",
+    "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Google says attackers copied code for two Gemini 4 models from a testing environment",
+    "summary": "On December 24 and 25 an attacker abused a vulnerability involving an employee credential to get into a standalone cloud testing environment hosting Gemini models, and took copies of code for Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it has seen no sign of model tampering, insider involvement, or access to customer, user or training data, or to other models. It has not named the attacker and is working with law enforcement. The post is signed by Heather Adkins and Google Cloud CISO Chris Betz.",
+    "why": "Even a frontier lab lost model code through one employee credential in a side environment. That is the same weak point to check in your own test and staging setups.",
+    "source": "Google",
+    "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment"
+   },
+   {
+    "topic": "security",
+    "headline": "Ansible Galaxy attackers went after users' GitHub OAuth tokens; revoke the Galaxy app now",
+    "summary": "StepSecurity's analysis says 14 malicious collections, including exfilprobe and exfilpoc, were uploaded from one namespace on December 7 and ran on Galaxy's own servers through the import worker's ansible-doc step. The final payload used the import worker's database credentials to read users' GitHub OAuth tokens and the administrator's password hash. Nothing yet confirms that any token was taken or used. Galaxy is still offline, and Red Hat has turned off the ansible-doc setting but has not published a root cause.",
+    "why": "Revoke 'Ansible Galaxy' under GitHub's Authorized OAuth Apps and rotate any Galaxy publishing token. If you run galaxy_ng or Private Automation Hub, set run_ansible_doc = False.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html"
+   },
+   {
+    "topic": "security",
+    "headline": "Citrix says an attacker stole customer data and stored credentials from its Endpoint Management cloud",
+    "summary": "The attacker used CVE-2026-90436, a flaw in the outdated Apache Axis 1.4 that the hosted service ran, 36 days after CISA listed it as exploited. Depending on the customer, stolen data includes user names, emails and phone numbers, device location history, directory and gateway settings, and the credentials, tokens, certificates and keys stored in the service. Citrix says to treat all of them as exposed, even if you weren't contacted. It has not said how many organisations are affected.",
+    "why": "If your company manages laptops or phones with Citrix Endpoint Management, rotate the Entra ID/LDAP bind credentials and Wi-Fi and VPN passwords pushed through it, along with Apple tokens and the APNs certificate.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+   }
+  ],
+  "local": [
+   {
+    "topic": "bangalore",
+    "headline": "Quarry and crusher strike, now two weeks old, is slowing Bengaluru roadworks and construction",
+    "summary": "The indefinite strike was on its 13th day on December 29, and the owners' federation says it will continue until the government addresses the heavy penalty notices issued under the One-Time Settlement scheme. Shortages of jelly stones and M-sand have slowed roadworks in Bengaluru and stopped several construction projects. Owners say penalties run from ₹10 crore to ₹40 crore. The Mines and Geology Department says 2,146 of its 2,444 notices are under ₹5 crore, that material is still moving, and that the High Court upheld the survey-based assessment on December 8.",
+    "why": "If you are building or renovating, expect delays and higher prices for aggregate until this is settled.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/karnataka-no-end-to-crushers-strike-construction-and-civil-works-affected/article71869039.ece"
+   },
+   {
+    "topic": "bangalore",
+    "headline": "BMTC will run late buses from M.G. Road and Brigade Road on New Year's Eve",
+    "summary": "Special services will run between 11 p.m. on December 31 and 2 a.m. on January 1, as traffic requires, to areas including Electronic City, Jigani, Sarjapura, Kengeri, Nelamangala, Yelahanka, Hoskote, Kadugodi, Banashankari and Koramangala. Extra buses will also leave major stations and junctions, including Kempegowda Bus Station, K.R. Market, Shivajinagar, Hebbal and Central Silk Board.",
+    "why": "BMTC says the aim is an affordable way home from the M.G. Road and Brigade Road celebrations.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/bmtc-to-operate-special-bus-services-for-new-year-celebrations-in-bengaluru/article71869971.ece"
+   },
+   {
+    "topic": "india",
+    "headline": "Parliament passes the Railways (Amendment) Bill after a four-hour Lok Sabha debate",
+    "summary": "The Bill, passed by the Rajya Sabha on Monday, gives high-speed corridors a legal framework and lets the RPF register FIRs and investigate. It also lets the Centre hand probes into deliberate train wrecking to the NIA. The Opposition said it opens the door to privatisation, overrides state police and gives the government a 'blank cheque' to notify any part of the railway; MPs including the DMK's T M Selvaganapathi asked for it to go to a Standing Committee. Ashwini Vaishnaw said there is 'no question of the privatisation of railways'. The Speaker told the government that bringing Bills by circulation without giving MPs time to read them was not good practice.",
+    "why": "The Opposition says the law shifts policing and investigation on the railways from state police to the Centre, which Vaishnaw denies.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/railways-amendment-bill-2026-lok-sabha-passed-ashwini-vaishnaw-11026276/"
+   },
+   {
+    "topic": "india",
+    "headline": "Five drought-hit states, Karnataka among them, seek ₹78,566 crore from the national disaster fund",
+    "summary": "Six states declared drought in 2026, and all but Gujarat have asked for NDRF aid: Maharashtra ₹30,221 crore, Karnataka ₹22,400 crore, Telangana ₹20,046 crore, Rajasthan ₹4,025 crore and Andhra Pradesh ₹1,874 crore. Karnataka has 226 drought-hit taluks in 31 districts and 57.94 lakh hectares of affected crops. A central team visited the state in October, and a high-level committee still has to decide the amounts.",
+    "why": "The size of the central payout will shape Karnataka's farm relief and its finances going into 2027.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/drought-relief-five-states-ndrf-assistance-11026060/"
+   }
+  ],
+  "try": [
+   {
+    "topic": "tools",
+    "headline": "Stem Fission: Meta's MIT-licensed model that splits a song into vocals, drums, bass and other",
+    "summary": "Install it with `uv tool install --python 3.12 git+https://github.com/facebookresearch/stem-fission`, then run `stem-fission song.wav` to get 32-bit float WAV stems. The default v1-Large model has 1,034M parameters and needs about 7 GB of VRAM. v1-Small (444M, about 4 GB) runs about 40 times faster. A separate model removes reverb from isolated vocals. Code and weights are MIT-licensed, and the README says listeners rate its output about as highly as the real stems.",
+    "why": "It's a free, local, commercially usable alternative to paid stem-splitting services; a GPU is strongly recommended.",
+    "source": "GitHub (Meta Research)",
+    "url": "https://github.com/facebookresearch/stem-fission"
+   },
+   {
+    "topic": "tools",
+    "headline": "Kanti TTS: an English text-to-speech voice in 254 KB, engine included",
+    "summary": "Kanti Tiny is plain C99, compiles to WebAssembly, needs about 0.5 MB of RAM and outputs 24 kHz mono. It targets ESP32-S3-class chips, where it is estimated to need about 0.56 to 0.97 seconds of work per second of speech. Build it with `make kanti` and run `./kanti \"Your coffee is ready.\" kanti.wav`, or use `pip install kanti-tts` or `npm install kanti-tts`. It is Apache-2.0 and English only. A larger 5.4 MB Kanti Small voice is promised with open weights.",
+    "why": "It's a good fit for offline voice prompts in a device, CLI or browser extension, without a cloud TTS bill or a large model.",
+    "source": "Kanti AI",
+    "url": "https://kantiai.com/"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "engineering",
+    "headline": "The next wave of software innovation will come from removing layers",
+    "summary": "Sergey Tselovalnikov argues that we stacked abstractions because human brains needed them, and that coding agents make it cheap to skip a layer or write a bespoke one. He starts with a few-line Spring Boot endpoint that depends on JPA, Hibernate, the JVM and the query optimiser. His examples of the shift are Redis swapping big libraries for tailored code, GitHub moving its Copilot runtime from Node to Rust, Bazel's planned move to Rust, and Amazon's formally proven assembly crypto. He is careful about how far down most apps should go.",
+    "why": "It's a useful way to decide when to let an agent write the specific code instead of adding another framework.",
+    "source": "serce.me",
+    "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers"
+   },
+   {
+    "topic": "adtech",
+    "headline": "2026 was ad tech's 'everything must go' year for deals",
+    "summary": "AdExchanger's month-by-month review of the year's ad tech and mar tech deals: Publicis buying LiveRamp for $2.2 billion, Fox buying Roku for $22 billion, Nielsen buying DoubleVerify for $2.15 billion and AppLovin's $1.5 billion offer for Criteo. LUMA's Terry Kawaja calls them 'capitulation' deals, done far below peak valuations because buyers can't tell which business models will survive the next AI model. LUMA counted 264 deals through early December, down 11% from 2025, and expects decisioning and GEO/AEO to drive deals in 2027.",
+    "why": "It shows who now owns the identity, measurement and CTV pieces that a DSP depends on.",
+    "source": "AdExchanger",
+    "url": "https://www.adexchanger.com/investment/2026-was-ad-techs-everything-must-go-year-for-deals/"
+   }
+  ],
+  "sports": [
+   {
+    "kind": "result",
+    "headline": "Kapp's 71 helps South Africa beat India Women by 29 runs and level the T20I series",
+    "summary": "India chose to bowl at Senwes Park, Potchefstroom. Marizanne Kapp made 71 off 39 balls, reaching fifty in 29, and South Africa posted 179/6. India were 81/4 at halfway, after losing Harmanpreet Kaur and Jemimah Rodrigues in the ninth over, and finished on 150/9. Kapp also took 2/32. The series is 1-1.",
+    "source": "Cricket World",
+    "url": "https://www.cricketworld.com/south-africa-women-vs-india-women-2nd-t20i-kapp-guides-south-africa-to-29-run-win-to-level-series-1-1/115016.htm",
+    "found_by": "search",
+    "card": {
+     "match": "2nd T20I · Potchefstroom",
+     "teams": [
+      {"name": "South Africa Women", "score": "179/6", "overs": "20"},
+      {"name": "India Women", "score": "150/9", "overs": "20"}
+     ],
+     "winner": 0,
+     "status": "South Africa Women won by 29 runs",
+     "note": "Kapp 71 (39) and 2/32"
+    }
+   },
+   {
+    "kind": "fixture",
+    "when": "2026-12-30",
+    "headline": "South Africa Women v India Women, 3rd T20I and series decider, Potchefstroom, today",
+    "summary": "With the series level at 1-1, the decider is at the same ground and the same time as the second match.",
+    "source": "Cricket World",
+    "url": "https://www.cricketworld.com/south-africa-women-vs-india-women-2nd-t20i-kapp-guides-south-africa-to-29-run-win-to-level-series-1-1/115016.htm",
+    "found_by": "search",
+    "card": {
+     "match": "3rd T20I · Potchefstroom",
+     "teams": [
+      {"name": "South Africa Women"},
+      {"name": "India Women"}
+     ]
+    }
+   }
+  ],
+  "idea": [
+   {
+    "name": "Blast Radius",
+    "pitch": "A standing inventory of which credentials live inside which vendor, so when a vendor announces a breach you get the exact list of keys to rotate, who owns each one, and confirmation that each has been rotated.",
+    "demand": "Every vendor breach ends with the same instruction: rotate everything you stored with us. This week Citrix told Endpoint Management customers to treat every credential and key in the service as exposed, and Mistral told Vibe users to rotate any secrets that may have been in their sandboxes. In CircleCI's 2023 incident thread, a security team with 'hundreds of repos' asked for a script to find every secret in their org because it was 'difficult to ensure we have rotated everything'. Another user asked for a tool to dump everything configured, rotate it, then run again to check, and users ended up writing and sharing their own scripts.",
+    "who": "Security and platform teams at companies with dozens of SaaS, CI and cloud vendors holding their secrets.",
+    "pays": "The security team, as a per-seat or per-connected-vendor subscription; incident-response firms could resell it.",
+    "gap": "Slancio offers per-breach rotation guides, a browser tool where you paste one project's variables to sort keys by urgency, and email alerts when a provider has an incident. It doesn't keep a connected, org-wide inventory or track rotation. Community scripts such as circleci-list-credentials cover a single vendor and were written in the middle of an incident.",
+    "what": "Read-only connectors to CI systems, secret managers, MDM and SaaS admin APIs record the name, location and owner of each credential, never its value. When a breach notice names a vendor, it opens a rotation checklist with owners and revoke links, then re-scans until the old credentials are gone.",
+    "evidence": [
+     {
+      "text": "CircleCI incident thread: a security team with hundreds of repos asks for a script to identify all secrets, saying it's hard to be sure everything is rotated",
+      "url": "https://discuss.circleci.com/t/circleci-security-alert-rotate-any-secrets-stored-in-circleci/46479/22",
+      "found_by": "search"
+     },
+     {
+      "text": "Same thread: a user with many repositories asks for a tool to dump everything configured, rotate, then run again to confirm",
+      "url": "https://discuss.circleci.com/t/circleci-security-alert-rotate-any-secrets-stored-in-circleci/46479/35",
+      "found_by": "search"
+     },
+     {
+      "text": "Mistral asks Vibe sandbox users to revoke or rotate any secrets that may have been in their sandboxes (BleepingComputer)",
+      "url": "https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/",
+      "found_by": "search"
+     },
+     {
+      "text": "Competitor: Slancio, per-breach 'what to rotate' pages with a paste-in key sorter and incident email alerts",
+      "url": "https://slancio.io/breaches/circleci-january-2023/",
+      "found_by": "search"
+     }
+    ]
+   }
+  ]
+ }
+}

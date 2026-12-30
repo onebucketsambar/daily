@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Idea — 30 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Wednesday, 30 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-30.html#dayidea">Full issue · Wednesday, 30 December 2026</a></p><div class="solo"><section id="dayidea" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Idea</p><h3>Blast Radius</h3><p class="pitch">A standing inventory of which credentials live inside which vendor, so when a vendor announces a breach you get the exact list of keys to rotate, who owns each one, and confirmation that each has been rotated.</p><dl><dt>Demand</dt><dd>Every vendor breach ends with the same instruction: rotate everything you stored with us. This week Citrix told Endpoint Management customers to treat every credential and key in the service as exposed, and Mistral told Vibe users to rotate any secrets that may have been in their sandboxes. In CircleCI&#x27;s 2023 incident thread, a security team with &#x27;hundreds of repos&#x27; asked for a script to find every secret in their org because it was &#x27;difficult to ensure we have rotated everything&#x27;. Another user asked for a tool to dump everything configured, rotate it, then run again to check, and users ended up writing and sharing their own scripts.</dd><dt>Evidence</dt><dd><ul class="ev"><li><a href="https://discuss.circleci.com/t/circleci-security-alert-rotate-any-secrets-stored-in-circleci/46479/22">CircleCI incident thread: a security team with hundreds of repos asks for a script to identify all secrets, saying it&#x27;s hard to be sure everything is rotated ↗</a></li><li><a href="https://discuss.circleci.com/t/circleci-security-alert-rotate-any-secrets-stored-in-circleci/46479/35">Same thread: a user with many repositories asks for a tool to dump everything configured, rotate, then run again to confirm ↗</a></li><li><a href="https://www.bleepingcomputer.com/news/security/mistral-ai-urges-vibe-sandbox-users-to-rotate-creds-after-breach/">Mistral asks Vibe sandbox users to revoke or rotate any secrets that may have been in their sandboxes (BleepingComputer) ↗</a></li><li><a href="https://slancio.io/breaches/circleci-january-2023/">Competitor: Slancio, per-breach &#x27;what to rotate&#x27; pages with a paste-in key sorter and incident email alerts ↗</a></li></ul></dd><dt>Who it's for</dt><dd>Security and platform teams at companies with dozens of SaaS, CI and cloud vendors holding their secrets.</dd><dt>Who pays</dt><dd>The security team, as a per-seat or per-connected-vendor subscription; incident-response firms could resell it.</dd><dt>Competition</dt><dd>Slancio offers per-breach rotation guides, a browser tool where you paste one project&#x27;s variables to sort keys by urgency, and email alerts when a provider has an incident. It doesn&#x27;t keep a connected, org-wide inventory or track rotation. Community scripts such as circleci-list-credentials cover a single vendor and were written in the middle of an incident.</dd><dt>MVP</dt><dd>Read-only connectors to CI systems, secret managers, MDM and SaaS admin APIs record the name, location and owner of each credential, never its value. When a breach notice names a vendor, it opens a rotation checklist with owners and revoke links, then re-scans until the old credentials are gone.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written at 07:04 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>
