@@ -42,8 +42,9 @@ def test_fixture_needs_when():
     assert any("when" in e for e in errs(lambda d: d["sections"]["sports"][0].pop("when")))
 
 
-def test_idea_needs_evidence():
-    assert any("evidence" in e for e in errs(lambda d: d["sections"]["idea"][0].update(evidence=[])))
+def test_idea_evidence_is_optional_but_checked():
+    assert not errs(lambda d: d["sections"]["idea"][0].update(evidence=[]))
+    assert any("evidence" in e for e in errs(lambda d: d["sections"]["idea"][0].update(evidence=[{"url": "https://x.test/"}])))
 
 
 def test_max_per_source_by_host():

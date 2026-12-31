@@ -11,7 +11,7 @@ import urllib.request
 from daily import ROOT, config
 
 PROSE = {"must_know": ("summary", "why"), "local": ("summary", "why"), "try": ("summary", "why"), "reads": ("summary", "why"),
-         "sports": ("summary",), "idea": ("pitch", "demand", "who", "pays", "gap", "what")}
+         "sports": ("summary",), "idea": ("pitch", "fit", "what", "first_weekend", "demand", "who", "pays", "gap")}
 
 PROMPT = """You edit a morning news digest for this reader: {reader}
 Rewrite each text to be clearer, tighter and more alive, like a sharp colleague talking.

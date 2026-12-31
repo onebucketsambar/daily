@@ -7,24 +7,36 @@ site:
 reader: >
   Experienced software engineer in India, working in ad tech (a DSP) and
   building AI agents; Scala, TypeScript, Python. India-first coverage.
-  Wants a 5-minute read.
+  Wants a 5-minute read: about 800 words in the whole issue.
 
 sections:                 # order = page order; remove a block to turn it off
-  must_know: {max: 5}
+  must_know:
+    max: 3
+    focus: >
+      The few stories that change what the reader knows or does today. A mix of subjects: at most one
+      security incident, and only if it touches something the reader uses or India, or needs action.
   local:
-    max: 5
+    max: 4
     focus: >
       Bangalore first, then India. Up to 2 Bangalore stories that affect living in the city: civic issues,
-      metro and traffic, water, power, weather, safety, city and state decisions. Then up to 3 national
+      metro and traffic, water, power, weather, safety, city and state decisions. Then up to 2 national
       stories: politics, policy, the economy, courts. Facts and stakes, no spin.
   try:
-    max: 3
+    max: 2
     focus: >
       Tools of any kind worth trying this week, not only the reader's languages. New and interesting
       developer tools, terminal and agent tools (like Herdr), editors, CLIs, apps, services, languages,
       hardware. Prefer something new or newly notable over a familiar library's point release.
-  reads:     {max: 2}
-  idea:      {max: 1}
+  reads:
+    max: 2
+    focus: >
+      Pieces worth 10 minutes. At most one about software; the other from anywhere: science, history,
+      economics, design, a good profile or essay. Nothing about ad tech: that is the reader's day job.
+  idea:
+    max: 1
+    focus: >
+      A small, cool project the reader could build for themselves: a CLI tool, a game, or something for their own
+      life. Weekend-sized, fun to make, not a startup, not a tool for companies, not a reaction to the day's news.
   sports:
     max: 3
     focus: India men's and women's teams, IPL, WPL. Results, upcoming fixtures, one story.

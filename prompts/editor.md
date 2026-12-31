@@ -30,11 +30,11 @@ and sports fixtures, described below.
 Read `config.yaml`. It holds the reader, the sections, their limits, the topics and the rules. Then read the candidates.
 - For each section in `config.yaml`, choose up to its `max` items. Fewer, better items beat a full quota, and you can leave
   a section out if nothing earns a place in it.
-  - **must_know**: what this reader would be embarrassed not to know.
+  - **must_know**: follow `sections.must_know.focus`. Never two stories on the same subject.
   - **local**: follow `sections.local.focus`. Bangalore items get topic `bangalore`, national ones `india`.
     A story in local is not repeated in must_know.
   - **try**: follow `sections.try.focus`: something concrete to try this week.
-  - **reads**: long or deep pieces worth 10 minutes.
+  - **reads**: follow `sections.reads.focus`.
   - **sports**: follow `sections.sports.focus`. For fixtures, if no candidate lists them, you may web-search,
     and those items get `"found_by": "search"`.
     Give every result and fixture a `card`, which the site draws as a scoreboard:
@@ -47,16 +47,23 @@ Read `config.yaml`. It holds the reader, the sections, their limits, the topics 
     - For a fixture, give only team names, plus `"time": "19:00 IST"` when the page gives the start time.
     - A story gets no card. When you can't read the exact scores on a page, leave the card out: the item still
       shows as text.
-  - **idea**: one product idea that real people clearly want. Web-search for first-hand evidence, such as threads,
-    posts or app-store reviews where people ask for it or complain about the problem. Then search for competitors.
-    Mark each evidence link with `"found_by": "search"`. Never cite a thread from an adult or NSFW-marked
-    community.
+  - **idea**: follow `sections.idea.focus`. Fields: `name`; `pitch` (one sentence); `fit` (why it is fun or useful
+    to the reader, one sentence); `what` (the smallest version that is done); `stack` (a short suggestion);
+    `first_weekend` (what to build first). Make it specific and a little surprising, not a generic app. It must
+    not repeat an idea from the last 14 issues in `data/`. `evidence` is optional: add a link only if something
+    real inspired it (a post, a tool, a dataset), marked `"found_by": "search"` when you searched for it.
+    Never cite a thread from an adult or NSFW-marked community.
 - Copy every url exactly as it appears in the candidates. Don't tidy or shorten it, or check.py will reject it.
 - Open and read every article you choose before you write about it. Every number, name and claim must come from a
   page you read in this run.
 - No more than `max_per_source` items from any one site. Respect `rules.never`.
 - Nothing sexual, gory or shock-oriented, and no link to a page that is. This holds even when the story itself is legitimate news.
 - Write in plain language, like a sharp colleague. Use no hype, no emoji, and nothing about the reader.
+- Keep it short and easy to read:
+  - `headline`: under 70 characters, the news itself in plain words. No version numbers or CVE ids unless that is the news.
+  - `summary`: under 50 words. The first sentence says what happened in plain words; then at most two key facts.
+    Pick the facts that matter. Leave out the rest of the numbers, dates and names, even if the page has them.
+  - `why`: one short sentence on why the reader would care, or what to do.
 
 Write `data/D.json` in the format defined by `daily/schema.py`, with `generated_at` set to the current UTC time. Always write
 the whole file. Never patch an existing one.

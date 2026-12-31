@@ -8,7 +8,7 @@ FIELDS = {
     "local": ("topic", "headline", "summary", "why", "source", "url"),
     "try": ("topic", "headline", "summary", "why", "source", "url"),
     "reads": ("topic", "headline", "summary", "why", "source", "url"),
-    "idea": ("name", "pitch", "demand", "who", "pays", "gap", "what"),
+    "idea": ("name", "pitch", "what"),  # older issues also carry demand/who/pays/gap
     "sports": ("kind", "headline", "summary", "source", "url", "found_by"),
 }
 KINDS = ("result", "fixture", "story")
@@ -98,10 +98,7 @@ def validate_issue(d, cfg, strict=True):
                 if "card" in it:
                     errs += [f"sports: {name!r} card: {x}" for x in card_errors(it["card"], it.get("kind"))]
             if k == "idea":
-                ev = it.get("evidence") or []
-                if not ev:
-                    errs.append(f"idea: {name!r} needs at least one evidence link")
-                for x in ev:
+                for x in it.get("evidence") or []:
                     if not str(x.get("text", "")).strip() or x.get("found_by") not in FOUND_BY:
                         errs.append(f"idea: evidence needs text and found_by {FOUND_BY}: {x}")
     for k, url, _ in urls(d):
