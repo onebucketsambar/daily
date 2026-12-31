@@ -165,3 +165,51 @@ h1,h2,h3{margin:0}
 .signal{background:#FFF7ED;border-color:#F8DCC0}
 .sig-h{margin:10px 0 6px;font:600 17px/1.35 var(--font);color:var(--ink)}
 .sig-b{margin:0 0 8px;font-size:14.5px;line-height:1.55;color:var(--body)}
+
+/* Minimal accents, borrowed from the "metro line" mockup. Layered on assets/style.css. */
+:root{--c-mk:#5E3BE0;--c-lc:#0F7A4A;--c-try:#E0A800;--c-rd:#E5484D;--c-sp:#0A64E0;--c-idea:#F2550E}
+@media (prefers-color-scheme:dark){:root{--c-mk:#8E7BFF;--c-lc:#30C27A;--c-try:#FFCC33;--c-rd:#FF6B6F;--c-sp:#4C9AFF;--c-idea:#FF7A3D}}
+#must_know{--c:var(--c-mk)} #local{--c:var(--c-lc)} #try{--c:var(--c-try)}
+#reads{--c:var(--c-rd)} #sports{--c:var(--c-sp)} #dayidea,#idea{--c:var(--c-idea)}
+
+/* nav: small colour dot per section */
+.toc a::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px}
+.toc a[href="#must_know"]::before{background:var(--c-mk)} .toc a[href="#local"]::before{background:var(--c-lc)}
+.toc a[href="#try"]::before{background:var(--c-try)} .toc a[href="#reads"]::before{background:var(--c-rd)}
+.toc a[href="#sports"]::before{background:var(--c-sp)} .toc a[href="#dayidea"]::before,.toc a[href="#idea"]::before{background:var(--c-idea)}
+
+/* 30-second version as a metro line: one station per story, coloured by section */
+.brief{background:transparent;padding:8px 0 0;border-radius:0}
+.brief ol{list-style:none;padding:0;margin-top:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 0;counter-reset:st}
+.brief li{--c:var(--c-mk);position:relative;counter-increment:st;padding:38px 22px 0 0;font-size:16px;line-height:1.3}
+.brief li:has(.brief-tag){--c:var(--c-lc)}
+.brief li::before{content:"";position:absolute;top:12px;left:0;right:0;height:4px;background:var(--c)}
+.brief li::after{content:counter(st);position:absolute;top:0;left:0;width:22px;height:22px;border-radius:50%;
+  border:4px solid var(--c);background:var(--bg);color:var(--ink);font:700 12px/22px var(--font);text-align:center}
+.brief .brief-tag{display:block;margin:0 0 2px;color:var(--c);font-size:12px}
+@media (max-width:700px){
+  .brief ol{grid-template-columns:1fr;gap:0}
+  .brief li{padding:2px 0 22px 40px}
+  .brief li::before{top:0;bottom:0;left:13px;right:auto;width:4px;height:auto}
+  .brief li:last-child::before{bottom:auto;height:14px}
+}
+
+/* section titles: colour, with a line running off to the right */
+.top5 > .lbl,.sec > .lbl,.quick > .lbl{display:flex;align-items:center;gap:14px;color:var(--c);font-size:24px;font-weight:700}
+.top5 > .lbl::after,.sec > .lbl::after,.quick > .lbl::after{content:"";flex:1;height:4px;background:var(--c)}
+.top5 .topic,.sec .topic{color:var(--c)}
+
+/* why it matters: a tinted box */
+.wim{background:color-mix(in srgb,var(--c) 10%,transparent);border-radius:10px;padding:12px 14px;color:var(--ink)}
+.wim b{color:var(--c)}
+
+/* sports: big scores */
+#sports .sb-score{font-size:30px;font-weight:700;letter-spacing:-.03em}
+#sports .sb-row.win .sb-team,#sports .sb-row.win .sb-score{color:var(--c)}
+
+/* idea: the name, big and orange */
+.idea h3{color:var(--c-idea);font-size:64px;letter-spacing:-.04em}
+@media (max-width:700px){.idea h3{font-size:44px}}
+
+/* sports: the old rule under the title doubles the new line */
+.quick > .lbl{border-bottom:0;padding-bottom:0}
