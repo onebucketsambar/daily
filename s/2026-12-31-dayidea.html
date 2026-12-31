@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Idea — 31 Dec</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/png" href="../assets/icon.png">
+<link rel="apple-touch-icon" href="../assets/icon.png">
+<link rel="alternate" type="application/atom+xml" title="Daily" href="../feed.xml">
+</head>
+<body>
+<div class="wrap">
+<header class="mast"><a class="brand" href="../index.html">Daily</a>
+<div class="mast-r"><span>Thursday, 31 December 2026</span><a href="../archive.html">Archive</a><a href="../feed.xml">RSS</a></div></header>
+<p class="crumb"><a href="../issues/2026-12-31.html#dayidea">Full issue · Thursday, 31 December 2026</a></p><div class="solo"><section id="dayidea" class="band"><div class="band-row"><article class="idea"><p class="lbl accent">Idea</p><h3>Rekey</h3><p class="pitch">A tool that finds everywhere a developer&#x27;s or small team&#x27;s SSH and signing keys are trusted, then moves them all to a new key type in one run and confirms the old key no longer works anywhere.</p><dl><dt>Demand</dt><dd>With US agencies now telling people to move off Ed25519 and P-256, developers are finding that generating a new key is the easy part and replacing it everywhere is not. In a 1Password community thread asking for post-quantum SSH keys, which has 14 replies, one user says they&#x27;ll otherwise &#x27;have to either migrate all of their SSH keys back to RSA-4096, or move them out of 1Password&#x27;, and another asks for P-384 and P-521. Hugo van Kemenade&#x27;s upgrade write-up found 1Password wouldn&#x27;t accept a P-384 key, so he fell back to RSA-4096. Even before the warning, a Bitwarden forum user said its supported key types were &#x27;to restrictive&#x27; for some of their hosts.</dd><dt>Evidence</dt><dd><ul class="ev"><li><a href="https://www.1password.community/developers-69/feature-request-post-quantum-ssh-key-support-ml-dsa-26388/index1.html">1Password community: users ask for ML-DSA hybrid and P-384/P-521 SSH keys; one says they&#x27;d otherwise have to move keys back to RSA-4096 or out of 1Password ↗</a></li><li><a href="https://community.bitwarden.com/t/widen-set-of-supported-ssh-key-types/85669">Bitwarden community: &#x27;the set of supported key types is to restrictive&#x27;, since some hosts don&#x27;t support the one type offered ↗</a></li><li><a href="https://hugovk.dev/blog/2026/upgrading-ssh-keys/">Hugo van Kemenade&#x27;s walkthrough of upgrading an Ed25519 key: 1Password rejected P-384, so he settled on RSA-4096 ↗</a></li><li><a href="https://www.ssh.com/products/universal-ssh-key-manager">SSH&#x27;s PrivX Key Manager: server-side key discovery and rotation for large organisations, demo-led ↗</a></li></ul></dd><dt>Who it's for</dt><dd>Developers and small platform teams whose keys are spread across GitHub, GitLab, servers, CI deploy keys, Git signing and a password manager.</dd><dt>Who pays</dt><dd>Individuals at a small yearly fee; teams per seat, for a shared view of who still has an old-type key.</dd><dt>Competition</dt><dd>Enterprise products such as SSH&#x27;s PrivX Key Manager discover and rotate keys and trust relationships across servers for large organisations, sold through demos. Their page doesn&#x27;t mention GitHub, GitLab, signing keys or password managers, which is where an individual developer&#x27;s keys live. The usual alternative is a manual checklist.</dd><dt>MVP</dt><dd>A CLI that reads your local keys, queries GitHub and GitLab key APIs, scans authorized_keys on hosts you list, and reports each key&#x27;s type and every place it&#x27;s trusted. It then generates a new key (P-384, RSA-4096 or a post-quantum hybrid where supported), adds it everywhere, tests each login and removes the old key.</dd></dl></article></div></section></div>
+<footer class="foot"><span>Daily · written at 07:04 IST</span><span><a href="../archive.html">Archive</a> · <a href="../feed.xml">RSS</a></span></footer>
+</div>
+</body>
+</html>

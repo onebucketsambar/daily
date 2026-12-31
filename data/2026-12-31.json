@@ -1,0 +1,191 @@
+{
+ "date": "2026-12-31",
+ "generated_at": "2026-12-31T01:34:55Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "security",
+    "headline": "US agencies say AI labs found weaknesses in elliptic-curve, DSA and Diffie-Hellman crypto, and want P-256 and Ed25519 replaced faster",
+    "summary": "In a joint statement on Wednesday, ODNI, ONCD, NSA, CISA and NIST said AI labs had shared 'novel findings that pose a risk to some traditional public key cryptography'. They name DSA, deprecated Diffie-Hellman groups (such as IKE groups 22, 23 and 24) and pairing-based cryptography as the most vulnerable, to be mitigated immediately, and want prime-field elliptic curves other than P-384 and P-521, including P-256 and Ed25519, moved off on an accelerated timeline. Anthropic and OpenAI have confirmed they found the weaknesses independently while testing unreleased models. The statement does not explain the weaknesses, say how practical an attack is, report any exploitation or mention RSA. Separately, Chrome will block site certificates from March 15, 2027 if any CA in the chain uses an ECDSA P-256 key.",
+    "why": "Ed25519 is the default for most SSH and signing keys, and P-256 sits under much of TLS. Start an inventory now: the agencies say to move to NIST's post-quantum standards, handle internet-facing systems and long-lived secrets first, and where you can't move yet, switch to algorithms still approved under NIST's revised guidelines.",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+   },
+   {
+    "topic": "security",
+    "headline": "Apache Software Foundation breached through its own public Syncope demo; internal backups and credentials exposed",
+    "summary": "The ASF found the intrusion on December 8. A public demo of Apache Syncope, its identity management software, handed out administrator credentials for testing, and a connector shipped by default (the ConnId CMD bundle) lets an administrator run commands on the server. The intruder reached some internal systems, backups and the credentials stored there. The ASF has taken the demo offline, closed the access paths, replaced credentials and contacted affected projects, and says it does not believe any project's source code or releases were affected. It has not said whether data was copied or who was behind it.",
+    "why": "If you run Syncope, upgrade to 4.1.5 or 4.2.0, then check on every version that the CMD connector JAR is not in the bundles directory, remove it if it is, and restart all Core instances. The same releases fix 24 flaws, several with their own follow-up steps.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html"
+   },
+   {
+    "topic": "security",
+    "headline": "BunkerBuster: a 12-year-old Linux bug lets fragmented IPv6 packets slip past host firewall rules",
+    "summary": "When the kernel reassembles an IPv6 packet with certain extension headers, Netfilter could record the wrong position for the transport header. The firewall then checks one destination port while the TCP stack connects to another. Ikotas Labs showed it against Ubuntu 24.04: ip6tables dropped external connections to TCP port 2222, yet the exploit got the OpenSSH banner and logged in. It needs fragmented IPv6 packets from the internet to reach an unpatched host, and depends on what else the firewall allows. Fixed in Linux 6.6.166, 6.12.123, 6.18.69, 7.3.10 and 7.4; distros are expected to backport.",
+    "why": "Any service you hide only with a host IPv6 firewall rule may be reachable. Update the kernel when your distro ships it; disabling IPv6 is the stopgap, but it breaks anything that relies on IPv6, including IPv6 loopback and some container networks.",
+    "source": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/"
+   },
+   {
+    "topic": "security",
+    "headline": "A QEMU guest-to-host escape is forcing VPS power cycles; a reboot from inside the VM doesn't apply the fix",
+    "summary": "The bug is a use-after-free in vhost-net, QEMU's accelerated network path: a guest with admin rights can re-arm a freed network queue and get the host kernel to write partly attacker-controlled data into QEMU's memory. Red Hat rates it 8.2 and says code execution in the QEMU host process has been demonstrated. The researcher, from Wakefield, got host root in 22 of 22 runs on Proxmox VE 9.2. German host netcup told customers to power-cycle their servers or have it done for them. Proxmox has a fixed pve-qemu-kvm 11.1.3-5; Debian and Ubuntu had no fixed package yet. No attacks have been reported.",
+    "why": "Patching the host isn't enough: each VM keeps running the old QEMU until it is fully stopped and started, or live-migrated to an updated host. Where there's no fix yet, Red Hat's workaround moves untrusted VMs off vhost-net with <backend type='qemu'/>.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html"
+   }
+  ],
+  "local": [
+   {
+    "topic": "bangalore",
+    "headline": "New Year's Eve: all flyovers shut from 11 pm, MG Road Metro closes at 10 pm, last trains run until 3.10 am",
+    "summary": "All city flyovers close to vehicles from 11 pm tonight to 6 am. MG Road, Brigade Road and nearby streets close to vehicles from 8 pm, with no parking there from 4 pm, and Y D Mutt Road in Koramangala closes from 5 pm. MG Road Metro station is shut from 10 pm; use Trinity or Cubbon Park, where token sales stop at 11 pm. Last trains leave between 1.30 am and 3.10 am, the last from Majestic at 2.45 am, and these don't connect to the Pink Line at Jayadeva. BMTC runs special buses on 51 routes from 11 pm to 2.30 am. Nandi Hills is closed from noon today to 10 am tomorrow, and about 20,300 police are deployed.",
+    "why": "If you're out tonight, buy a return QR ticket in advance or top up your smart card, and plan around the flyover closures.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/cities/bangalore/bengaluru-new-year-traffic-restrictions-namma-metro-bmtc-nandi-hills-ban-11027049/"
+   },
+   {
+    "topic": "bangalore",
+    "headline": "Elderly people, widows and disabled residents in Bengaluru go six months to a year without state pensions",
+    "summary": "Beneficiaries of Sandhya Suraksha, Manaswini, the national old-age pension and disability pensions, paid ₹600 to ₹2,000 a month, say payments have stopped for anywhere from six months to nearly a year. Karnataka raised the income limit from ₹32,000 to ₹1.2 lakh in August, but groups that work with senior citizens say other family members' incomes are counted, so people with no earnings of their own still show incomes above the limit. Officials say lakhs of suspected cases were flagged where someone on the same ration card pays income tax, and pensions are released as cases clear verification.",
+    "why": "A verification drive meant to weed out ineligible claims has stopped payments to people who depend on them for food and medicine.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/cannot-afford-a-meal-medicines-senior-citizens-widows-go-months-without-social-security-pensions-in-bengaluru/article71873170.ece"
+   },
+   {
+    "topic": "india",
+    "headline": "Delimitation Commission set up under retired Supreme Court judge Satish Chandra Sharma to redraw seats with 50% more and a third for women",
+    "summary": "A Law Ministry gazette notification on Wednesday night named Justice Sharma, who retired from the Supreme Court on November 29, as chairperson, with Chief Election Commissioner Gyanesh Kumar and state election commissioners as ex officio members. It has two years. Under the new law it will redraw Lok Sabha and Assembly constituencies, increase each state's seats by 50% and reserve 33% for women. The new constituencies are expected to be in place for the 2029 Lok Sabha election. Parliament passed the package in early December, and the President gave assent on December 12.",
+    "why": "This sets how many seats each state, Karnataka included, will have, and which seats are reserved for women, from 2029.",
+    "source": "The Indian Express",
+    "url": "https://indianexpress.com/article/india/delimitation-commission-panel-satish-chandra-sharma-head-gyanesh-kumar-member-women-reservation-11027569/"
+   },
+   {
+    "topic": "india",
+    "headline": "Government departments told not to upload sensitive data to unapproved AI platforms, and pointed to IndiaAI's open-weight models",
+    "summary": "In a written Lok Sabha reply, MoS Jitin Prasada said departments can download open-weight models built under the IndiaAI Mission from the AIKosh platform and host them on government infrastructure for drafting, summarising and translating official documents. The ministry named models from Soket AI, Sarvam AI, BharatGen, Chariot, ZenteiQ and Gnani AI. It said confidential or sensitive government information is not to be uploaded to unapproved external platforms, that officials using AI tools are bound by the Official Secrets Act, and that it is aware of the risks of foreign-hosted models.",
+    "why": "It's a signal of where government AI work is heading: self-hosted Indian open-weight models rather than foreign-hosted APIs.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/technology/govt-bars-sensitive-data-uploads-to-unapproved-ai-platforms-permits-indigenous-models-on-secure-networks-meity-11798623855278.html"
+   }
+  ],
+  "try": [
+   {
+    "topic": "tools",
+    "headline": "Ladybird, the independent browser engine, now has a native Windows alpha",
+    "summary": "Version 2026.53.0 is a native Windows build using the same engine as on macOS and Linux. It draws pages with Direct3D, decodes video on the GPU, runs web content in a sandbox, hooks into Windows spell checking and media controls, and updates itself. It's x64 only for now. The team says to expect bugs the other platforms don't have, and makes no security promises in the alpha. You can report a broken site from inside the browser.",
+    "why": "If you're on Windows, this is the first easy way to see how far a from-scratch engine gets on the sites you use.",
+    "source": "Ladybird",
+    "url": "https://ladybird.org/posts/windows-alpha/"
+   },
+   {
+    "topic": "engineering",
+    "headline": "Gleam v1.20 checks your version bump against your API changes and stops accepting v0 packages",
+    "summary": "When you publish, the build tool compares the new version's public API with the previous one and warns if the bump is wrong, for example a minor bump for a changed function signature that needs v2.0.0. Packages must now be v1 or higher to be published, since semver rules don't apply to v0; the team says prototypes should be used as git dependencies instead. The release also makes the edb debugger usable with Gleam code when you set ERL_COMPILER_OPTIONS to include debug_info, beam_debug_info and beam_debug_stack.",
+    "why": "A semver check at publish time is an idea worth borrowing for any internal library you release.",
+    "source": "Gleam",
+    "url": "https://gleam.run/news/banning-zerover-and-verifying-semver/"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "adtech",
+    "headline": "Twelve ad networks want into the app; five get in on day one",
+    "summary": "Felix Braberg ranks 12 in-app ad networks by 2026 advertiser spend (China excluded) and says when an app should add each, with AppLovin first at about $20 billion and AdMob second at $8 billion to $10 billion. PPC Land then checks his figures against company reports. It explains why the networks can't be compared on revenue: AppLovin, Unity and Liftoff report only the share they keep, while Mintegral and Bigo report the full spend. It also works out the take rates his numbers imply. Most figures are his estimates, and one of the top five sponsors his newsletter.",
+    "why": "A useful map of the mobile supply side, and a good lesson in gross versus net revenue when you're sizing competitors.",
+    "source": "PPC Land",
+    "url": "https://ppc.land/twelve-ad-networks-want-into-the-app-five-get-in-on-day-one/"
+   },
+   {
+    "topic": "security",
+    "headline": "Fonts can do WHAT? A font that shows one string and copies another",
+    "summary": "The ligature and substitution rules that make cursive and Arabic text render can also replace whole strings on screen without any JavaScript, while the underlying text stays the same. After seeing a PII-redacting font on X, the author built a client-side tool that patches fonts to swap literal strings or some regexes, such as the URL in a curl-bash line or a wallet address. They built it mostly with DeepSeek, and no model they asked for code review refused. Agents that read the DOM aren't fooled, but people reading the screen are.",
+    "why": "It changes what 'I checked the command before pasting it' is worth.",
+    "source": "Techiavellian",
+    "url": "https://techiavellian.com/fonts-can-do-what/"
+   }
+  ],
+  "sports": [
+   {
+    "kind": "result",
+    "headline": "Sekhukhune takes 4/20 as South Africa beat India Women by seven wickets to win the T20I series 2-1",
+    "summary": "At Senwes Park, Potchefstroom, India were held to 134/7. Smriti Mandhana top-scored with 37 off 28 and Deepti Sharma made 29. Tumi Sekhukhune, playing her first match of the series, returned career-best figures of 4/20. Sune Luus made 66* off 51 and Laura Wolvaardt 54 off 37 as South Africa reached 136/3 with 16 balls to spare. South Africa lost the opener and won the last two. Marizanne Kapp was Player of the Series.",
+    "source": "Outlook India",
+    "url": "https://outlookindia.com/sports/cricket/india-women-vs-south-africa-women-3rd-t20i-match-report-tumi-sekhukhune-laura-wolvaardt-smriti-mandhana",
+    "found_by": "search",
+    "card": {
+     "match": "3rd T20I · Potchefstroom",
+     "teams": [
+      {
+       "name": "India Women",
+       "score": "134/7"
+      },
+      {
+       "name": "South Africa Women",
+       "score": "136/3",
+       "overs": "17.2"
+      }
+     ],
+     "winner": 1,
+     "status": "South Africa Women won by 7 wickets",
+     "note": "Sekhukhune 4/20, Luus 66* (51), Wolvaardt 54 (37)"
+    }
+   },
+   {
+    "kind": "fixture",
+    "when": "2027-01-03",
+    "headline": "India v Zimbabwe, 1st ODI, Kolkata, Sunday",
+    "summary": "The first of three ODIs against Zimbabwe, followed by Hyderabad on January 6 and Mumbai on January 9. The five-Test Border-Gavaskar Trophy against Australia starts in Nagpur on January 21.",
+    "source": "BCCI",
+    "url": "https://www.bcci.tv/articles/2026/news/55556333/fixtures-unveiled-for-team-india-s-international-home-season-2026-27",
+    "found_by": "search",
+    "card": {
+     "match": "1st ODI · Kolkata",
+     "teams": [
+      {
+       "name": "India"
+      },
+      {
+       "name": "Zimbabwe"
+      }
+     ],
+     "time": "2:00 PM"
+    }
+   }
+  ],
+  "idea": [
+   {
+    "name": "Rekey",
+    "pitch": "A tool that finds everywhere a developer's or small team's SSH and signing keys are trusted, then moves them all to a new key type in one run and confirms the old key no longer works anywhere.",
+    "demand": "With US agencies now telling people to move off Ed25519 and P-256, developers are finding that generating a new key is the easy part and replacing it everywhere is not. In a 1Password community thread asking for post-quantum SSH keys, which has 14 replies, one user says they'll otherwise 'have to either migrate all of their SSH keys back to RSA-4096, or move them out of 1Password', and another asks for P-384 and P-521. Hugo van Kemenade's upgrade write-up found 1Password wouldn't accept a P-384 key, so he fell back to RSA-4096. Even before the warning, a Bitwarden forum user said its supported key types were 'to restrictive' for some of their hosts.",
+    "who": "Developers and small platform teams whose keys are spread across GitHub, GitLab, servers, CI deploy keys, Git signing and a password manager.",
+    "pays": "Individuals at a small yearly fee; teams per seat, for a shared view of who still has an old-type key.",
+    "gap": "Enterprise products such as SSH's PrivX Key Manager discover and rotate keys and trust relationships across servers for large organisations, sold through demos. Their page doesn't mention GitHub, GitLab, signing keys or password managers, which is where an individual developer's keys live. The usual alternative is a manual checklist.",
+    "what": "A CLI that reads your local keys, queries GitHub and GitLab key APIs, scans authorized_keys on hosts you list, and reports each key's type and every place it's trusted. It then generates a new key (P-384, RSA-4096 or a post-quantum hybrid where supported), adds it everywhere, tests each login and removes the old key.",
+    "evidence": [
+     {
+      "text": "1Password community: users ask for ML-DSA hybrid and P-384/P-521 SSH keys; one says they'd otherwise have to move keys back to RSA-4096 or out of 1Password",
+      "url": "https://www.1password.community/developers-69/feature-request-post-quantum-ssh-key-support-ml-dsa-26388/index1.html",
+      "found_by": "search"
+     },
+     {
+      "text": "Bitwarden community: 'the set of supported key types is to restrictive', since some hosts don't support the one type offered",
+      "url": "https://community.bitwarden.com/t/widen-set-of-supported-ssh-key-types/85669",
+      "found_by": "search"
+     },
+     {
+      "text": "Hugo van Kemenade's walkthrough of upgrading an Ed25519 key: 1Password rejected P-384, so he settled on RSA-4096",
+      "url": "https://hugovk.dev/blog/2026/upgrading-ssh-keys/",
+      "found_by": "candidates"
+     },
+     {
+      "text": "SSH's PrivX Key Manager: server-side key discovery and rotation for large organisations, demo-led",
+      "url": "https://www.ssh.com/products/universal-ssh-key-manager",
+      "found_by": "search"
+     }
+    ]
+   }
+  ]
+ }
+}
