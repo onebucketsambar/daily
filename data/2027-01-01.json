@@ -1,0 +1,114 @@
+{
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T01:33:04Z",
+  "sections": {
+    "must_know": [
+      {
+        "topic": "security",
+        "headline": "Zoho says attackers copied customer records via two staff accounts",
+        "summary": "Zoho says attackers tricked two employees, broke into their work accounts, and used one to copy customer records—names, contact details, billing, invoices, contracts and support conversations. Passwords, card and bank numbers, and data inside its apps were unaffected, it says.",
+        "why": "If your company pays Zoho, give finance a heads-up: expect convincing fake invoices and requests to change bank details.",
+        "source": "MediaNama",
+        "url": "https://www.medianama.com/2026/12/223-zoho-hackers-customer-records-compromising-employee-accounts/"
+      },
+      {
+        "topic": "india_tech",
+        "headline": "MeitY wants online services to retain all data and VPNs to register",
+        "summary": "A MeitY online-safety consultation paper proposes requiring every online service provider to 'preserve and retain all information' in machine-readable form for timely law-enforcement access. VPN providers would register with the government; VPN and DNS providers would hand over data. Comments close January 31.",
+        "why": "This would reach almost any online service operating in India, and comments close this month.",
+        "source": "MediaNama",
+        "url": "https://www.medianama.com/2026/12/223-meity-retention-info-online-services-vpn-dns/"
+      },
+      {
+        "topic": "ai_agents",
+        "headline": "River releases a 2.66-trillion-parameter open-weight model",
+        "summary": "River released River-1-Base on Hugging Face: a base model with 52.8 billion active parameters per token and a 1M-token context. River says a team of four built it in about 60 days on roughly $7.5 million of GPU time.",
+        "why": "Training a frontier-scale open base model this cheaply resets the price of owning one outright.",
+        "source": "River",
+        "url": "https://river.ai/river-1-base"
+      }
+    ],
+    "local": [
+      {
+        "topic": "bangalore",
+        "headline": "Four K.R. Puram police suspended after clash with advocates",
+        "summary": "Advocates questioning a delayed FIR in a property dispute allege K.R. Puram police assaulted them, sparking a protest by at least 60 advocates outside the station. Police made counter-allegations; the East Bengaluru commissioner ordered an inquiry.",
+        "why": "Puts city police stations' handling of complaints under scrutiny.",
+        "source": "The Indian Express",
+        "url": "https://indianexpress.com/article/cities/bangalore/kr-puram-police-station-clash-advocates-four-cops-suspended-11028425/"
+      },
+      {
+        "topic": "india",
+        "headline": "India's FTA duty cuts on whisky, wine and cars take effect today",
+        "summary": "The next scheduled tariff cuts under India's trade deals with the UK, Australia and New Zealand kick in today. Duty drops from 75% to 71.1% on Scotch and some gins, and from 50% to 40% on in-quota smaller imported cars.",
+        "why": "Prices may ease slightly, and the cuts keep coming every year.",
+        "source": "Mint",
+        "url": "https://www.livemint.com/economy/scheduled-tariff-concessions-under-uk-australia-and-nz-trade-pacts-take-effect-from-january-1-alcohol-cars-in-focus-11798728180475.html"
+      },
+      {
+        "topic": "india",
+        "headline": "Two Indian seafarers missing after tanker attacked in Strait of Hormuz",
+        "summary": "Attackers struck the Liberia-flagged tanker MT Al Faya in the strait with 13 Indians aboard; three crew are missing, two of them Indian. Days earlier, a drone attack on another ship killed an Indian sailor.",
+        "why": "The MEA counted 15 Indian sailors killed in the region by November; with this week's death it is at least 16.",
+        "source": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/two-indian-seafarers-missing-after-oil-tanker-attacked-in-strait-of-hormuz/article71877866.ece"
+      }
+    ],
+    "try": [
+      {
+        "topic": "tools",
+        "headline": "picgrep: grep a folder of images by object, text or description",
+        "summary": "An offline Rust CLI for searching local images with queries like \"cat{2} on sofa -dog\", OCR text patterns and CLIP descriptions. Also finds near-duplicates and outputs JSON or a labelled contact sheet.",
+        "why": "Lets a coding agent filter screenshots locally instead of burning tokens inspecting each image.",
+        "source": "GitHub",
+        "url": "https://github.com/sunmodza/picgrep"
+      },
+      {
+        "topic": "ai_agents",
+        "headline": "A simple local coding model setup that runs on an M4 Mac",
+        "summary": "Nightwatch Cybersecurity ran Qwen3.6-35B-A3B at Q2 in Splash (an open-source Mac app) with the Pi coding harness: 70-80 tokens a second on a 24 GB Mac Mini, about 25 on a 16 GB MacBook Air.",
+        "why": "Good enough for small functions and refactors offline—say, on a flight.",
+        "source": "Nightwatch Cybersecurity",
+        "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/"
+      }
+    ],
+    "reads": [
+      {
+        "topic": "engineering",
+        "headline": "Anchorsort: a stable, in-place O(n log n) sort you can follow",
+        "summary": "Orson Peters walks through a new merge-based algorithm for stable, in-place sorting in under 100 lines of Rust. Unlike earlier multi-stage, trick-heavy methods, it favours clarity over speed.",
+        "why": "A clean walkthrough of a problem solvable since the 1970s that rarely gets explained simply.",
+        "source": "orlp.net",
+        "url": "https://orlp.net/blog/anchorsort/"
+      },
+      {
+        "topic": "india",
+        "headline": "Talcher, Odisha: a coal town living over unfilled mine voids",
+        "summary": "A sinkhole opened in a courtyard in Ghantapada on December 12, and the mining company asked 36 nearby families to move. About 40,000 people in Talcher live above old underground mines whose backfilling is still incomplete.",
+        "why": "A sharp look at what abandoned mines leave behind for the people above them.",
+        "source": "The Hindu",
+        "url": "https://www.thehindu.com/news/national/odisha/odishas-coal-town-on-shaky-ground/article71873628.ece"
+      }
+    ],
+    "sports": [
+      {
+        "kind": "story",
+        "headline": "Lyon still in Australia's plans for the India Test tour",
+        "summary": "Dropped for the New Zealand series, Nathan Lyon still has coach Andrew McDonald wanting him in India—where he has 56 wickets at 27.35 in 11 Tests.",
+        "source": "BBC Sport",
+        "url": "https://www.bbc.co.uk/sport/cricket/articles/c370059vk9r2o?at_medium=RSS&at_campaign=rss",
+        "found_by": "candidates"
+      }
+    ],
+    "idea": [
+      {
+        "name": "Shell Wrapped",
+        "pitch": "A CLI that reads your shell history and git log to print a terminal year-in-review, styled like a music app's annual recap.",
+        "fit": "Seeing your own habits as data is fun—and surfaces the commands you should have aliased years ago.",
+        "what": "One command, five screens: top commands, longest pipeline, repeated typos, peak commit hour and three suggested aliases.",
+        "stack": "Python with Rich for the terminal output; parse ~/.zsh_history or ~/.bash_history and git log --since.",
+        "first_weekend": "Parse history into (timestamp, command) rows in SQLite, then build the top-commands and repeated-typo screens."
+      }
+    ]
+  }
+}
