@@ -1,0 +1,127 @@
+{
+ "date": "2027-01-02",
+ "generated_at": "2027-01-02T01:34:44Z",
+ "sections": {
+  "must_know": [
+   {
+    "topic": "security",
+    "headline": "Zapier breach: treat keys pasted into Zap steps as exposed",
+    "summary": "From March 30 to July 27, 2026, an attacker used a Zapier employee's account to query customer records and Zap configurations. Credentials typed directly into Webhooks or Code steps may be exposed; standard App Connections weren't, Zapier says.",
+    "why": "Team on Zapier? Run its credential cleanup tool and rotate any key pasted into a Zap step.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html"
+   },
+   {
+    "topic": "ai_agents",
+    "headline": "Anthropic sent Claude chat titles to a fraud-detection vendor",
+    "summary": "Anthropic says it unintentionally sent web and Desktop chat, project and artifact titles to fraud-prevention vendor Sift from June 2024 to December 2026. Those titles can quote prompts verbatim. The API, Bedrock, Vertex and the Claude Code CLI weren't affected.",
+    "why": "Update the Claude mobile app and restart Desktop for the fix.",
+    "source": "The Hacker News",
+    "url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html"
+   },
+   {
+    "topic": "india_tech",
+    "headline": "WhatsApp starts tying Indian accounts to the SIM in your phone",
+    "summary": "Following a DoT directive, WhatsApp now checks in the background that the registered SIM stays in the phone. New Indian accounts get this from January 1; existing users are prompted in phases. Risk-triggered logouts replace the six-hourly WhatsApp Web logout.",
+    "why": "If your WhatsApp number's SIM sits in a different phone, expect restricted access.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/technology/whatsapp-rolls-out-sim-binding-on-android-and-iphone-why-is-india-enforcing-it-and-how-does-it-work-11798807274011.html"
+   }
+  ],
+  "local": [
+   {
+    "topic": "bangalore",
+    "headline": "Karnataka caps cab surge pricing at 20% above base fare",
+    "summary": "A Transport Department notification, effective immediately, caps aggregator surge at 20% and sets minimum fares: ₹115 for a sedan's first 4 km, then ₹28/km. Rides between 10 pm and 6 am cost 10% more.",
+    "why": "Bengaluru cab fares at peak hours should stop spiking.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/national/karnataka/karnataka-caps-cab-surge-pricing-at-20-revises-minimum-fares-across-vehicle-categories/article71880640.ece"
+   },
+   {
+    "topic": "bangalore",
+    "headline": "Taller buildings allowed on Bengaluru's outskirts",
+    "summary": "Karnataka amended zoning across the 8,000 sq km Bengaluru Metropolitan Region to align closely with city rules. The high-rise cutoff moves from 15 to 21 metres, and small plots can build taller.",
+    "why": "Expect denser builds in the belt around the city.",
+    "source": "The Hindu",
+    "url": "https://www.thehindu.com/news/cities/bangalore/zonal-regulations-relaxed-across-bengaluru-metropolitan-region-heights-of-buildings-raised/article71880652.ece"
+   },
+   {
+    "topic": "india",
+    "headline": "PhonePe and Google Pay get another year to meet UPI's 30% cap",
+    "summary": "NPCI pushed the market-share cap deadline to December 31, 2027 — its third extension. The two apps' combined share is down from 86.45% to 76.81%. UPI hit a record 2,585 crore transactions in December.",
+    "why": "UPI stays a two-app market for another year at least.",
+    "source": "Inc42",
+    "url": "https://inc42.com/buzz/npci-extends-upi-market-share-cap-deadline-december-transactions-hit-record-2585-cr/"
+   },
+   {
+    "topic": "india",
+    "headline": "India rules out a social media age ban, pushes duties onto platforms",
+    "summary": "India won't copy Australia's under-16 ban, IT Minister Ashwini Vaishnaw said. Instead, the Online Safety consultation paper asks platforms for age estimation, parental controls, no child tracking for targeted ads, and a toggle to turn off algorithmic feeds.",
+    "why": "Curbs on tracking children for ads would hit anyone buying or serving ads in India.",
+    "source": "Mint",
+    "url": "https://www.livemint.com/technology/india-favours-platform-led-child-safety-over-blanket-social-media-ban-proposes-algorithm-transparency-tighter-safeguards-11798774652653.html"
+   }
+  ],
+  "try": [
+   {
+    "topic": "engineering",
+    "headline": "Use *.localhost for local dev instead of editing /etc/hosts",
+    "summary": "Any localhost subdomain — nested ones included — resolves to 127.0.0.1. Browsers treat them as secure without HTTPS, so multi-domain apps behave like production.",
+    "why": "Quick way to give several local services their own hostnames.",
+    "source": "Michal Charemza",
+    "url": "https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/"
+   },
+   {
+    "topic": "tools",
+    "headline": "Qubes OS gets a first preview of GPU-accelerated qubes",
+    "summary": "Qubes' virtio-gpu technical preview brings GPU rendering, per-monitor fractional scaling, touchpad gestures, and pen input to qubes. It requires a development build and runs best on an AMD integrated GPU.",
+    "why": "Try it on a spare machine only; the developer warns not to log into anything important on it yet.",
+    "source": "Qubes OS Forum",
+    "url": "https://forum.qubes-os.org/t/qubes-virtio-gpu-technical-preview/44790"
+   }
+  ],
+  "reads": [
+   {
+    "topic": "ai_agents",
+    "headline": "Simon Willison's 2026 in LLMs: the year of tools in a loop",
+    "summary": "Willison's annual review argues driving tools in a loop toward a goal became any model's most important capability. He groups models into agent-class, goal-class and a new imagination-class, and covers cheap subscriptions, open-weight models 3-6 months behind, and agent swarms.",
+    "why": "If you build agents, the best single recap of the year.",
+    "source": "Simon Willison",
+    "url": "https://simonwillison.net/2027/Jan/1/2026-in-llms/"
+   }
+  ],
+  "sports": [
+   {
+    "kind": "fixture",
+    "headline": "India v Zimbabwe, 1st ODI, Kolkata, Sunday",
+    "summary": "The first of three ODIs starts Sunday at 2 pm IST in Kolkata; the series ends in Mumbai on January 9.",
+    "source": "CricTracker",
+    "url": "https://www.crictracker.com/cricket-series/zimbabwe-tour-of-india-2027/",
+    "found_by": "search",
+    "when": "2027-01-03",
+    "card": {
+     "match": "1st ODI · Kolkata",
+     "teams": [
+      {
+       "name": "India"
+      },
+      {
+       "name": "Zimbabwe"
+      }
+     ],
+     "time": "14:00 IST"
+    }
+   }
+  ],
+  "idea": [
+   {
+    "name": "Skystrip",
+    "pitch": "A balcony camera that shoots the sky at the same minute every day and stitches the year's weather into one long strip.",
+    "fit": "Seeing a full monsoon, haze season, and clear winter in one image is quietly addictive — and near zero upkeep once running.",
+    "what": "One daily photo at a fixed time, cropped to a thin vertical slice and appended to a growing PNG strip you can open anytime.",
+    "stack": "Raspberry Pi Zero 2 W with a camera module, Python, Pillow and cron.",
+    "first_weekend": "Mount the camera, set a cron job for the daily shot, and script slicing each photo onto the strip."
+   }
+  ]
+ }
+}
